@@ -60,6 +60,22 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:#777;font-size:12px
 .nav a.is-active{color:#111}
 @media(max-width:760px){.nav-liquid-pill{display:none}.nav a.is-active{background:#d2d2d2;color:#111}}
 @media(prefers-reduced-motion:reduce){.nav-liquid-pill{transition:none}}
+
+/* Animated website preview beside the hero copy */
+.hero-layout{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:34px;position:relative;z-index:1}
+.hero-copy{min-width:0}.hero-copy h1{font-size:clamp(43px,5.7vw,76px);letter-spacing:-4px}
+.hero-visual{height:440px;position:relative;display:grid;place-items:center;perspective:1000px;isolation:isolate}
+.browser-card{width:min(100%,440px);position:relative;z-index:2;border:1px solid rgba(255,255,255,.95);border-radius:20px;overflow:hidden;background:rgba(245,245,245,.82);box-shadow:0 32px 75px rgba(0,0,0,.18),0 8px 24px rgba(0,0,0,.08),inset 0 1px 0 #fff;transform:rotateY(-9deg) rotateX(4deg);animation:websiteFloat 6s ease-in-out infinite;backdrop-filter:blur(18px)}
+.browser-bar{height:42px;display:flex;align-items:center;gap:12px;padding:0 14px;background:rgba(220,220,220,.78);border-bottom:1px solid #d0d0d0;color:#777;font-size:10px}.browser-bar>span{flex:1;text-align:center;margin-left:-34px}.browser-bar>b{font-size:13px;color:#444}.browser-dots{display:flex;gap:5px}.browser-dots i{width:7px;height:7px;border-radius:50%;background:#999}.browser-dots i:first-child{background:#777}
+.mock-site{padding:20px 22px 22px;background:linear-gradient(145deg,#f5f5f5,#e2e2e2)}.mock-nav{display:flex;align-items:center;gap:8px}.mock-nav strong{font-size:13px;letter-spacing:1px}.mock-nav strong span{color:#888}.mock-nav>div{display:flex;gap:7px;margin-left:auto}.mock-nav>div i{width:25px;height:4px;border-radius:5px;background:#c5c5c5}.mock-nav button{width:45px;height:15px;border:0;border-radius:5px;background:#222;margin-left:7px}
+.mock-hero{padding:38px 10px 28px}.mock-hero small{font-size:8px;letter-spacing:2px;color:#777;font-weight:800}.mock-title{font-size:clamp(30px,4vw,48px);font-weight:900;line-height:.98;letter-spacing:-2px;margin:12px 0;color:#202020}.mock-title em{font-style:normal;color:#858585}.mock-line{height:5px;width:68%;border-radius:8px;background:#c8c8c8;margin:14px 0 7px}.mock-line:after{content:"";display:block;width:62%;height:5px;border-radius:8px;background:#d5d5d5;transform:translateY(10px)}.mock-button{width:76px;height:22px;border-radius:6px;background:#222;margin-top:22px}
+.mock-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:8px}.mock-cards>div{padding:10px;border:1px solid #d1d1d1;border-radius:9px;background:rgba(255,255,255,.7)}.mock-cards b{display:block;height:32px;border-radius:5px;background:linear-gradient(135deg,#bbb,#e0e0e0);margin-bottom:9px}.mock-cards i{display:block;height:4px;border-radius:5px;background:#c8c8c8;margin-top:5px}.mock-cards i:last-child{width:65%}
+.orbit{position:absolute;border:1px solid rgba(255,255,255,.7);border-radius:50%;z-index:0}.orbit-one{width:390px;height:390px;animation:orbitSpin 24s linear infinite}.orbit-two{width:470px;height:300px;transform:rotate(-27deg);border-style:dashed;opacity:.65;animation:orbitSpin 32s linear infinite reverse}.float-chip{position:absolute;z-index:3;padding:10px 14px;border:1px solid rgba(255,255,255,.9);border-radius:13px;background:rgba(245,245,245,.78);backdrop-filter:blur(16px);box-shadow:0 10px 28px rgba(0,0,0,.12);font-size:11px;font-weight:800;color:#333;animation:chipBob 4.5s ease-in-out infinite}.chip-top{top:48px;right:-2px}.chip-bottom{bottom:42px;left:-8px;animation-delay:-2s}.chip-bottom span{font-size:9px;margin-right:5px}.visual-spark{position:absolute;color:#555;z-index:2}.spark-one{top:84px;left:8%;font-size:29px;animation:sparkPulse 3s ease-in-out infinite}.spark-two{right:8%;bottom:75px;font-size:22px;animation:sparkPulse 3.5s ease-in-out infinite reverse}
+@keyframes websiteFloat{0%,100%{transform:translateY(0) rotateY(-9deg) rotateX(4deg)}50%{transform:translateY(-13px) rotateY(-5deg) rotateX(2deg)}}@keyframes orbitSpin{to{rotate:360deg}}@keyframes chipBob{0%,100%{translate:0 0}50%{translate:0 -9px}}@keyframes sparkPulse{0%,100%{opacity:.4;scale:.8}50%{opacity:1;scale:1.15}}
+@media(max-width:900px){.hero-layout{grid-template-columns:1fr;gap:12px}.hero-copy h1{max-width:700px}.hero-visual{height:390px;margin-top:8px}.browser-card{width:min(88%,440px)}.chip-top{right:3%}.chip-bottom{left:3%}}
+@media(max-width:760px){.hero{padding-top:125px}.hero-copy h1{font-size:clamp(43px,11vw,64px);letter-spacing:-2.8px}.hero-visual{height:330px;margin-top:0}.browser-card{width:88%;transform:none;animation:websiteFloatMobile 6s ease-in-out infinite}.orbit-one{width:290px;height:290px}.orbit-two{width:340px;height:230px}.chip-top{top:15px}.chip-bottom{bottom:12px}.mock-site{padding:16px}.mock-hero{padding:27px 7px 20px}.mock-title{font-size:37px}}
+@keyframes websiteFloatMobile{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media(prefers-reduced-motion:reduce){.browser-card,.orbit,.float-chip,.visual-spark{animation:none!important}}
 </style>
 </head>
 <body>
@@ -69,12 +85,28 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:#777;font-size:12px
 <a class="nav-cta" href="#contact">Start a project ↗</a><button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
 </header>
 <main>
-<section class="hero" id="home"><div class="wrap">
+<section class="hero" id="home"><div class="wrap hero-layout">
+<div class="hero-copy">
 <div class="eyebrow"><span class="dot"></span> Independent web design studio</div>
 <h1>We build websites<br>that make <span class="gradient">an impact.</span></h1>
 <p>Modern, fast and responsive websites for businesses, creators and gaming communities. Your next big idea deserves a brilliant home on the web.</p>
 <div class="actions"><a class="btn" href="#contact">Let's build something ↗</a><a class="btn secondary" href="#work">Explore our work ↓</a></div>
 <div class="hero-meta"><div><strong>Responsive</strong>Every screen, beautifully</div><div><strong>Made with care</strong>Thoughtful details</div><div><strong>Built for you</strong>Your goals come first</div></div>
+</div>
+<div class="hero-visual" aria-label="Animated preview of a modern website design">
+<div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+<div class="float-chip chip-top">✦ Creative design</div>
+<div class="browser-card">
+<div class="browser-bar"><div class="browser-dots"><i></i><i></i><i></i></div><span>yourwebsite.com</span><b>↗</b></div>
+<div class="mock-site">
+<div class="mock-nav"><strong>STUDIO<span>.</span></strong><div><i></i><i></i><i></i></div><button></button></div>
+<div class="mock-hero"><small>DESIGN · BUILD · CREATE</small><div class="mock-title">Make your<br><em>next move.</em></div><div class="mock-line"></div><div class="mock-button"></div></div>
+<div class="mock-cards"><div><b></b><i></i><i></i></div><div><b></b><i></i><i></i></div><div><b></b><i></i><i></i></div></div>
+</div>
+</div>
+<div class="float-chip chip-bottom"><span>●</span> Responsive & ready</div>
+<div class="visual-spark spark-one">✧</div><div class="visual-spark spark-two">✦</div>
+</div>
 </div></section>
 <section class="section" id="about"><div class="wrap about-grid">
 <div class="reveal"><div class="kicker">Who we are</div><h2>Small studio.<br><span class="gradient">Big ideas.</span></h2><p class="muted">GenXultra Web Studio is a growing independent web design brand focused on creating clean, engaging and user-friendly websites. We turn ideas into digital experiences that look great and work smoothly.</p><p class="muted">From a personal portfolio to a business website or a gaming hub, we care about the details that make your website feel like yours.</p><a class="btn secondary" href="#services">What we can build ↗</a></div>
