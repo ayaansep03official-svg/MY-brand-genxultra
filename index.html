@@ -139,6 +139,50 @@ html[data-theme="night"] .visual-spark{color:#ddd}
 html[data-theme="night"] .theme-toggle{background:#383838;border-color:#555;color:#f5f5f5}
 @media(max-width:760px){html[data-theme="night"] .nav{background:rgba(38,38,38,.96);border-color:#484848}html[data-theme="night"] .nav a.is-active{background:#484848;color:#fff}}
 @media(prefers-reduced-motion:reduce){.theme-toggle{transition:none}}
+/* Consistent micro-interactions across the whole studio website */
+@media (hover:hover) and (pointer:fine){
+  .card,.feature-panel,.cta-box,.browser-card,.float-chip,.eyebrow,.icon,
+  .hero-meta>div,.feature-list span,.mock-cards>div{
+    transition:transform .28s cubic-bezier(.2,.75,.25,1),box-shadow .28s,border-color .28s,background-color .28s;
+  }
+  .card:hover{transform:translateY(-9px) scale(1.012);box-shadow:0 22px 48px rgba(0,0,0,.15);border-color:#888}
+  .card:hover .icon{transform:translateY(-3px) rotate(-5deg) scale(1.07);background:#c7c7c7;box-shadow:0 7px 16px rgba(0,0,0,.1)}
+  .feature-panel:hover,.cta-box:hover{transform:translateY(-5px);box-shadow:0 20px 42px rgba(0,0,0,.11);border-color:#aaa}
+  .feature-list span:hover{transform:translateX(6px);color:#111}
+  .hero-meta>div:hover{transform:translateY(-4px)}
+  .hero-meta>div:hover strong{letter-spacing:.2px}
+  .eyebrow:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.08);border-color:#aaa}
+  .browser-card:hover{box-shadow:0 38px 85px rgba(0,0,0,.23),0 8px 24px rgba(0,0,0,.1),inset 0 1px 0 #fff}
+  .float-chip:hover{transform:translateY(-5px) scale(1.04);box-shadow:0 16px 34px rgba(0,0,0,.17)}
+  .mock-cards>div:hover{transform:translateY(-5px);background:#fff;box-shadow:0 8px 18px rgba(0,0,0,.09)}
+  .btn,.nav-cta{position:relative;overflow:hidden}
+  .btn:after,.nav-cta:after{content:"";position:absolute;inset:-1px;pointer-events:none;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.28) 48%,transparent 70%);transform:translateX(-130%);transition:transform .55s ease}
+  .btn:hover:after,.nav-cta:hover:after{transform:translateX(130%)}
+  .project a{display:inline-flex;align-items:center;gap:5px;transition:gap .22s,color .22s}
+  .project a:hover{gap:11px;color:#666}
+  footer .foot span:last-child{transition:letter-spacing .25s,color .25s}
+  footer .foot span:last-child:hover{letter-spacing:1px;color:#222}
+}
+@media (prefers-reduced-motion:reduce){
+  .card,.feature-panel,.cta-box,.browser-card,.float-chip,.eyebrow,.icon,
+  .hero-meta>div,.feature-list span,.mock-cards>div{transition:none!important}
+}
+
+
+/* Site-wide hover feedback: subtle response on every visible element */
+@media (hover:hover) and (pointer:fine){
+  body *{transition-property:filter;transition-duration:.2s;transition-timing-function:ease}
+  body *:hover{filter:brightness(.965)}
+  a:hover,button:hover,.card:hover,.feature-panel:hover,.cta-box:hover,
+  .browser-card:hover,.float-chip:hover,.eyebrow:hover,.icon:hover,
+  .hero-meta>div:hover,.feature-list span:hover,.mock-cards>div:hover{
+    filter:brightness(1.015);
+  }
+  img:hover,svg:hover,video:hover,canvas:hover{filter:brightness(1.04) saturate(1.04)}
+}
+@media(prefers-reduced-motion:reduce){
+  body *{transition:none!important}
+}
 </style>
 </head>
 <body>
@@ -259,48 +303,3 @@ themeToggle.addEventListener('click',()=>{
 </script>
 </body>
 </html>
-
-/* Consistent micro-interactions across the whole studio website */
-@media (hover:hover) and (pointer:fine){
-  .card,.feature-panel,.cta-box,.browser-card,.float-chip,.eyebrow,.icon,
-  .hero-meta>div,.feature-list span,.mock-cards>div{
-    transition:transform .28s cubic-bezier(.2,.75,.25,1),box-shadow .28s,border-color .28s,background-color .28s;
-  }
-  .card:hover{transform:translateY(-9px) scale(1.012);box-shadow:0 22px 48px rgba(0,0,0,.15);border-color:#888}
-  .card:hover .icon{transform:translateY(-3px) rotate(-5deg) scale(1.07);background:#c7c7c7;box-shadow:0 7px 16px rgba(0,0,0,.1)}
-  .feature-panel:hover,.cta-box:hover{transform:translateY(-5px);box-shadow:0 20px 42px rgba(0,0,0,.11);border-color:#aaa}
-  .feature-list span:hover{transform:translateX(6px);color:#111}
-  .hero-meta>div:hover{transform:translateY(-4px)}
-  .hero-meta>div:hover strong{letter-spacing:.2px}
-  .eyebrow:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.08);border-color:#aaa}
-  .browser-card:hover{box-shadow:0 38px 85px rgba(0,0,0,.23),0 8px 24px rgba(0,0,0,.1),inset 0 1px 0 #fff}
-  .float-chip:hover{transform:translateY(-5px) scale(1.04);box-shadow:0 16px 34px rgba(0,0,0,.17)}
-  .mock-cards>div:hover{transform:translateY(-5px);background:#fff;box-shadow:0 8px 18px rgba(0,0,0,.09)}
-  .btn,.nav-cta{position:relative;overflow:hidden}
-  .btn:after,.nav-cta:after{content:"";position:absolute;inset:-1px;pointer-events:none;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.28) 48%,transparent 70%);transform:translateX(-130%);transition:transform .55s ease}
-  .btn:hover:after,.nav-cta:hover:after{transform:translateX(130%)}
-  .project a{display:inline-flex;align-items:center;gap:5px;transition:gap .22s,color .22s}
-  .project a:hover{gap:11px;color:#666}
-  footer .foot span:last-child{transition:letter-spacing .25s,color .25s}
-  footer .foot span:last-child:hover{letter-spacing:1px;color:#222}
-}
-@media (prefers-reduced-motion:reduce){
-  .card,.feature-panel,.cta-box,.browser-card,.float-chip,.eyebrow,.icon,
-  .hero-meta>div,.feature-list span,.mock-cards>div{transition:none!important}
-}
-
-
-/* Site-wide hover feedback: subtle response on every visible element */
-@media (hover:hover) and (pointer:fine){
-  body *{transition-property:filter;transition-duration:.2s;transition-timing-function:ease}
-  body *:hover{filter:brightness(.965)}
-  a:hover,button:hover,.card:hover,.feature-panel:hover,.cta-box:hover,
-  .browser-card:hover,.float-chip:hover,.eyebrow:hover,.icon:hover,
-  .hero-meta>div:hover,.feature-list span:hover,.mock-cards>div:hover{
-    filter:brightness(1.015);
-  }
-  img:hover,svg:hover,video:hover,canvas:hover{filter:brightness(1.04) saturate(1.04)}
-}
-@media(prefers-reduced-motion:reduce){
-  body *{transition:none!important}
-}
