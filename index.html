@@ -52,12 +52,20 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:#777;font-size:12px
 .nav a:hover{background:rgba(255,255,255,.65);color:#111;transform:translateY(-1px)}
 .nav-cta{box-shadow:0 5px 18px rgba(0,0,0,.15),inset 0 1px 0 rgba(255,255,255,.16)}
 @media(max-width:760px){.nav.open{background:rgba(232,232,232,.88);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 14px 35px rgba(0,0,0,.14)}}
+
+/* Sliding liquid-glass active navigation pill */
+.nav{position:relative;isolation:isolate}
+.nav-liquid-pill{position:absolute;left:0;top:50%;height:34px;width:0;transform:translate(0,-50%);border:1px solid rgba(255,255,255,.9);border-radius:12px;background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(205,205,205,.58));box-shadow:0 4px 14px rgba(0,0,0,.10),inset 0 1px 0 rgba(255,255,255,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);opacity:0;pointer-events:none;transition:left .42s cubic-bezier(.2,.8,.2,1),width .42s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.nav a{position:relative;z-index:1}
+.nav a.is-active{color:#111}
+@media(max-width:760px){.nav-liquid-pill{display:none}.nav a.is-active{background:#d2d2d2;color:#111}}
+@media(prefers-reduced-motion:reduce){.nav-liquid-pill{transition:none}}
 </style>
 </head>
 <body>
 <header class="topbar">
 <a class="brand" href="#home">GenXultra <b>Web Studio</b></a>
-<nav class="nav" id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#work">Our Work</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+<nav class="nav" id="nav"><span class="nav-liquid-pill" aria-hidden="true"></span><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#work">Our Work</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
 <a class="nav-cta" href="#contact">Start a project ↗</a><button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
 </header>
 <main>
@@ -97,6 +105,29 @@ const menu=document.getElementById('menu'),nav=document.getElementById('nav');
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
 document.getElementById('year').textContent=new Date().getFullYear();
+/* Move the glass pill to the section currently in view. */
+const navLinks=[...nav.querySelectorAll('a[href^="#"]')],pill=nav.querySelector('.nav-liquid-pill');
+function setActiveSection(id){
+  const link=navLinks.find(a=>a.getAttribute('href')==='#'+id);
+  if(!link)return;
+  navLinks.forEach(a=>{const active=a===link;a.classList.toggle('is-active',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+  if(pill && window.matchMedia('(min-width: 761px)').matches){
+    const navBox=nav.getBoundingClientRect(),linkBox=link.getBoundingClientRect();
+    pill.style.left=(linkBox.left-navBox.left-5)+'px';pill.style.width=(linkBox.width+10)+'px';pill.style.opacity='1';
+  }else if(pill){pill.style.opacity='0'}
+}
+let scrollTick=false;
+function updateActiveOnScroll(){
+  scrollTick=false;
+  const marker=window.innerHeight*.38;
+  let current='home';
+  document.querySelectorAll('main section[id]').forEach(section=>{if(section.getBoundingClientRect().top<=marker)current=section.id});
+  setActiveSection(current);
+}
+window.addEventListener('scroll',()=>{if(!scrollTick){scrollTick=true;requestAnimationFrame(updateActiveOnScroll)}},{passive:true});
+window.addEventListener('resize',updateActiveOnScroll);
+navLinks.forEach(link=>link.addEventListener('click',()=>setActiveSection(link.getAttribute('href').slice(1))));
+updateActiveOnScroll();
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 </script>
