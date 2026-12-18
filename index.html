@@ -76,9 +76,23 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:#777;font-size:12px
 @media(max-width:760px){.hero{padding-top:125px}.hero-copy h1{font-size:clamp(43px,11vw,64px);letter-spacing:-2.8px}.hero-visual{height:330px;margin-top:0}.browser-card{width:88%;transform:none;animation:websiteFloatMobile 6s ease-in-out infinite}.orbit-one{width:290px;height:290px}.orbit-two{width:340px;height:230px}.chip-top{top:15px}.chip-bottom{bottom:12px}.mock-site{padding:16px}.mock-hero{padding:27px 7px 20px}.mock-title{font-size:37px}}
 @keyframes websiteFloatMobile{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @media(prefers-reduced-motion:reduce){.browser-card,.orbit,.float-chip,.visual-spark{animation:none!important}}
+
+/* Smooth scroll-progress and layered reveal motion */
+html{scroll-behavior:smooth}
+.scroll-progress{position:fixed;z-index:30;top:0;left:0;width:100%;height:3px;pointer-events:none;background:rgba(0,0,0,.06)}
+.scroll-progress span{display:block;width:100%;height:100%;background:linear-gradient(90deg,#555,#111,#999);transform:scaleX(0);transform-origin:left center;will-change:transform}
+.reveal{opacity:0;transform:translate3d(0,34px,0) scale(.985);filter:blur(3px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1),filter .75s}
+.reveal.show{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+.card.reveal:nth-child(3n+2){transition-delay:.08s}.card.reveal:nth-child(3n){transition-delay:.15s}
+.section-head.reveal{transform:translate3d(0,26px,0)}
+.hero-copy>*{animation:heroRise .8s both;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+.hero-copy>*:nth-child(1){animation-delay:.08s}.hero-copy>*:nth-child(2){animation-delay:.16s}.hero-copy>*:nth-child(3){animation-delay:.24s}.hero-copy>*:nth-child(4){animation-delay:.32s}.hero-copy>*:nth-child(5){animation-delay:.4s}
+@keyframes heroRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal,.reveal.show{opacity:1;transform:none;filter:none;transition:none}.hero-copy>*{animation:none}}
 </style>
 </head>
 <body>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"><span></span></div>
 <header class="topbar">
 <a class="brand" href="#home">GenXultra <b>Web Studio</b></a>
 <nav class="nav" id="nav"><span class="nav-liquid-pill" aria-hidden="true"></span><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#work">Our Work</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
@@ -134,6 +148,19 @@ const menu=document.getElementById('menu'),nav=document.getElementById('nav');
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
 document.getElementById('year').textContent=new Date().getFullYear();
+
+const progressFill=document.querySelector('#scrollProgress span');
+let progressQueued=false;
+function updateScrollProgress(){
+  progressQueued=false;
+  const maxScroll=document.documentElement.scrollHeight-window.innerHeight;
+  const amount=maxScroll>0?window.scrollY/maxScroll:0;
+  progressFill.style.transform='scaleX('+Math.min(1,Math.max(0,amount))+')';
+}
+window.addEventListener('scroll',()=>{if(!progressQueued){progressQueued=true;requestAnimationFrame(updateScrollProgress)}},{passive:true});
+window.addEventListener('resize',updateScrollProgress);
+updateScrollProgress();
+
 /* Move the glass pill to the section currently in view. */
 const navLinks=[...nav.querySelectorAll('a[href^="#"]')],pill=nav.querySelector('.nav-liquid-pill');
 function setActiveSection(id){
