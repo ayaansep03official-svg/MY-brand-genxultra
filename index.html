@@ -218,3 +218,19 @@ document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
   .card,.feature-panel,.cta-box,.browser-card,.float-chip,.eyebrow,.icon,
   .hero-meta>div,.feature-list span,.mock-cards>div{transition:none!important}
 }
+
+
+/* Site-wide hover feedback: subtle response on every visible element */
+@media (hover:hover) and (pointer:fine){
+  body *{transition-property:filter;transition-duration:.2s;transition-timing-function:ease}
+  body *:hover{filter:brightness(.965)}
+  a:hover,button:hover,.card:hover,.feature-panel:hover,.cta-box:hover,
+  .browser-card:hover,.float-chip:hover,.eyebrow:hover,.icon:hover,
+  .hero-meta>div:hover,.feature-list span:hover,.mock-cards>div:hover{
+    filter:brightness(1.015);
+  }
+  img:hover,svg:hover,video:hover,canvas:hover{filter:brightness(1.04) saturate(1.04)}
+}
+@media(prefers-reduced-motion:reduce){
+  body *{transition:none!important}
+}
