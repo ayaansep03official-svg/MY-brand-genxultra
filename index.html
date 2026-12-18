@@ -89,6 +89,56 @@ html{scroll-behavior:smooth}
 .hero-copy>*:nth-child(1){animation-delay:.08s}.hero-copy>*:nth-child(2){animation-delay:.16s}.hero-copy>*:nth-child(3){animation-delay:.24s}.hero-copy>*:nth-child(4){animation-delay:.32s}.hero-copy>*:nth-child(5){animation-delay:.4s}
 @keyframes heroRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal,.reveal.show{opacity:1;transform:none;filter:none;transition:none}.hero-copy>*{animation:none}}
+
+
+/* Day / Night theme switch */
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 12px;border:1px solid rgba(120,120,120,.35);border-radius:12px;background:rgba(255,255,255,.55);color:#171717;font-size:12px;font-weight:800;cursor:pointer;transition:transform .22s,background .3s,color .3s,box-shadow .22s}
+.theme-toggle:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.theme-toggle span:first-child{font-size:16px;line-height:1}
+html[data-theme="night"]{color-scheme:dark;--bg:#202020;--panel:#303030;--panel2:#292929;--text:#f2f2f2;--muted:#b8b8b8;--accent:#f5f5f5;--line:#484848}
+html[data-theme="night"] body{background:var(--bg);color:var(--text)}
+html[data-theme="night"] .topbar{background:linear-gradient(135deg,rgba(48,48,48,.88),rgba(28,28,28,.78));border-color:rgba(255,255,255,.16);box-shadow:0 12px 38px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+html[data-theme="night"] .topbar:after{background:linear-gradient(115deg,rgba(255,255,255,.08),transparent 38%,rgba(255,255,255,.03))}
+html[data-theme="night"] .brand b,html[data-theme="night"] .nav,html[data-theme="night"] .kicker,html[data-theme="night"] .hero-meta,html[data-theme="night"] footer,html[data-theme="night"] .project-tag{color:#aaa}
+html[data-theme="night"] .nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+html[data-theme="night"] .nav a.is-active{color:#fff}
+html[data-theme="night"] .nav-liquid-pill{background:linear-gradient(135deg,rgba(90,90,90,.9),rgba(45,45,45,.85));border-color:rgba(255,255,255,.2);box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+html[data-theme="night"] .nav-cta,html[data-theme="night"] .btn{background:#f2f2f2;color:#111;border-color:#f2f2f2}
+html[data-theme="night"] .btn.secondary{background:#383838;color:#f2f2f2;border-color:#555}
+html[data-theme="night"] .menu{color:#fff}
+html[data-theme="night"] .hero{background:radial-gradient(ellipse at 82% 18%,rgba(255,255,255,.08),transparent 38%)}
+html[data-theme="night"] .hero:before{background:radial-gradient(circle,rgba(255,255,255,.1),transparent 68%)}
+html[data-theme="night"] .eyebrow{background:#303030;border-color:#555;color:#ccc}
+html[data-theme="night"] .dot{background:#eee;box-shadow:0 0 10px #aaa}
+html[data-theme="night"] .gradient{background:linear-gradient(100deg,#fff 10%,#bbb 60%,#888);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="night"] .hero-meta strong{color:#f5f5f5}
+html[data-theme="night"] .card{background:#303030;border-color:#484848;box-shadow:0 5px 18px rgba(0,0,0,.2)}
+html[data-theme="night"] .card:hover{border-color:#777;box-shadow:0 18px 42px rgba(0,0,0,.38)}
+html[data-theme="night"] .icon{background:#414141;color:#f3f3f3}
+html[data-theme="night"] .feature-panel{background:linear-gradient(145deg,#353535,#252525);border-color:#484848}
+html[data-theme="night"] .feature-panel .big,html[data-theme="night"] .feature-list span:before,html[data-theme="night"] .project a{color:#f2f2f2}
+html[data-theme="night"] .project{background:linear-gradient(145deg,#353535,#252525)}
+html[data-theme="night"] .cta-box{background:linear-gradient(130deg,#353535,#252525);border-color:#484848}
+html[data-theme="night"] footer{border-color:#484848}
+html[data-theme="night"] .scroll-progress{background:rgba(255,255,255,.08)}
+html[data-theme="night"] .scroll-progress span{background:linear-gradient(90deg,#777,#fff,#aaa)}
+html[data-theme="night"] .browser-card{background:rgba(43,43,43,.9);border-color:rgba(255,255,255,.2);box-shadow:0 32px 75px rgba(0,0,0,.5),0 8px 24px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.1)}
+html[data-theme="night"] .browser-bar{background:#292929;border-color:#444;color:#aaa}
+html[data-theme="night"] .browser-bar>b{color:#ddd}
+html[data-theme="night"] .mock-site{background:linear-gradient(145deg,#383838,#252525)}
+html[data-theme="night"] .mock-nav strong,html[data-theme="night"] .mock-title{color:#f1f1f1}
+html[data-theme="night"] .mock-nav strong span,html[data-theme="night"] .mock-hero small{color:#aaa}
+html[data-theme="night"] .mock-nav>div i,html[data-theme="night"] .mock-line,html[data-theme="night"] .mock-line:after{background:#555}
+html[data-theme="night"] .mock-nav button,html[data-theme="night"] .mock-button{background:#eee}
+html[data-theme="night"] .mock-cards>div{background:#333;border-color:#555}
+html[data-theme="night"] .mock-cards b{background:linear-gradient(135deg,#555,#777)}
+html[data-theme="night"] .mock-cards i{background:#666}
+html[data-theme="night"] .orbit{border-color:rgba(255,255,255,.2)}
+html[data-theme="night"] .float-chip{background:rgba(48,48,48,.88);border-color:#555;color:#eee;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+html[data-theme="night"] .visual-spark{color:#ddd}
+html[data-theme="night"] .theme-toggle{background:#383838;border-color:#555;color:#f5f5f5}
+@media(max-width:760px){html[data-theme="night"] .nav{background:rgba(38,38,38,.96);border-color:#484848}html[data-theme="night"] .nav a.is-active{background:#484848;color:#fff}}
+@media(prefers-reduced-motion:reduce){.theme-toggle{transition:none}}
 </style>
 </head>
 <body>
@@ -96,7 +146,7 @@ html{scroll-behavior:smooth}
 <header class="topbar">
 <a class="brand" href="#home">GenXultra <b>Web Studio</b></a>
 <nav class="nav" id="nav"><span class="nav-liquid-pill" aria-hidden="true"></span><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#work">Our Work</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
-<a class="nav-cta" href="#contact">Start a project ↗</a><button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to night mode" title="Switch theme"><span id="themeIcon" aria-hidden="true">☾</span><span class="theme-label">Night</span></button><a class="nav-cta" href="#contact">Start a project ↗</a><button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
 </header>
 <main>
 <section class="hero" id="home"><div class="wrap hero-layout">
@@ -186,6 +236,26 @@ navLinks.forEach(link=>link.addEventListener('click',()=>setActiveSection(link.g
 updateActiveOnScroll();
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+/* Persist the visitor's day/night choice */
+const themeToggle=document.getElementById('themeToggle');
+const themeIcon=document.getElementById('themeIcon');
+const themeLabel=themeToggle.querySelector('.theme-label');
+function applyTheme(theme){
+  document.documentElement.setAttribute('data-theme',theme);
+  const night=theme==='night';
+  themeIcon.textContent=night?'☀':'☾';
+  themeLabel.textContent=night?'Day':'Night';
+  themeToggle.setAttribute('aria-label',night?'Switch to day mode':'Switch to night mode');
+  document.querySelector('meta[name="theme-color"]').content=night?'#202020':'#f5f5f5';
+}
+const savedTheme=localStorage.getItem('gx-web-studio-theme');
+applyTheme(savedTheme==='night'?'night':'day');
+themeToggle.addEventListener('click',()=>{
+  const next=document.documentElement.getAttribute('data-theme')==='night'?'day':'night';
+  applyTheme(next);
+  localStorage.setItem('gx-web-studio-theme',next);
+});
 </script>
 </body>
 </html>
