@@ -256,6 +256,32 @@ html[data-theme="night"] .theme-toggle{background:#383838;border-color:#555;colo
   }
 }
 
+
+/* Prevent the header from extending past narrow screens */
+@media (max-width: 760px){
+  .topbar{
+    left:12px;right:12px;transform:none;
+    width:auto;max-width:none;min-width:0;
+    display:flex;justify-content:space-between;
+    overflow:visible;
+  }
+  .topbar .brand{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .topbar .theme-toggle,.topbar .menu{flex:0 0 42px}
+  .topbar .nav-cta{display:none!important}
+}
+@media (min-width:761px) and (max-width:1000px){
+  .topbar{width:calc(100% - 24px);padding:9px 10px;gap:5px}
+  .brand{font-size:12px;white-space:nowrap;letter-spacing:-.5px}
+  .nav{gap:1px;font-size:10px;flex:1 1 auto;min-width:0;justify-content:center}
+  .nav a{padding:6px 4px;font-size:10px}
+  .theme-toggle{padding:7px 8px;gap:4px;font-size:10px;white-space:nowrap}
+  .nav-cta{padding:8px 9px;font-size:10px;white-space:nowrap}
+}
+@media (max-width:380px){
+  .topbar{left:8px;right:8px;padding:7px 8px;gap:6px}
+  .topbar .theme-toggle,.topbar .menu{flex-basis:39px;width:39px;min-width:39px}
+}
+
 </style>
 </head>
 <body>
