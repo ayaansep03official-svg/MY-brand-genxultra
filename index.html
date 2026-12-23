@@ -38,6 +38,17 @@ a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--m
 .project{min-height:220px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,#eaeaea,#d2d2d2)}
 .project-tag{font-size:11px;color:#777;text-transform:uppercase;letter-spacing:1.5px;font-weight:800}.project a{font-size:13px;color:#222;font-weight:700}
 .steps{counter-reset:step}.step{counter-increment:step}.step .icon:before{content:"0" counter(step);font-size:14px;font-weight:900}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.pricing-card{position:relative;padding:30px 26px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(150deg,#ededed,#dedede);box-shadow:0 12px 30px rgba(0,0,0,.07);display:flex;flex-direction:column;transition:transform .25s,border-color .25s,box-shadow .25s}
+.pricing-card:hover{transform:translateY(-8px);border-color:#777;box-shadow:0 20px 45px rgba(0,0,0,.14)}
+.pricing-card.featured{border:2px solid #287bff;box-shadow:0 15px 38px rgba(40,123,255,.14)}
+.pricing-card .plan-badge{position:absolute;top:17px;right:17px;padding:5px 9px;border-radius:99px;background:#287bff;color:#fff;font-size:10px;font-weight:850;letter-spacing:.7px}
+.pricing-card h3{font-size:20px;margin:0 0 5px}.pricing-card .plan-for{font-size:13px;color:var(--muted);min-height:42px}
+.pricing-card .price{font-size:42px;line-height:1.15;font-weight:900;letter-spacing:-2px;margin:15px 0 20px}.pricing-card .price small{font-size:13px;font-weight:600;letter-spacing:0;color:var(--muted)}
+.pricing-features{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:11px;flex:1;font-size:13px}.pricing-features li:before{content:"✓";color:#287bff;font-weight:900;margin-right:10px}
+.pricing-card .btn{width:100%;margin-top:auto}.pricing-note{margin-top:24px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.35);font-size:13px;color:var(--muted)}
+html[data-theme="night"] .pricing-card{background:linear-gradient(150deg,#353535,#252525);border-color:#484848}html[data-theme="night"] .pricing-card.featured{border-color:#287bff}html[data-theme="night"] .pricing-note{background:rgba(255,255,255,.035);border-color:#484848}
+@media(max-width:900px){.pricing-grid{grid-template-columns:1fr;max-width:560px}}
 .cta-box{padding:52px;border-radius:26px;border:1px solid #ddd;background:linear-gradient(130deg,#e5e5e5,#cfcfcf)}
 .contact-row{display:flex;justify-content:space-between;align-items:center;gap:25px;flex-wrap:wrap}.contact-note{font-size:13px;color:var(--muted);margin-top:18px}
 footer{padding:30px 0;border-top:1px solid var(--line);color:#777;font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
@@ -189,7 +200,7 @@ html[data-theme="night"] .theme-toggle{background:#383838;border-color:#555;colo
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"><span></span></div>
 <header class="topbar">
 <a class="brand" href="#home">GenXultra <b>Web Studio</b></a>
-<nav class="nav" id="nav"><span class="nav-liquid-pill" aria-hidden="true"></span><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#work">Our Work</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+<nav class="nav" id="nav"><span class="nav-liquid-pill" aria-hidden="true"></span><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#work">Our Work</a><a href="#pricing">Pricing</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
 <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to night mode" title="Switch theme"><span id="themeIcon" aria-hidden="true">☾</span><span class="theme-label">Night</span></button><a class="nav-cta" href="#contact">Start a project ↗</a><button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
 </header>
 <main>
@@ -233,6 +244,15 @@ html[data-theme="night"] .theme-toggle{background:#383838;border-color:#555;colo
 <article class="card project reveal"><div><div class="project-tag">Ecommerce · Online Store</div><h3>GenXultra Ecommerce</h3><p>A modern online storefront with product browsing and Daraz affiliate shopping.</p></div><a href="https://genxultra-ecommerce.pages.dev/" target="_blank" rel="noopener noreferrer">View live website ↗</a></article>
 
 </div></div></section>
+<section class="section" id="pricing"><div class="wrap">
+<div class="section-head reveal"><div class="kicker">Simple, transparent pricing</div><h2>Choose the right<br><span class="gradient">plan for your idea.</span></h2><p>Clear starting prices for your next website. Every project is discussed before work begins, so the final scope and price are agreed in advance.</p></div>
+<div class="pricing-grid">
+<article class="pricing-card reveal"><h3>Starter</h3><div class="plan-for">For personal projects and small businesses</div><div class="price">৳1,000 <small>/ starting</small></div><ul class="pricing-features"><li>Modern website design</li><li>Mobile-responsive layout</li><li>Basic animations</li><li>Contact information</li><li>Basic SEO setup</li><li>Basic support</li></ul><a class="btn secondary" href="#contact">Get Started ↗</a></article>
+<article class="pricing-card featured reveal"><span class="plan-badge">MOST POPULAR</span><h3>Business</h3><div class="plan-for">For growing businesses and brands</div><div class="price">৳2,500 <small>/ starting</small></div><ul class="pricing-features"><li>Premium UI design</li><li>Fully responsive layout</li><li>Smooth animations</li><li>Contact form</li><li>Social media integration</li><li>Basic SEO setup</li><li>Basic support</li></ul><a class="btn" href="#contact">Get Started ↗</a></article>
+<article class="pricing-card reveal"><h3>Premium</h3><div class="plan-for">For professional websites and advanced needs</div><div class="price">৳5,000 <small>/ starting</small></div><ul class="pricing-features"><li>Premium UI/UX design</li><li>Advanced animations</li><li>Fully responsive layout</li><li>Advanced features</li><li>Contact form</li><li>Social media integration</li><li>Advanced SEO setup</li><li>Priority support</li></ul><a class="btn secondary" href="#contact">Get Started ↗</a></article>
+</div>
+<div class="pricing-note reveal"><strong>Domain &amp; Hosting:</strong> Free hosting may be available for eligible websites. Custom domain registration is optional and charged separately at the provider's actual price. Paid hosting may also cost extra if your project requires it. Final pricing depends on the agreed features and project scope.</div>
+</div></section>
 <section class="section" id="process"><div class="wrap"><div class="section-head reveal"><div class="kicker">How it works</div><h2>A simple path from idea<br>to <span class="gradient">launch.</span></h2><p>Good websites start with a clear plan. Here's how a typical project can move forward.</p></div>
 <div class="grid steps"><article class="card step reveal"><div class="icon"></div><h3>Tell us your idea</h3><p>Share what your website is for, who it should reach and what you want it to do.</p></article><article class="card step reveal"><div class="icon"></div><h3>Plan & design</h3><p>We agree on the pages, visual direction, content and project scope before building.</p></article><article class="card step reveal"><div class="icon"></div><h3>Build & launch</h3><p>We develop the website, review it together and prepare it for publishing.</p></article></div></div></section>
 <section class="section" id="contact"><div class="wrap"><div class="cta-box reveal"><div class="contact-row"><div><div class="kicker">Have a project in mind?</div><h2>Let's make your idea<br><span class="gradient">real on the web.</span></h2><p class="muted">Tell us what you're imagining. Let's start with a conversation.</p></div><div class="actions"><a class="btn" href="https://wa.me/8801850553213" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></div></div><div class="contact-note">Project details, pricing and timelines are discussed before any work begins.</div></div></div></section>
