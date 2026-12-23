@@ -265,9 +265,10 @@ html[data-theme="night"] .theme-toggle{background:#383838;border-color:#555;colo
     display:flex;justify-content:space-between;
     overflow:visible;
   }
-  .topbar .brand{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
-  .topbar .theme-toggle,.topbar .menu{flex:0 0 42px}
-  .topbar .nav-cta{display:none!important}
+  .topbar .brand{order:1;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .topbar .nav-cta{order:2;display:inline-flex!important;flex:0 0 auto;padding:8px 10px;font-size:10px;line-height:1.2;white-space:nowrap;border-radius:10px}
+  .topbar .theme-toggle{order:3;flex:0 0 42px}
+  .topbar .menu{order:4;flex:0 0 42px}
 }
 @media (min-width:761px) and (max-width:1000px){
   .topbar{width:calc(100% - 24px);padding:9px 10px;gap:5px}
