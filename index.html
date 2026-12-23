@@ -283,13 +283,29 @@ html[data-theme="night"] .theme-toggle{background:#383838;border-color:#555;colo
   .topbar .theme-toggle,.topbar .menu{flex-basis:39px;width:39px;min-width:39px}
 }
 
+
+/* Optional add-on services */
+.addon-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.addon-card{padding:25px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(150deg,#ededed,#dedede);box-shadow:0 10px 28px rgba(0,0,0,.06);transition:transform .25s,border-color .25s,box-shadow .25s}
+.addon-card:hover{transform:translateY(-6px);border-color:#888;box-shadow:0 17px 38px rgba(0,0,0,.12)}
+.addon-card h3{margin:0 0 5px;font-size:20px}.addon-card .addon-subtitle{margin:0 0 18px;color:var(--muted);font-size:13px}
+.addon-list{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.addon-list li{padding-bottom:13px;border-bottom:1px solid var(--line)}
+.addon-list li:last-child{padding-bottom:0;border-bottom:0}
+.addon-name{display:block;font-size:14px;font-weight:800}.addon-price{display:block;margin-top:2px;font-size:13px;font-weight:800;color:#555}
+.addon-detail{display:block;margin-top:4px;color:var(--muted);font-size:12px;line-height:1.5}
+html[data-theme="night"] .addon-card{background:linear-gradient(150deg,#353535,#252525);border-color:#484848}
+html[data-theme="night"] .addon-card:hover{border-color:#777}
+html[data-theme="night"] .addon-price{color:#ddd}
+@media(max-width:900px){.addon-grid{grid-template-columns:1fr;max-width:650px}}
+
 </style>
 </head>
 <body>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"><span></span></div>
 <header class="topbar">
 <a class="brand" href="#home">GenXultra <b>Web Studio</b></a>
-<nav class="nav" id="nav"><span class="nav-liquid-pill" aria-hidden="true"></span><a href="#home">Home</a><a href="#about">About</a><a href="#work">Our Work</a><a href="#pricing">Pricing</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+<nav class="nav" id="nav"><span class="nav-liquid-pill" aria-hidden="true"></span><a href="#home">Home</a><a href="#about">About</a><a href="#work">Our Work</a><a href="#pricing">Pricing</a><a href="#add-ons">Add-ons</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
 <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to night mode" title="Switch theme"><span id="themeIcon" aria-hidden="true">☾</span><span class="theme-label">Night</span></button><a class="nav-cta" href="#pricing">Start a project ↗</a><button class="menu" id="menu" type="button" aria-label="Open navigation" aria-controls="nav" aria-expanded="false">☰</button>
 </header>
 <main>
@@ -334,6 +350,31 @@ html[data-theme="night"] .theme-toggle{background:#383838;border-color:#555;colo
 <article class="pricing-card featured reveal"><span class="plan-badge">MOST POPULAR</span><h3>Business</h3><div class="plan-for">For growing businesses and brands</div><div class="price">৳2,500 <small>/ starting</small></div><ul class="pricing-features"><li>Premium UI design</li><li>Fully responsive layout</li><li>Unlimited color customization</li><li>Smooth animations</li><li>Contact form</li><li>Social media integration</li><li>SEO Support</li><li>Full support</li><li><strong>2 months free service</strong> after launch</li><li>Then ৳300/month for continued service</li></ul><a class="example-btn" href="https://genxultra-business-example.pages.dev/" target="_blank" rel="noopener noreferrer">View Example ↗</a><a class="btn" href="#contact">Get Started ↗</a></article>
 <article class="pricing-card reveal"><h3>Premium</h3><div class="plan-for">For professional websites and advanced needs</div><div class="price">৳5,000 <small>/ starting</small></div><ul class="pricing-features"><li>Premium UI/UX design</li><li>Advanced animations</li><li>Unlimited color customization</li><li>Fully responsive layout</li><li>Advanced features</li><li>Contact form</li><li>Social media integration</li><li>SEO Support</li><li>Priority support</li><li><strong>4 months free service</strong> after launch</li><li>Then ৳300/month for continued service</li></ul><a class="example-btn" href="https://genxultra-premium-example.pages.dev/" target="_blank" rel="noopener noreferrer">View Example ↗</a><a class="btn secondary" href="#contact">Get Started ↗</a></article>
 </div>
+
+<section class="section" id="add-ons"><div class="wrap">
+<div class="section-head reveal"><div class="kicker">Make it your own</div><h2>Optional Add-on <span class="gradient">Services.</span></h2><p>Add extra features to your selected package when you need them. Add-ons are optional and do not replace the features included in a higher package.</p></div>
+<div class="addon-grid">
+<article class="addon-card reveal"><h3>Starter Add-ons</h3><p class="addon-subtitle">Extra options for Starter websites.</p><ul class="addon-list">
+<li><span class="addon-name">Extra Page</span><span class="addon-price">৳20</span><span class="addon-detail">Page setup charge only. Page design, content and requested features are priced separately.</span></li>
+<li><span class="addon-name">WhatsApp Chat Button</span><span class="addon-price">৳100</span><span class="addon-detail">A button that lets visitors start a WhatsApp conversation.</span></li>
+<li><span class="addon-name">Contact Form</span><span class="addon-price">৳250</span><span class="addon-detail">A basic form for visitors to send an enquiry. Any required form service or backend is quoted separately.</span></li>
+<li><span class="addon-name">Social Media Links</span><span class="addon-price">৳100</span><span class="addon-detail">Links to the business's selected social media profiles.</span></li>
+<li><span class="addon-name">Extra Animation</span><span class="addon-price">৳200</span><span class="addon-detail">Additional animation work beyond the Starter package's included basic animations.</span></li>
+</ul></article>
+<article class="addon-card reveal"><h3>Business Add-ons</h3><p class="addon-subtitle">Extra options for Business websites.</p><ul class="addon-list">
+<li><span class="addon-name">Extra Page</span><span class="addon-price">৳20</span><span class="addon-detail">Page setup charge only. Page design, content and requested features are priced separately.</span></li>
+<li><span class="addon-name">Extra Animation Effects</span><span class="addon-price">৳150</span><span class="addon-detail">Includes up to 2 additional animation effects.</span></li>
+<li><span class="addon-name">Custom Section Design</span><span class="addon-price">Price depends on requirements</span><span class="addon-detail">A new section designed for your needs. Final price depends on its layout, content and complexity.</span></li>
+</ul></article>
+<article class="addon-card reveal"><h3>Premium Add-ons</h3><p class="addon-subtitle">Special enhancements for Premium websites.</p><ul class="addon-list">
+<li><span class="addon-name">Extra Page</span><span class="addon-price">৳20</span><span class="addon-detail">Page setup charge only. Page design, content and requested features are priced separately.</span></li>
+<li><span class="addon-name">Advanced 3D Animation</span><span class="addon-price">৳150+</span><span class="addon-detail">Starting price includes 2 3D animation effects. More effects or complex work may cost extra.</span></li>
+<li><span class="addon-name">Advanced Product Showcase</span><span class="addon-price">৳200+</span><span class="addon-detail">Enhanced product presentation. Final price depends on product count, layout and interactions.</span></li>
+</ul></article>
+</div>
+<div class="pricing-note reveal"><strong>Optional Add-on Notes:</strong> Add-on prices are starting prices where indicated. Extra Page pricing covers page setup only; design, content entry and additional functionality are charged separately. We will confirm the exact scope and any additional costs with you before starting. Features already included in your selected package will not be charged again as add-ons. Third-party paid services, if required, are billed separately with your approval.</div>
+</div></section>
+
 <div class="pricing-note reveal"><strong>Important Package Information:</strong> Starter includes 1 month, Business includes 2 months, and Premium includes 4 months of free post-launch service. After the free service period, ongoing service costs ৳300 per month for all plans. This covers website support and minor updates; new features or major changes may cost extra. <strong>Domain &amp; Hosting:</strong> Free hosting may be available for eligible websites. Custom domain registration is optional and charged separately at the provider's actual price. Paid hosting may also cost extra if your project requires it. Final pricing depends on the agreed features and project scope.</div>
 <div class="pricing-note reveal"><strong>Hosting &amp; Usage Policy:</strong> Website hosting, bandwidth, requests and other resource usage are subject to the limits and policies of the selected hosting provider and plan. If a website exceeds included limits or requires additional resources, a paid upgrade or extra charges may be necessary. We will inform the client and obtain approval before making any paid upgrade or incurring additional hosting costs. Actual limits and charges depend on the provider and the selected plan.</div>
 
