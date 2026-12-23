@@ -197,6 +197,65 @@ html[data-theme="night"] .theme-toggle{background:#383838;border-color:#555;colo
 @media(prefers-reduced-motion:reduce){
   body *{transition:none!important}
 }
+
+/* Mobile navigation and layout fixes */
+@media (max-width: 760px){
+  .topbar{width:calc(100% - 24px);top:10px;padding:8px 11px;gap:8px;border-radius:18px}
+  .brand{font-size:14px;white-space:nowrap;letter-spacing:-.45px}
+  .theme-toggle{width:42px;min-width:42px;height:42px;padding:0;gap:0;border-radius:11px}
+  .theme-toggle .theme-label{display:none}
+  .menu{width:42px;min-width:42px;height:42px;padding:0;display:grid;place-items:center;border:1px solid rgba(120,120,120,.3);border-radius:11px;font-size:23px;line-height:1;cursor:pointer}
+  .nav,.nav.open{
+    position:absolute;
+    top:calc(100% + 9px);
+    left:0;right:0;width:100%;
+    display:none;
+    flex-direction:column;align-items:stretch;gap:4px;
+    padding:10px;
+    border:1px solid var(--line);border-radius:17px;
+    background:rgba(235,235,235,.96);
+    box-shadow:0 16px 38px rgba(0,0,0,.16);
+    z-index:25;
+  }
+  .nav.open{display:flex}
+  .nav a{display:flex;align-items:center;min-height:44px;padding:10px 13px;border-radius:10px;font-size:14px}
+  .nav a:active,.nav a.is-active{background:#d2d2d2;color:#111}
+  .nav-liquid-pill{display:none!important}
+  .hero{padding-top:125px}
+  .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}
+  .pricing-card{padding:26px 21px}
+  .pricing-card .plan-badge{top:14px;right:13px;font-size:9px}
+  .pricing-card h3{padding-right:95px}
+  .cta-box{padding:24px 20px}
+  .contact-row{align-items:flex-start}
+  .contact-row .actions,.contact-row .btn{width:100%}
+  .hero-meta>div{min-width:calc(50% - 12px)}
+}
+@media (max-width:380px){
+  .topbar{width:calc(100% - 16px);padding:7px 8px;gap:6px}
+  .brand{font-size:12.5px}
+  .theme-toggle,.menu{width:39px;min-width:39px;height:39px}
+  .hero-copy h1{font-size:42px;letter-spacing:-2.2px}
+  .hero-visual{height:300px}
+  .float-chip{font-size:9px;padding:8px 10px}
+  .pricing-card{padding:24px 16px}
+}
+@media (min-width:761px) and (max-width:900px){
+  .topbar{padding:10px 12px;gap:8px}
+  .nav{gap:7px;font-size:11px}
+  .nav a{padding:6px 5px}
+  .nav-cta{padding:9px 10px;font-size:11px}
+  .theme-toggle{padding:8px}
+}
+@media (max-width:760px){
+  html[data-theme="night"] .nav,html[data-theme="night"] .nav.open{
+    background:rgba(35,35,35,.97);border-color:#484848
+  }
+  html[data-theme="night"] .nav a:active,html[data-theme="night"] .nav a.is-active{
+    background:#484848;color:#fff
+  }
+}
+
 </style>
 </head>
 <body>
@@ -204,7 +263,7 @@ html[data-theme="night"] .theme-toggle{background:#383838;border-color:#555;colo
 <header class="topbar">
 <a class="brand" href="#home">GenXultra <b>Web Studio</b></a>
 <nav class="nav" id="nav"><span class="nav-liquid-pill" aria-hidden="true"></span><a href="#home">Home</a><a href="#about">About</a><a href="#work">Our Work</a><a href="#pricing">Pricing</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
-<button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to night mode" title="Switch theme"><span id="themeIcon" aria-hidden="true">☾</span><span class="theme-label">Night</span></button><a class="nav-cta" href="#pricing">Start a project ↗</a><button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to night mode" title="Switch theme"><span id="themeIcon" aria-hidden="true">☾</span><span class="theme-label">Night</span></button><a class="nav-cta" href="#pricing">Start a project ↗</a><button class="menu" id="menu" type="button" aria-label="Open navigation" aria-controls="nav" aria-expanded="false">☰</button>
 </header>
 <main>
 <section class="hero" id="home"><div class="wrap hero-layout">
@@ -318,6 +377,39 @@ themeToggle.addEventListener('click',()=>{
   applyTheme(next);
   localStorage.setItem('gx-web-studio-theme',next);
 });
+
+// Close the mobile menu when tapping outside it, pressing Escape, or returning to desktop.
+document.addEventListener('click',event=>{
+  if(!nav.classList.contains('open'))return;
+  if(!nav.contains(event.target)&&!menu.contains(event.target)){
+    nav.classList.remove('open');
+    menu.setAttribute('aria-expanded','false');
+    menu.setAttribute('aria-label','Open navigation');
+    menu.textContent='☰';
+  }
+});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&nav.classList.contains('open')){
+    nav.classList.remove('open');
+    menu.setAttribute('aria-expanded','false');
+    menu.setAttribute('aria-label','Open navigation');
+    menu.textContent='☰';
+    menu.focus();
+  }
+});
+window.addEventListener('resize',()=>{
+  if(window.innerWidth>760&&nav.classList.contains('open')){
+    nav.classList.remove('open');
+    menu.setAttribute('aria-expanded','false');
+    menu.setAttribute('aria-label','Open navigation');
+    menu.textContent='☰';
+  }
+});
+menu.addEventListener('click',()=>{
+  const isOpen=nav.classList.contains('open');
+  menu.setAttribute('aria-label',isOpen?'Close navigation':'Open navigation');
+});
+
 </script>
 </body>
 </html>
