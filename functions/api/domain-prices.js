@@ -1,5 +1,12 @@
 import { hasValidSession } from "../_auth.js";
 
+async function ensureDescriptionColumn(db) {
+  const columns = await db.prepare("PRAGMA table_info(domain_prices)").all();
+  if (!(columns.results || []).some(column => column.name === "description")) {
+    await db.prepare("ALTER TABLE domain_prices ADD COLUMN description TEXT NOT NULL DEFAULT ''").run();
+  }
+}
+
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
@@ -30,9 +37,11 @@ export async function onRequest({ request, env }) {
   }
 
   try {
+    await ensureDescriptionColumn(env.WEBSTUDIO_DB);
+
     if (request.method === "GET") {
       const { results } = await env.WEBSTUDIO_DB
-        .prepare("SELECT id, extension, price, is_active, updated_at FROM domain_prices ORDER BY extension")
+        .prepare("SELECT id, extension, price, description, is_active, updated_at FROM domain_prices ORDER BY extension")
         .all();
       return json({ prices: results || [] });
     }
@@ -60,6 +69,9 @@ export async function onRequest({ request, env }) {
     if (!/^\.[a-z0-9-]{2,15}$/.test(extension)) {
       return json({ error: "Enter a valid domain extension, for example .com." }, 400);
     }
+    if (description.length > 240) {
+      return json({ error: "Description must be 240 characters or fewer." }, 400);
+    }
     if (!Number.isFinite(price) || price < 0 || price > 100000000) {
       return json({ error: "Enter a valid price between 0 and 100,000,000." }, 400);
     }
@@ -67,11 +79,11 @@ export async function onRequest({ request, env }) {
     const isActive = body?.is_active === false || body?.is_active === 0 ? 0 : 1;
 
     await env.WEBSTUDIO_DB.prepare(
-      "INSERT INTO domain_prices (extension, price, is_active, updated_at) VALUES (?, ?, ?, CURRENT_TIMESTAMP) ON CONFLICT(extension) DO UPDATE SET price = excluded.price, is_active = excluded.is_active, updated_at = CURRENT_TIMESTAMP"
-    ).bind(extension, price, isActive).run();
+      "INSERT INTO domain_prices (extension, price, description, is_active, updated_at) VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP) ON CONFLICT(extension) DO UPDATE SET price = excluded.price, description = excluded.description, is_active = excluded.is_active, updated_at = CURRENT_TIMESTAMP"
+    ).bind(extension, price, description, isActive).run();
 
     const saved = await env.WEBSTUDIO_DB.prepare(
-      "SELECT id, extension, price, is_active, updated_at FROM domain_prices WHERE extension = ?"
+      "SELECT id, extension, price, description, is_active, updated_at FROM domain_prices WHERE extension = ?"
     ).bind(extension).first();
 
     return json({ ok: true, price: saved });
