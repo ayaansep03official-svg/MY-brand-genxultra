@@ -1,0 +1,71 @@
+import { hasValidSession } from "../_auth.js";
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store"
+    }
+  });
+}
+
+export async function onRequest({ request, env }) {
+  if (!["GET", "POST"].includes(request.method)) {
+    return json({ error: "Method not allowed." }, 405);
+  }
+
+  const origin = request.headers.get("Origin");
+  const url = new URL(request.url);
+  if (origin && origin !== url.origin) {
+    return json({ error: "Request not allowed." }, 403);
+  }
+
+  if (!await hasValidSession(request, env)) {
+    return json({ error: "Your admin session has expired. Please log in again." }, 401);
+  }
+
+  if (!env.WEBSTUDIO_DB) {
+    return json({ error: "Database binding WEBSTUDIO_DB is missing. Check the Pages D1 binding." }, 503);
+  }
+
+  try {
+    if (request.method === "GET") {
+      const { results } = await env.WEBSTUDIO_DB
+        .prepare("SELECT id, extension, price, is_active, updated_at FROM domain_prices ORDER BY extension")
+        .all();
+      return json({ prices: results || [] });
+    }
+
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return json({ error: "Invalid JSON request." }, 400);
+    }
+
+    const extension = typeof body?.extension === "string" ? body.extension.trim().toLowerCase() : "";
+    const price = Number(body?.price);
+
+    if (!/^\\.[a-z0-9-]{2,15}$/.test(extension)) {
+      return json({ error: "Enter a valid domain extension, for example .com." }, 400);
+    }
+    if (!Number.isFinite(price) || price < 0 || price > 100000000) {
+      return json({ error: "Enter a valid price between 0 and 100,000,000." }, 400);
+    }
+
+    const isActive = body?.is_active === false || body?.is_active === 0 ? 0 : 1;
+
+    await env.WEBSTUDIO_DB.prepare(
+      "INSERT INTO domain_prices (extension, price, is_active, updated_at) VALUES (?, ?, ?, CURRENT_TIMESTAMP) ON CONFLICT(extension) DO UPDATE SET price = excluded.price, is_active = excluded.is_active, updated_at = CURRENT_TIMESTAMP"
+    ).bind(extension, price, isActive).run();
+
+    const saved = await env.WEBSTUDIO_DB.prepare(
+      "SELECT id, extension, price, is_active, updated_at FROM domain_prices WHERE extension = ?"
+    ).bind(extension).first();
+
+    return json({ ok: true, price: saved });
+  } catch (error) {
+    return json({ error: "Could not access domain prices. Check that the domain_prices table exists." }, 500);
+  }
+}
