@@ -6,13 +6,14 @@
 <title>Admin Dashboard | GenXultra Web Studio</title>
 <style>
 :root{--bg:#0b0d10;--panel:#14181e;--panel2:#1b2028;--line:#29313b;--text:#f4f6f8;--muted:#9aa4b2;--red:#ff424b;--green:#45d6a0;--amber:#f2bd58}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#301317 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:248px 1fr}.side{position:sticky;top:0;height:100vh;padding:25px 17px;background:rgba(15,18,23,.94);border-right:1px solid var(--line)}.logo{font-weight:900;font-size:19px;letter-spacing:-.7px;padding:4px 12px 30px}.logo span{color:var(--red)}.label{font-size:10px;text-transform:uppercase;letter-spacing:1.7px;color:#697483;padding:13px 12px 8px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#aeb7c2;text-align:left;padding:11px 12px;border-radius:11px;display:flex;gap:12px;align-items:center}.nav button:hover,.nav button.active{background:#282027;color:white}.nav button.active{box-shadow:inset 3px 0 var(--red)}.ico{width:19px;text-align:center}.side-foot{position:absolute;bottom:22px;left:20px;right:20px;border-top:1px solid var(--line);padding:15px 5px;color:var(--muted);font-size:12px}.main{min-width:0;padding:28px clamp(18px,4vw,48px) 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:30px}.eyebrow{color:var(--red);font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}.top h1{font-size:clamp(25px,3vw,34px);letter-spacing:-1.2px;margin:5px 0}.muted{color:var(--muted)}.profile{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--panel);padding:8px 12px;border-radius:14px}.avatar{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#ff424b,#8b1720);display:grid;place-items:center;font-weight:900}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.card{background:linear-gradient(145deg,#171c23,#11151a);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 12px 35px #0002}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.stat-icon{width:35px;height:35px;border-radius:11px;background:#302026;color:#ff6670;display:grid;place-items:center}.stat-num{font-size:30px;font-weight:850;letter-spacing:-1px;margin:13px 0 2px}.stat-note{font-size:12px;color:var(--muted)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:30px 0 14px}.section-head h2{font-size:18px;margin:0}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 13px;border-radius:10px;font-weight:700}.btn.primary{background:var(--red);border-color:var(--red);color:#fff}.btn:hover{filter:brightness(1.12)}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:15px;background:var(--panel)}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);font-size:13px}th{color:#8792a0;font-size:11px;text-transform:uppercase;letter-spacing:1px}tr:last-child td{border-bottom:0}.client{display:flex;align-items:center;gap:10px;font-weight:700}.mini{width:32px;height:32px;border-radius:10px;background:#292f39;display:grid;place-items:center;color:#ff7c83}.pill{display:inline-flex;padding:4px 9px;border-radius:99px;font-size:11px;font-weight:800;background:#16372e;color:var(--green)}.pill.pending{background:#3b301b;color:var(--amber)}.actions{display:flex;gap:7px}.small{padding:6px 9px;font-size:12px}.two{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quick button{min-height:84px;text-align:left;padding:15px;border:1px solid var(--line);border-radius:13px;background:#171c23;color:var(--text)}.quick button b{display:block;margin-bottom:5px}.quick button span{font-size:12px;color:var(--muted)}.view{display:none}.view.active{display:block}.empty{padding:28px;text-align:center;color:var(--muted)}.notice{border:1px solid #5a4524;background:#2a2114;color:#f4d18b;border-radius:12px;padding:12px 14px;font-size:12px;margin-top:20px}.mobile-menu{display:none}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#301317 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}.login-gate{width:min(420px,calc(100% - 32px));margin:9vh auto 0;padding:30px;background:linear-gradient(145deg,#191e25,#11151a);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 80px #0008}.login-gate h1{margin:8px 0;font-size:28px}.login-gate label{display:block;margin:22px 0 8px;font-weight:700;font-size:13px}.login-gate input{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:#0c1015;color:white}.login-gate button{width:100%;margin-top:14px}.login-message{min-height:22px;margin-top:12px;color:#ff858b;font-size:13px}.app{min-height:100vh;display:grid;grid-template-columns:248px 1fr}.side{position:sticky;top:0;height:100vh;padding:25px 17px;background:rgba(15,18,23,.94);border-right:1px solid var(--line)}.logo{font-weight:900;font-size:19px;letter-spacing:-.7px;padding:4px 12px 30px}.logo span{color:var(--red)}.label{font-size:10px;text-transform:uppercase;letter-spacing:1.7px;color:#697483;padding:13px 12px 8px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#aeb7c2;text-align:left;padding:11px 12px;border-radius:11px;display:flex;gap:12px;align-items:center}.nav button:hover,.nav button.active{background:#282027;color:white}.nav button.active{box-shadow:inset 3px 0 var(--red)}.ico{width:19px;text-align:center}.side-foot{position:absolute;bottom:22px;left:20px;right:20px;border-top:1px solid var(--line);padding:15px 5px;color:var(--muted);font-size:12px}.main{min-width:0;padding:28px clamp(18px,4vw,48px) 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:30px}.eyebrow{color:var(--red);font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}.top h1{font-size:clamp(25px,3vw,34px);letter-spacing:-1.2px;margin:5px 0}.muted{color:var(--muted)}.profile{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--panel);padding:8px 12px;border-radius:14px}.avatar{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#ff424b,#8b1720);display:grid;place-items:center;font-weight:900}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.card{background:linear-gradient(145deg,#171c23,#11151a);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 12px 35px #0002}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.stat-icon{width:35px;height:35px;border-radius:11px;background:#302026;color:#ff6670;display:grid;place-items:center}.stat-num{font-size:30px;font-weight:850;letter-spacing:-1px;margin:13px 0 2px}.stat-note{font-size:12px;color:var(--muted)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:30px 0 14px}.section-head h2{font-size:18px;margin:0}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 13px;border-radius:10px;font-weight:700}.btn.primary{background:var(--red);border-color:var(--red);color:#fff}.btn:hover{filter:brightness(1.12)}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:15px;background:var(--panel)}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);font-size:13px}th{color:#8792a0;font-size:11px;text-transform:uppercase;letter-spacing:1px}tr:last-child td{border-bottom:0}.client{display:flex;align-items:center;gap:10px;font-weight:700}.mini{width:32px;height:32px;border-radius:10px;background:#292f39;display:grid;place-items:center;color:#ff7c83}.pill{display:inline-flex;padding:4px 9px;border-radius:99px;font-size:11px;font-weight:800;background:#16372e;color:var(--green)}.pill.pending{background:#3b301b;color:var(--amber)}.actions{display:flex;gap:7px}.small{padding:6px 9px;font-size:12px}.two{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quick button{min-height:84px;text-align:left;padding:15px;border:1px solid var(--line);border-radius:13px;background:#171c23;color:var(--text)}.quick button b{display:block;margin-bottom:5px}.quick button span{font-size:12px;color:var(--muted)}.view{display:none}.view.active{display:block}.empty{padding:28px;text-align:center;color:var(--muted)}.notice{border:1px solid #5a4524;background:#2a2114;color:#f4d18b;border-radius:12px;padding:12px 14px;font-size:12px;margin-top:20px}.mobile-menu{display:none}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
 @media(max-width:650px){.app{grid-template-columns:1fr}.side{position:relative;height:auto;padding:14px;border-right:0;border-bottom:1px solid var(--line)}.logo{padding:4px 8px 12px}.side .label,.side-foot{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.main{padding:22px 15px 40px}.top{align-items:flex-start}.profile .who{display:none}.grid{gap:9px}.card{padding:14px}.stat-num{font-size:25px}.quick{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<div class="app">
+<section class="login-gate" id="loginGate"><div class="eyebrow">Owner access</div><h1>Welcome back</h1><p class="muted">Sign in to open your studio dashboard.</p><form id="adminLoginForm"><label for="adminPassword">Admin password</label><input id="adminPassword" type="password" autocomplete="current-password" maxlength="1024" placeholder="Enter your admin password" required><button class="btn primary" id="adminLoginButton" type="submit">Sign in securely</button><div class="login-message" id="adminLoginMessage" role="status" aria-live="polite"></div></form></section>
+<div class="app hidden" id="adminApp">
 <aside class="side">
   <div class="logo">GenXultra <span>Web Studio</span></div>
   <div class="label">Workspace</div>
@@ -112,10 +113,53 @@
 const titles={overview:['Dashboard Overview','A quick look at your clients and projects.'],clients:['Client Management','Keep client details and service status organized.'],websites:['Website Management','Manage each client website and its design workflow.'],requests:['Client Requests','Review requested changes before starting work.'],updates:['Updates & Publishing','Track your design changes and publishing workflow.'], 'domain-prices':['Domain Price Manager','Add and update the domain extension prices shown to customers.']};
 function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));document.getElementById('pageTitle').textContent=titles[id][0];document.getElementById('pageSub').textContent=titles[id][1];if(id==='domain-prices')loadDomainPrices();window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
-document.getElementById('logoutBtn').addEventListener('click',async()=>{try{await fetch('/api/logout',{method:'POST'});}finally{window.location.replace('/admin-login.html');}});
+const loginGate=document.getElementById('loginGate');
+const adminApp=document.getElementById('adminApp');
+const loginForm=document.getElementById('adminLoginForm');
+const loginMessage=document.getElementById('adminLoginMessage');
+function showLogin(){loginGate.classList.remove('hidden');adminApp.classList.add('hidden');}
+function showDashboard(){loginGate.classList.add('hidden');adminApp.classList.remove('hidden');}
+async function verifyAdminSession(){
+  try{
+    const response=await fetch('/api/domain-prices',{credentials:'same-origin',cache:'no-store'});
+    if(response.status===401){showLogin();return;}
+    showDashboard();
+    if(response.ok){const data=await response.json();renderDomainPrices(data.prices||[]);}
+    else if(response.status!==503){showLogin();}
+  }catch(error){showLogin();loginMessage.textContent='Could not verify your login. Please try again.';}
+}
+loginForm.addEventListener('submit',async event=>{
+  event.preventDefault();const button=document.getElementById('adminLoginButton');
+  button.disabled=true;button.textContent='Signing in…';loginMessage.textContent='';
+  try{
+    const response=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:document.getElementById('adminPassword').value})});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.error||'Unable to sign in.');
+    document.getElementById('adminPassword').value='';
+    showDashboard();await loadDomainPrices();
+  }catch(error){loginMessage.textContent=error.message;document.getElementById('adminPassword').value='';}
+  finally{button.disabled=false;button.textContent='Sign in securely';}
+});
+document.getElementById('logoutBtn').addEventListener('click',async()=>{
+  try{await fetch('/api/logout',{method:'POST',credentials:'same-origin'});}
+  finally{showLogin();loginMessage.textContent='You have been logged out.';window.scrollTo({top:0,behavior:'smooth'});}
+});
 function addClient(){const name=prompt('Client or business name?');if(!name)return;const type=prompt('Business type?','Business')||'Business';const row=document.createElement('tr');row.innerHTML='<td><div class="client"><span class="mini"></span></div></td><td></td><td>Not connected</td><td><span class="pill pending">New</span></td><td><button class="btn small">Manage</button></td>';row.querySelector('.client').append(document.createTextNode(name));row.querySelectorAll('td')[1].textContent=type;document.getElementById('clientRows').append(row);document.getElementById('clientCount').textContent=Number(document.getElementById('clientCount').textContent)+1;}
 function addWebsite(){const name=prompt('Website/project name?');if(!name)return;alert(name+' noted for this demo. Persistent website records will be added after database setup.');}
 
+function renderDomainPrices(prices){
+  const rows=document.getElementById('domainPriceRows');
+  const message=document.getElementById('domainPriceMessage');
+  if(!prices.length){rows.innerHTML='<tr><td colspan="5" class="empty">No domain prices saved yet.</td></tr>';message.textContent='Database connected. Add your first extension above.';return;}
+  rows.innerHTML='';
+  prices.forEach(item=>{
+    const tr=document.createElement('tr');
+    const cells=[item.extension,'৳'+Number(item.price).toLocaleString('en-BD'),Number(item.is_active)?'Active':'Hidden',item.updated_at||'—'];
+    cells.forEach((value,index)=>{const td=document.createElement('td');td.textContent=value;if(index===2){const pill=document.createElement('span');pill.className='pill'+(Number(item.is_active)?'':' pending');pill.textContent=value;td.textContent='';td.append(pill);}tr.append(td);});
+    const action=document.createElement('td');const edit=document.createElement('button');edit.className='btn small';edit.textContent='Edit';edit.addEventListener('click',()=>{document.getElementById('domainExtension').value=item.extension;document.getElementById('domainPrice').value=item.price;document.getElementById('domainActive').value=String(Number(item.is_active));document.getElementById('domainExtension').focus();});action.append(edit);tr.append(action);rows.append(tr);
+  });
+  message.textContent='Prices loaded successfully.';
+}
 async function loadDomainPrices(){
   const rows=document.getElementById('domainPriceRows');
   const message=document.getElementById('domainPriceMessage');
@@ -124,16 +168,7 @@ async function loadDomainPrices(){
     const response=await fetch('/api/domain-prices',{credentials:'same-origin',cache:'no-store'});
     const data=await response.json();
     if(!response.ok) throw new Error(data.error||'Could not load prices.');
-    const prices=data.prices||[];
-    if(!prices.length){rows.innerHTML='<tr><td colspan="5" class="empty">No domain prices saved yet.</td></tr>';message.textContent='Database connected. Add your first extension above.';return;}
-    rows.innerHTML='';
-    prices.forEach(item=>{
-      const tr=document.createElement('tr');
-      const cells=[item.extension,'৳'+Number(item.price).toLocaleString('en-BD'),Number(item.is_active)?'Active':'Hidden',item.updated_at||'—'];
-      cells.forEach((value,index)=>{const td=document.createElement('td');td.textContent=value;if(index===2){const pill=document.createElement('span');pill.className='pill'+(Number(item.is_active)?'':' pending');pill.textContent=value;td.textContent='';td.append(pill);}tr.append(td);});
-      const action=document.createElement('td');const edit=document.createElement('button');edit.className='btn small';edit.textContent='Edit';edit.addEventListener('click',()=>{document.getElementById('domainExtension').value=item.extension;document.getElementById('domainPrice').value=item.price;document.getElementById('domainActive').value=String(Number(item.is_active));document.getElementById('domainExtension').focus();});action.append(edit);tr.append(action);rows.append(tr);
-    });
-    message.textContent='Prices loaded successfully.';
+    renderDomainPrices(data.prices||[]);
   }catch(error){rows.innerHTML='<tr><td colspan="5" class="empty">Could not load prices.</td></tr>';message.textContent=error.message+' Check the D1 binding, table and latest deployment.';}
 }
 document.getElementById('domainPriceForm').addEventListener('submit',async event=>{
@@ -153,5 +188,6 @@ document.getElementById('domainPriceForm').addEventListener('submit',async event
   }catch(error){message.textContent=error.message;}
   finally{button.disabled=false;}
 });
+verifyAdminSession();
 </script>
 </body></html>
