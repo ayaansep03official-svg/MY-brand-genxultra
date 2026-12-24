@@ -31,7 +31,7 @@
 <main class="main">
   <header class="top">
     <div><div class="eyebrow">Owner workspace</div><h1 id="pageTitle">Dashboard Overview</h1><div class="muted" id="pageSub">A quick look at your clients and projects.</div></div>
-    <div class="profile"><div class="avatar">G</div><div class="who"><b>Studio Admin</b><div class="muted" style="font-size:11px">Owner</div></div></div>
+    <div style="display:flex;align-items:center;gap:10px"><div class="profile"><div class="avatar">G</div><div class="who"><b>Studio Admin</b><div class="muted" style="font-size:11px">Owner</div></div></div><button class="btn" id="logoutBtn" type="button">Log out</button></div>
   </header>
 
   <section class="view active" id="overview">
@@ -55,7 +55,7 @@
         <button onclick="showView('updates')"><b>↻ Publish</b><span>Track website updates</span></button>
       </div></div>
     </div>
-    <div class="notice">Prototype notice: this dashboard currently displays sample data in your browser. Secure login, database storage, real client records and one-click deployment will be connected in a later development phase.</div>
+    <div class="notice">Login protection is active. This dashboard still uses sample client data; database storage, real client records and one-click deployment will be added in a later development phase.</div>
   </section>
 
   <section class="view" id="clients">
@@ -95,6 +95,7 @@
 const titles={overview:['Dashboard Overview','A quick look at your clients and projects.'],clients:['Client Management','Keep client details and service status organized.'],websites:['Website Management','Manage each client website and its design workflow.'],requests:['Client Requests','Review requested changes before starting work.'],updates:['Updates & Publishing','Track your design changes and publishing workflow.']};
 function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));document.getElementById('pageTitle').textContent=titles[id][0];document.getElementById('pageSub').textContent=titles[id][1];window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+document.getElementById('logoutBtn').addEventListener('click',async()=>{try{await fetch('/api/logout',{method:'POST'});}finally{window.location.replace('/admin-login.html');}});
 function addClient(){const name=prompt('Client or business name?');if(!name)return;const type=prompt('Business type?','Business')||'Business';const row=document.createElement('tr');row.innerHTML='<td><div class="client"><span class="mini"></span></div></td><td></td><td>Not connected</td><td><span class="pill pending">New</span></td><td><button class="btn small">Manage</button></td>';row.querySelector('.client').append(document.createTextNode(name));row.querySelectorAll('td')[1].textContent=type;document.getElementById('clientRows').append(row);document.getElementById('clientCount').textContent=Number(document.getElementById('clientCount').textContent)+1;}
 function addWebsite(){const name=prompt('Website/project name?');if(!name)return;alert(name+' noted for this demo. Persistent website records will be added after database setup.');}
 </script>
