@@ -164,6 +164,6 @@ document.getElementById('domainPriceForm').addEventListener('submit',async event
   }catch(error){message.textContent=error.message;}
   finally{button.disabled=false;}
 });
-verifyAdminSession();
+// The Pages middleware validates the admin session before serving this page.
 </script>
 </body></html>
