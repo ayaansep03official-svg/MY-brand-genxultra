@@ -98,12 +98,13 @@
       <form id="domainPriceForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:end">
         <label>Extension<input id="domainExtension" required maxlength="16" placeholder=".com" style="display:block;width:100%;margin-top:6px;padding:11px;border-radius:9px;border:1px solid var(--line);background:#0d1117;color:white"></label>
         <label>Price (৳)<input id="domainPrice" required type="number" min="0" max="100000000" step="0.01" placeholder="1000" style="display:block;width:100%;margin-top:6px;padding:11px;border-radius:9px;border:1px solid var(--line);background:#0d1117;color:white"></label>
+        <label>Description<textarea id="domainDescription" maxlength="240" rows="3" placeholder="Ideal for technology companies, software developers and IT services." style="display:block;width:100%;margin-top:6px;padding:11px;border-radius:9px;border:1px solid var(--line);background:#0d1117;color:white;resize:vertical"></textarea></label>
         <label>Status<select id="domainActive" style="display:block;width:100%;margin-top:6px;padding:11px;border-radius:9px;border:1px solid var(--line);background:#0d1117;color:white"><option value="1">Active</option><option value="0">Hidden</option></select></label>
         <button class="btn primary" type="submit">Save Domain Price</button>
       </form>
       <div id="domainPriceMessage" class="muted" role="status" style="margin-top:12px;font-size:13px">Loading saved prices…</div>
     </div>
-    <div class="table-wrap"><table><thead><tr><th>Extension</th><th>Price</th><th>Status</th><th>Last Updated</th><th>Action</th></tr></thead><tbody id="domainPriceRows"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody></table></div>
+    <div class="table-wrap"><table><thead><tr><th>Extension</th><th>Price</th><th>Description</th><th>Status</th><th>Last Updated</th><th>Action</th></tr></thead><tbody id="domainPriceRows"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody></table></div>
     <div class="notice">These prices are the amounts you enter manually. They are not live Hostinger prices or automatic domain availability checks. Confirm registration and renewal costs before quoting a customer.</div>
   </section>
 </main>
@@ -125,32 +126,32 @@ function addWebsite(){const name=prompt('Website/project name?');if(!name)return
 function renderDomainPrices(prices){
   const rows=document.getElementById('domainPriceRows');
   const message=document.getElementById('domainPriceMessage');
-  if(!prices.length){rows.innerHTML='<tr><td colspan="5" class="empty">No domain prices saved yet.</td></tr>';message.textContent='Database connected. Add your first extension above.';return;}
+  if(!prices.length){rows.innerHTML='<tr><td colspan="6" class="empty">No domain prices saved yet.</td></tr>';message.textContent='Database connected. Add your first extension above.';return;}
   rows.innerHTML='';
   prices.forEach(item=>{
     const tr=document.createElement('tr');
-    const cells=[item.extension,'৳'+Number(item.price).toLocaleString('en-BD'),Number(item.is_active)?'Active':'Hidden',item.updated_at||'—'];
-    cells.forEach((value,index)=>{const td=document.createElement('td');td.textContent=value;if(index===2){const pill=document.createElement('span');pill.className='pill'+(Number(item.is_active)?'':' pending');pill.textContent=value;td.textContent='';td.append(pill);}tr.append(td);});
-    const action=document.createElement('td');action.className='actions';const edit=document.createElement('button');edit.className='btn small';edit.textContent='Edit';edit.addEventListener('click',()=>{document.getElementById('domainExtension').value=item.extension;document.getElementById('domainPrice').value=item.price;document.getElementById('domainActive').value=String(Number(item.is_active));document.getElementById('domainExtension').focus();});const del=document.createElement('button');del.className='btn small';del.textContent='Delete';del.addEventListener('click',async()=>{if(!confirm('Delete '+item.extension+' from domain plans?'))return;try{const response=await fetch('/api/domain-prices',{method:'DELETE',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({extension:item.extension})});const data=await response.json();if(!response.ok)throw new Error(data.error||'Could not delete domain.');await loadDomainPrices();}catch(error){message.textContent=error.message;}});action.append(edit,del);tr.append(action);rows.append(tr);
+    const cells=[item.extension,'৳'+Number(item.price).toLocaleString('en-BD'),item.description||'—',Number(item.is_active)?'Active':'Hidden',item.updated_at||'—'];
+    cells.forEach((value,index)=>{const td=document.createElement('td');td.textContent=value;if(index===3){const pill=document.createElement('span');pill.className='pill'+(Number(item.is_active)?'':' pending');pill.textContent=value;td.textContent='';td.append(pill);}tr.append(td);});
+    const action=document.createElement('td');action.className='actions';const edit=document.createElement('button');edit.className='btn small';edit.textContent='Edit';edit.addEventListener('click',()=>{document.getElementById('domainExtension').value=item.extension;document.getElementById('domainPrice').value=item.price;document.getElementById('domainDescription').value=item.description||'';document.getElementById('domainActive').value=String(Number(item.is_active));document.getElementById('domainExtension').focus();});const del=document.createElement('button');del.className='btn small';del.textContent='Delete';del.addEventListener('click',async()=>{if(!confirm('Delete '+item.extension+' from domain plans?'))return;try{const response=await fetch('/api/domain-prices',{method:'DELETE',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({extension:item.extension})});const data=await response.json();if(!response.ok)throw new Error(data.error||'Could not delete domain.');await loadDomainPrices();}catch(error){message.textContent=error.message;}});action.append(edit,del);tr.append(action);rows.append(tr);
   });
   message.textContent='Prices loaded successfully.';
 }
 async function loadDomainPrices(){
   const rows=document.getElementById('domainPriceRows');
   const message=document.getElementById('domainPriceMessage');
-  rows.innerHTML='<tr><td colspan="5" class="empty">Loading…</td></tr>';
+  rows.innerHTML='<tr><td colspan="6" class="empty">Loading…</td></tr>';
   try{
     const response=await fetch('/api/domain-prices',{credentials:'same-origin',cache:'no-store'});
     const data=await response.json();
     if(!response.ok) throw new Error(data.error||'Could not load prices.');
     renderDomainPrices(data.prices||[]);
-  }catch(error){rows.innerHTML='<tr><td colspan="5" class="empty">Could not load prices.</td></tr>';message.textContent=error.message+' Check the D1 binding, table and latest deployment.';}
+  }catch(error){rows.innerHTML='<tr><td colspan="6" class="empty">Could not load prices.</td></tr>';message.textContent=error.message+' Check the D1 binding, table and latest deployment.';}
 }
 document.getElementById('domainPriceForm').addEventListener('submit',async event=>{
   event.preventDefault();
   const message=document.getElementById('domainPriceMessage');
   const button=event.currentTarget.querySelector('button[type="submit"]');
-  const payload={extension:document.getElementById('domainExtension').value,price:document.getElementById('domainPrice').value,is_active:Number(document.getElementById('domainActive').value)};
+  const payload={extension:document.getElementById('domainExtension').value,price:document.getElementById('domainPrice').value,description:document.getElementById('domainDescription').value,is_active:Number(document.getElementById('domainActive').value)};
   button.disabled=true;message.textContent='Saving…';
   try{
     const response=await fetch('/api/domain-prices',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
