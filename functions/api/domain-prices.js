@@ -11,7 +11,7 @@ function json(data, status = 200) {
 }
 
 export async function onRequest({ request, env }) {
-  if (!["GET", "POST"].includes(request.method)) {
+  if (!["GET", "POST", "DELETE"].includes(request.method)) {
     return json({ error: "Method not allowed." }, 405);
   }
 
@@ -35,6 +35,16 @@ export async function onRequest({ request, env }) {
         .prepare("SELECT id, extension, price, is_active, updated_at FROM domain_prices ORDER BY extension")
         .all();
       return json({ prices: results || [] });
+    }
+
+    if (request.method === "DELETE") {
+      let body;
+      try { body = await request.json(); } catch { return json({ error: "Invalid JSON request." }, 400); }
+      const extension = typeof body?.extension === "string" ? body.extension.trim().toLowerCase() : "";
+      if (!/^\\.[a-z0-9-]{2,15}$/.test(extension)) return json({ error: "Enter a valid domain extension." }, 400);
+      const result = await env.WEBSTUDIO_DB.prepare("DELETE FROM domain_prices WHERE extension = ?").bind(extension).run();
+      if (!result.meta?.changes) return json({ error: "Domain extension not found." }, 404);
+      return json({ ok: true, deleted: extension });
     }
 
     let body;
