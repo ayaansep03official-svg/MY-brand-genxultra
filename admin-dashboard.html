@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111111"><meta name="description" content="GenXultra Web Studio admin dashboard">
+<title>Admin Dashboard | GenXultra Web Studio</title>
+<style>
+:root{--bg:#0b0d10;--panel:#14181e;--panel2:#1b2028;--line:#29313b;--text:#f4f6f8;--muted:#9aa4b2;--red:#ff424b;--green:#45d6a0;--amber:#f2bd58}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#301317 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:248px 1fr}.side{position:sticky;top:0;height:100vh;padding:25px 17px;background:rgba(15,18,23,.94);border-right:1px solid var(--line)}.logo{font-weight:900;font-size:19px;letter-spacing:-.7px;padding:4px 12px 30px}.logo span{color:var(--red)}.label{font-size:10px;text-transform:uppercase;letter-spacing:1.7px;color:#697483;padding:13px 12px 8px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#aeb7c2;text-align:left;padding:11px 12px;border-radius:11px;display:flex;gap:12px;align-items:center}.nav button:hover,.nav button.active{background:#282027;color:white}.nav button.active{box-shadow:inset 3px 0 var(--red)}.ico{width:19px;text-align:center}.side-foot{position:absolute;bottom:22px;left:20px;right:20px;border-top:1px solid var(--line);padding:15px 5px;color:var(--muted);font-size:12px}.main{min-width:0;padding:28px clamp(18px,4vw,48px) 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:30px}.eyebrow{color:var(--red);font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}.top h1{font-size:clamp(25px,3vw,34px);letter-spacing:-1.2px;margin:5px 0}.muted{color:var(--muted)}.profile{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--panel);padding:8px 12px;border-radius:14px}.avatar{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#ff424b,#8b1720);display:grid;place-items:center;font-weight:900}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.card{background:linear-gradient(145deg,#171c23,#11151a);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 12px 35px #0002}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.stat-icon{width:35px;height:35px;border-radius:11px;background:#302026;color:#ff6670;display:grid;place-items:center}.stat-num{font-size:30px;font-weight:850;letter-spacing:-1px;margin:13px 0 2px}.stat-note{font-size:12px;color:var(--muted)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:30px 0 14px}.section-head h2{font-size:18px;margin:0}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 13px;border-radius:10px;font-weight:700}.btn.primary{background:var(--red);border-color:var(--red);color:#fff}.btn:hover{filter:brightness(1.12)}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:15px;background:var(--panel)}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);font-size:13px}th{color:#8792a0;font-size:11px;text-transform:uppercase;letter-spacing:1px}tr:last-child td{border-bottom:0}.client{display:flex;align-items:center;gap:10px;font-weight:700}.mini{width:32px;height:32px;border-radius:10px;background:#292f39;display:grid;place-items:center;color:#ff7c83}.pill{display:inline-flex;padding:4px 9px;border-radius:99px;font-size:11px;font-weight:800;background:#16372e;color:var(--green)}.pill.pending{background:#3b301b;color:var(--amber)}.actions{display:flex;gap:7px}.small{padding:6px 9px;font-size:12px}.two{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quick button{min-height:84px;text-align:left;padding:15px;border:1px solid var(--line);border-radius:13px;background:#171c23;color:var(--text)}.quick button b{display:block;margin-bottom:5px}.quick button span{font-size:12px;color:var(--muted)}.view{display:none}.view.active{display:block}.empty{padding:28px;text-align:center;color:var(--muted)}.notice{border:1px solid #5a4524;background:#2a2114;color:#f4d18b;border-radius:12px;padding:12px 14px;font-size:12px;margin-top:20px}.mobile-menu{display:none}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media(max-width:650px){.app{grid-template-columns:1fr}.side{position:relative;height:auto;padding:14px;border-right:0;border-bottom:1px solid var(--line)}.logo{padding:4px 8px 12px}.side .label,.side-foot{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.main{padding:22px 15px 40px}.top{align-items:flex-start}.profile .who{display:none}.grid{gap:9px}.card{padding:14px}.stat-num{font-size:25px}.quick{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="logo">GenXultra <span>Web Studio</span></div>
+  <div class="label">Workspace</div>
+  <nav class="nav" aria-label="Main navigation">
+    <button class="active" data-view="overview"><span class="ico">▦</span> Overview</button>
+    <button data-view="clients"><span class="ico">♙</span> Clients</button>
+    <button data-view="websites"><span class="ico">▣</span> Websites</button>
+    <button data-view="requests"><span class="ico">✉</span> Client Requests</button>
+  </nav>
+  <div class="label">Manage</div>
+  <nav class="nav">
+    <button data-view="updates"><span class="ico">↻</span> Updates & Publishing</button>
+  </nav>
+  <div class="side-foot">GenXultra Web Studio<br><span>Owner workspace · Prototype</span></div>
+</aside>
+<main class="main">
+  <header class="top">
+    <div><div class="eyebrow">Owner workspace</div><h1 id="pageTitle">Dashboard Overview</h1><div class="muted" id="pageSub">A quick look at your clients and projects.</div></div>
+    <div class="profile"><div class="avatar">G</div><div class="who"><b>Studio Admin</b><div class="muted" style="font-size:11px">Owner</div></div></div>
+  </header>
+
+  <section class="view active" id="overview">
+    <div class="grid">
+      <article class="card"><div class="stat-top">Total Clients <span class="stat-icon">♙</span></div><div class="stat-num" id="clientCount">3</div><div class="stat-note">Demo client records</div></article>
+      <article class="card"><div class="stat-top">Websites <span class="stat-icon">▣</span></div><div class="stat-num" id="siteCount">3</div><div class="stat-note">Projects in your workspace</div></article>
+      <article class="card"><div class="stat-top">Live Websites <span class="stat-icon">↗</span></div><div class="stat-num">2</div><div class="stat-note">Connected / published</div></article>
+      <article class="card"><div class="stat-top">Open Requests <span class="stat-icon">✉</span></div><div class="stat-num">2</div><div class="stat-note">Need your attention</div></article>
+    </div>
+    <div class="two">
+      <div><div class="section-head"><h2>Recent Websites</h2><button class="btn" onclick="showView('websites')">View all</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Website</th><th>Type</th><th>Status</th></tr></thead><tbody>
+      <tr><td><div class="client"><span class="mini">C</span> Cafe Demo</div></td><td>Restaurant</td><td><span class="pill">Live</span></td></tr>
+      <tr><td><div class="client"><span class="mini">S</span> Style Store</div></td><td>E-commerce</td><td><span class="pill">Live</span></td></tr>
+      <tr><td><div class="client"><span class="mini">P</span> Personal Portfolio</div></td><td>Portfolio</td><td><span class="pill pending">Draft</span></td></tr>
+      </tbody></table></div></div>
+      <div><div class="section-head"><h2>Quick Actions</h2></div><div class="quick">
+        <button onclick="showView('clients')"><b>＋ Add Client</b><span>Create a client record</span></button>
+        <button onclick="showView('websites')"><b>▣ Add Website</b><span>Register a project</span></button>
+        <button onclick="showView('requests')"><b>✉ Requests</b><span>Review client changes</span></button>
+        <button onclick="showView('updates')"><b>↻ Publish</b><span>Track website updates</span></button>
+      </div></div>
+    </div>
+    <div class="notice">Prototype notice: this dashboard currently displays sample data in your browser. Secure login, database storage, real client records and one-click deployment will be connected in a later development phase.</div>
+  </section>
+
+  <section class="view" id="clients">
+    <div class="section-head"><h2>Clients</h2><button class="btn primary" onclick="addClient()">＋ Add Client</button></div>
+    <div class="table-wrap"><table><thead><tr><th>Client</th><th>Business</th><th>Website</th><th>Service</th><th>Action</th></tr></thead><tbody id="clientRows">
+    <tr><td><div class="client"><span class="mini">C</span> Cafe Demo</div></td><td>Restaurant</td><td>cafe-demo.pages.dev</td><td><span class="pill">Active</span></td><td><button class="btn small" onclick="alert('Client profile editor will be connected in the next phase.')">Manage</button></td></tr>
+    <tr><td><div class="client"><span class="mini">S</span> Style Store</div></td><td>Online Store</td><td>style-store.pages.dev</td><td><span class="pill">Active</span></td><td><button class="btn small" onclick="alert('Client profile editor will be connected in the next phase.')">Manage</button></td></tr>
+    <tr><td><div class="client"><span class="mini">P</span> Portfolio Client</div></td><td>Portfolio</td><td>portfolio-demo.pages.dev</td><td><span class="pill pending">Setup</span></td><td><button class="btn small" onclick="alert('Client profile editor will be connected in the next phase.')">Manage</button></td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section class="view" id="websites">
+    <div class="section-head"><h2>Websites</h2><button class="btn primary" onclick="addWebsite()">＋ Add Website</button></div>
+    <div class="table-wrap"><table><thead><tr><th>Project</th><th>Client</th><th>Platform</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+    <tr><td><b>Cafe Demo</b><div class="muted">cafe-demo.pages.dev</div></td><td>Cafe Demo</td><td>Cloudflare Pages</td><td><span class="pill">Live</span></td><td class="actions"><button class="btn small" onclick="alert('Connect your website designer/repository in the next phase.')">Edit Design</button><button class="btn small" onclick="alert('Publishing integration will be connected in the next phase.')">Publish</button></td></tr>
+    <tr><td><b>Style Store</b><div class="muted">style-store.pages.dev</div></td><td>Style Store</td><td>Cloudflare Pages</td><td><span class="pill">Live</span></td><td class="actions"><button class="btn small" onclick="alert('Connect your website designer/repository in the next phase.')">Edit Design</button><button class="btn small" onclick="alert('Publishing integration will be connected in the next phase.')">Publish</button></td></tr>
+    <tr><td><b>Portfolio Client</b><div class="muted">Not published</div></td><td>Portfolio Client</td><td>Cloudflare Pages</td><td><span class="pill pending">Draft</span></td><td class="actions"><button class="btn small" onclick="alert('Connect your website designer/repository in the next phase.')">Edit Design</button><button class="btn small" onclick="alert('Publishing integration will be connected in the next phase.')">Publish</button></td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section class="view" id="requests">
+    <div class="section-head"><h2>Client Requests</h2><span class="muted">Sample requests</span></div>
+    <div class="table-wrap"><table><thead><tr><th>Request</th><th>Client</th><th>Type</th><th>Status</th><th>Action</th></tr></thead><tbody>
+    <tr><td><b>Change homepage banner</b><div class="muted">Please use the new campaign image.</div></td><td>Style Store</td><td>Design</td><td><span class="pill pending">Pending</span></td><td><button class="btn small" onclick="alert('Request workflow will be connected in the next phase.')">Review</button></td></tr>
+    <tr><td><b>Add a new page</b><div class="muted">Create an About Us page.</div></td><td>Cafe Demo</td><td>New feature</td><td><span class="pill pending">Pending</span></td><td><button class="btn small" onclick="alert('Request workflow will be connected in the next phase.')">Review</button></td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section class="view" id="updates">
+    <div class="section-head"><h2>Updates & Publishing</h2></div>
+    <div class="card"><h3 style="margin-top:0">Website update workflow</h3><p class="muted">Choose a client website, make the requested design changes in your editor, test the preview, then publish the updated site.</p><ol class="muted"><li>Select the client website.</li><li>Open its connected project/repository in your website designer workflow.</li><li>Review the changes on desktop and mobile.</li><li>Publish through the connected hosting platform.</li><li>Confirm the live link with your client.</li></ol><button class="btn primary" onclick="showView('websites')">Go to Websites</button></div>
+    <div class="notice">The Edit Design and Publish buttons are visual placeholders for now. They do not yet change a live website or deploy files.</div>
+  </section>
+</main>
+</div>
+<script>
+const titles={overview:['Dashboard Overview','A quick look at your clients and projects.'],clients:['Client Management','Keep client details and service status organized.'],websites:['Website Management','Manage each client website and its design workflow.'],requests:['Client Requests','Review requested changes before starting work.'],updates:['Updates & Publishing','Track your design changes and publishing workflow.']};
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));document.getElementById('pageTitle').textContent=titles[id][0];document.getElementById('pageSub').textContent=titles[id][1];window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function addClient(){const name=prompt('Client or business name?');if(!name)return;const type=prompt('Business type?','Business')||'Business';const row=document.createElement('tr');row.innerHTML='<td><div class="client"><span class="mini"></span></div></td><td></td><td>Not connected</td><td><span class="pill pending">New</span></td><td><button class="btn small">Manage</button></td>';row.querySelector('.client').append(document.createTextNode(name));row.querySelectorAll('td')[1].textContent=type;document.getElementById('clientRows').append(row);document.getElementById('clientCount').textContent=Number(document.getElementById('clientCount').textContent)+1;}
+function addWebsite(){const name=prompt('Website/project name?');if(!name)return;alert(name+' noted for this demo. Persistent website records will be added after database setup.');}
+</script>
+</body></html>
