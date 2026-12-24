@@ -2,11 +2,19 @@ import { hasValidSession } from "./_auth.js";
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
+  const pathname = url.pathname.replace(/\\/+$/, "") || "/";
 
-  // Never send the protected dashboard HTML to an unauthenticated visitor.
-  if (url.pathname === "/admin-dashboard.html") {
+  // Cloudflare Pages clean URLs can serve admin-dashboard.html at
+  // /admin-dashboard too. Protect every supported URL form.
+  const isDashboard =
+    pathname === "/admin-dashboard" ||
+    pathname === "/admin-dashboard.html";
+
+  if (isDashboard) {
     if (!await hasValidSession(context.request, context.env)) {
-      return Response.redirect(new URL("/admin-login.html?next=/admin-dashboard.html", url), 302);
+      const loginUrl = new URL("/admin-login.html", url);
+      loginUrl.searchParams.set("next", "/admin-dashboard.html");
+      return Response.redirect(loginUrl, 302);
     }
 
     const response = await context.next();
