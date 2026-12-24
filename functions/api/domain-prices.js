@@ -47,7 +47,7 @@ export async function onRequest({ request, env }) {
     const extension = typeof body?.extension === "string" ? body.extension.trim().toLowerCase() : "";
     const price = Number(body?.price);
 
-    if (!/^\\.[a-z0-9-]{2,15}$/.test(extension)) {
+    if (!/^\.[a-z0-9-]{2,15}$/.test(extension)) {
       return json({ error: "Enter a valid domain extension, for example .com." }, 400);
     }
     if (!Number.isFinite(price) || price < 0 || price > 100000000) {
@@ -65,7 +65,7 @@ export async function onRequest({ request, env }) {
     ).bind(extension).first();
 
     return json({ ok: true, price: saved });
-  } catch (error) {
+  } catch {
     return json({ error: "Could not access domain prices. Check that the domain_prices table exists." }, 500);
   }
 }
