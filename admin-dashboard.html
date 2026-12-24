@@ -25,6 +25,7 @@
   <div class="label">Manage</div>
   <nav class="nav">
     <button data-view="updates"><span class="ico">↻</span> Updates & Publishing</button>
+    <button data-view="domain-prices"><span class="ico">৳</span> Domain Prices</button>
   </nav>
   <div class="side-foot">GenXultra Web Studio<br><span>Owner workspace · Prototype</span></div>
 </aside>
@@ -89,14 +90,68 @@
     <div class="card"><h3 style="margin-top:0">Website update workflow</h3><p class="muted">Choose a client website, make the requested design changes in your editor, test the preview, then publish the updated site.</p><ol class="muted"><li>Select the client website.</li><li>Open its connected project/repository in your website designer workflow.</li><li>Review the changes on desktop and mobile.</li><li>Publish through the connected hosting platform.</li><li>Confirm the live link with your client.</li></ol><button class="btn primary" onclick="showView('websites')">Go to Websites</button></div>
     <div class="notice">The Edit Design and Publish buttons are visual placeholders for now. They do not yet change a live website or deploy files.</div>
   </section>
+
+  <section class="view" id="domain-prices">
+    <div class="section-head"><h2>Domain Prices</h2><span class="muted">Changes save to your D1 database</span></div>
+    <div class="card" style="margin-bottom:16px">
+      <h3 style="margin-top:0">Add or update an extension</h3>
+      <form id="domainPriceForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:end">
+        <label>Extension<input id="domainExtension" required maxlength="16" placeholder=".com" style="display:block;width:100%;margin-top:6px;padding:11px;border-radius:9px;border:1px solid var(--line);background:#0d1117;color:white"></label>
+        <label>Price (৳)<input id="domainPrice" required type="number" min="0" max="100000000" step="0.01" placeholder="1000" style="display:block;width:100%;margin-top:6px;padding:11px;border-radius:9px;border:1px solid var(--line);background:#0d1117;color:white"></label>
+        <label>Status<select id="domainActive" style="display:block;width:100%;margin-top:6px;padding:11px;border-radius:9px;border:1px solid var(--line);background:#0d1117;color:white"><option value="1">Active</option><option value="0">Hidden</option></select></label>
+        <button class="btn primary" type="submit">Save Domain Price</button>
+      </form>
+      <div id="domainPriceMessage" class="muted" role="status" style="margin-top:12px;font-size:13px">Loading saved prices…</div>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Extension</th><th>Price</th><th>Status</th><th>Last Updated</th><th>Action</th></tr></thead><tbody id="domainPriceRows"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody></table></div>
+    <div class="notice">These prices are the amounts you enter manually. They are not live Hostinger prices or automatic domain availability checks. Confirm registration and renewal costs before quoting a customer.</div>
+  </section>
 </main>
 </div>
 <script>
-const titles={overview:['Dashboard Overview','A quick look at your clients and projects.'],clients:['Client Management','Keep client details and service status organized.'],websites:['Website Management','Manage each client website and its design workflow.'],requests:['Client Requests','Review requested changes before starting work.'],updates:['Updates & Publishing','Track your design changes and publishing workflow.']};
-function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));document.getElementById('pageTitle').textContent=titles[id][0];document.getElementById('pageSub').textContent=titles[id][1];window.scrollTo({top:0,behavior:'smooth'});}
+const titles={overview:['Dashboard Overview','A quick look at your clients and projects.'],clients:['Client Management','Keep client details and service status organized.'],websites:['Website Management','Manage each client website and its design workflow.'],requests:['Client Requests','Review requested changes before starting work.'],updates:['Updates & Publishing','Track your design changes and publishing workflow.'], 'domain-prices':['Domain Price Manager','Add and update the domain extension prices shown to customers.']};
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));document.getElementById('pageTitle').textContent=titles[id][0];document.getElementById('pageSub').textContent=titles[id][1];if(id==='domain-prices')loadDomainPrices();window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 document.getElementById('logoutBtn').addEventListener('click',async()=>{try{await fetch('/api/logout',{method:'POST'});}finally{window.location.replace('/admin-login.html');}});
 function addClient(){const name=prompt('Client or business name?');if(!name)return;const type=prompt('Business type?','Business')||'Business';const row=document.createElement('tr');row.innerHTML='<td><div class="client"><span class="mini"></span></div></td><td></td><td>Not connected</td><td><span class="pill pending">New</span></td><td><button class="btn small">Manage</button></td>';row.querySelector('.client').append(document.createTextNode(name));row.querySelectorAll('td')[1].textContent=type;document.getElementById('clientRows').append(row);document.getElementById('clientCount').textContent=Number(document.getElementById('clientCount').textContent)+1;}
 function addWebsite(){const name=prompt('Website/project name?');if(!name)return;alert(name+' noted for this demo. Persistent website records will be added after database setup.');}
+
+async function loadDomainPrices(){
+  const rows=document.getElementById('domainPriceRows');
+  const message=document.getElementById('domainPriceMessage');
+  rows.innerHTML='<tr><td colspan="5" class="empty">Loading…</td></tr>';
+  try{
+    const response=await fetch('/api/domain-prices',{credentials:'same-origin',cache:'no-store'});
+    const data=await response.json();
+    if(!response.ok) throw new Error(data.error||'Could not load prices.');
+    const prices=data.prices||[];
+    if(!prices.length){rows.innerHTML='<tr><td colspan="5" class="empty">No domain prices saved yet.</td></tr>';message.textContent='Database connected. Add your first extension above.';return;}
+    rows.innerHTML='';
+    prices.forEach(item=>{
+      const tr=document.createElement('tr');
+      const cells=[item.extension,'৳'+Number(item.price).toLocaleString('en-BD'),Number(item.is_active)?'Active':'Hidden',item.updated_at||'—'];
+      cells.forEach((value,index)=>{const td=document.createElement('td');td.textContent=value;if(index===2){const pill=document.createElement('span');pill.className='pill'+(Number(item.is_active)?'':' pending');pill.textContent=value;td.textContent='';td.append(pill);}tr.append(td);});
+      const action=document.createElement('td');const edit=document.createElement('button');edit.className='btn small';edit.textContent='Edit';edit.addEventListener('click',()=>{document.getElementById('domainExtension').value=item.extension;document.getElementById('domainPrice').value=item.price;document.getElementById('domainActive').value=String(Number(item.is_active));document.getElementById('domainExtension').focus();});action.append(edit);tr.append(action);rows.append(tr);
+    });
+    message.textContent='Prices loaded successfully.';
+  }catch(error){rows.innerHTML='<tr><td colspan="5" class="empty">Could not load prices.</td></tr>';message.textContent=error.message+' Check the D1 binding, table and latest deployment.';}
+}
+document.getElementById('domainPriceForm').addEventListener('submit',async event=>{
+  event.preventDefault();
+  const message=document.getElementById('domainPriceMessage');
+  const button=event.currentTarget.querySelector('button[type="submit"]');
+  const payload={extension:document.getElementById('domainExtension').value,price:document.getElementById('domainPrice').value,is_active:Number(document.getElementById('domainActive').value)};
+  button.disabled=true;message.textContent='Saving…';
+  try{
+    const response=await fetch('/api/domain-prices',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const data=await response.json();
+    if(!response.ok) throw new Error(data.error||'Could not save price.');
+    message.textContent='Saved '+data.price.extension+' successfully.';
+    document.getElementById('domainPriceForm').reset();
+    await loadDomainPrices();
+    message.textContent='Saved '+data.price.extension+' successfully.';
+  }catch(error){message.textContent=error.message;}
+  finally{button.disabled=false;}
+});
 </script>
 </body></html>
