@@ -1,48 +1,67 @@
-import { createSessionCookie, passwordMatches } from "../_auth.js";
+import {
+  createSessionCookie,
+  passwordMatches,
+  getLoginAttemptState,
+  createFailedAttemptCookie,
+  clearLoginAttemptCookie
+} from "../_auth.js";
+
+function jsonResponse(data, status, extraHeaders = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      "Content-Type": "application/json",
+      "Cache-Control": "no-store",
+      ...extraHeaders
+    }
+  });
+}
 
 export async function onRequestPost({ request, env }) {
   const origin = request.headers.get("Origin");
   const url = new URL(request.url);
 
   if (origin && origin !== url.origin) {
-    return new Response(JSON.stringify({ error: "Request not allowed." }), {
-      status: 403,
-      headers: { "Content-Type": "application/json", "Cache-Control": "no-store" }
-    });
+    return jsonResponse({ error: "Request not allowed." }, 403);
   }
 
   if (!env.WEBSTUDIO_ADMIN_PASSWORD) {
-    return new Response(JSON.stringify({ error: "Login is not configured. Check the Pages Secret binding." }), {
-      status: 503,
-      headers: { "Content-Type": "application/json", "Cache-Control": "no-store" }
-    });
+    return jsonResponse({ error: "Login is not configured. Check the Pages Secret binding." }, 503);
+  }
+
+  const attemptState = await getLoginAttemptState(request, env);
+  if (attemptState.locked) {
+    return jsonResponse({
+      error: "Too many incorrect attempts. Login is locked for 15 minutes."
+    }, 429);
   }
 
   let body;
   try {
     body = await request.json();
   } catch {
-    return new Response(JSON.stringify({ error: "Invalid request." }), {
-      status: 400,
-      headers: { "Content-Type": "application/json", "Cache-Control": "no-store" }
-    });
+    return jsonResponse({ error: "Invalid request." }, 400);
   }
 
   const valid = await passwordMatches(body?.password, env.WEBSTUDIO_ADMIN_PASSWORD);
   if (!valid) {
-    return new Response(JSON.stringify({ error: "Incorrect password. Please try again." }), {
-      status: 401,
-      headers: { "Content-Type": "application/json", "Cache-Control": "no-store" }
+    const count = attemptState.count + 1;
+    const locked = count >= 3;
+    return jsonResponse({
+      error: locked
+        ? "Three incorrect attempts. Login is locked for 15 minutes."
+        : `Incorrect password. ${3 - count} attempt(s) remaining.`,
+      attemptsRemaining: Math.max(0, 3 - count)
+    }, locked ? 429 : 401, {
+      "Set-Cookie": await createFailedAttemptCookie(env, attemptState.count)
     });
   }
 
-  return new Response(JSON.stringify({ ok: true }), {
-    status: 200,
-    headers: {
-      "Content-Type": "application/json",
-      "Cache-Control": "no-store",
-      "Set-Cookie": await createSessionCookie(env)
-    }
+  return jsonResponse({ ok: true }, 200, {
+    "Set-Cookie": [
+      await createSessionCookie(env),
+      clearLoginAttemptCookie()
+    ]
   });
 }
 
