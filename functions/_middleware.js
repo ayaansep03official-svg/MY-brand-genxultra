@@ -5,7 +5,7 @@ export async function onRequest(context) {
 
   if (url.pathname === "/admin-dashboard.html") {
     if (!(await hasValidSession(context.request, context.env))) {
-      return Response.redirect(new URL("/admin-login.html", url.origin), 302);
+      return new Response(null, { status: 302, headers: { "Location": new URL("/admin-login.html", url.origin).toString(), "Cache-Control": "no-store, private", "Pragma": "no-cache" } });
     }
 
     const response = await context.next();
