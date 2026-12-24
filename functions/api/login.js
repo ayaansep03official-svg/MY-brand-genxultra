@@ -57,12 +57,13 @@ export async function onRequestPost({ request, env }) {
     });
   }
 
-  return jsonResponse({ ok: true }, 200, {
-    "Set-Cookie": [
-      await createSessionCookie(env),
-      clearLoginAttemptCookie()
-    ]
+  const headers = new Headers({
+    "Content-Type": "application/json",
+    "Cache-Control": "no-store"
   });
+  headers.append("Set-Cookie", await createSessionCookie(env));
+  headers.append("Set-Cookie", clearLoginAttemptCookie());
+  return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
 }
 
 export async function onRequest(context) {
