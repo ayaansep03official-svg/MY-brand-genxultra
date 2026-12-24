@@ -12,8 +12,7 @@
 </style>
 </head>
 <body>
-<section class="login-gate" id="loginGate"><div class="eyebrow">Owner access</div><h1>Welcome back</h1><p class="muted">Sign in to open your studio dashboard.</p><form id="adminLoginForm"><label for="adminPassword">Admin password</label><input id="adminPassword" type="password" autocomplete="current-password" maxlength="1024" placeholder="Enter your admin password" required><button class="btn primary" id="adminLoginButton" type="submit">Sign in securely</button><div class="login-message" id="adminLoginMessage" role="status" aria-live="polite"></div></form></section>
-<div class="app hidden" id="adminApp">
+<div class="app" id="adminApp">
 <aside class="side">
   <div class="logo">GenXultra <span>Web Studio</span></div>
   <div class="label">Workspace</div>
@@ -113,36 +112,12 @@
 const titles={overview:['Dashboard Overview','A quick look at your clients and projects.'],clients:['Client Management','Keep client details and service status organized.'],websites:['Website Management','Manage each client website and its design workflow.'],requests:['Client Requests','Review requested changes before starting work.'],updates:['Updates & Publishing','Track your design changes and publishing workflow.'], 'domain-prices':['Domain Price Manager','Add and update the domain extension prices shown to customers.']};
 function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));document.getElementById('pageTitle').textContent=titles[id][0];document.getElementById('pageSub').textContent=titles[id][1];if(id==='domain-prices')loadDomainPrices();window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
-const loginGate=document.getElementById('loginGate');
-const adminApp=document.getElementById('adminApp');
-const loginForm=document.getElementById('adminLoginForm');
-const loginMessage=document.getElementById('adminLoginMessage');
-function showLogin(){loginGate.classList.remove('hidden');adminApp.classList.add('hidden');}
-function showDashboard(){loginGate.classList.add('hidden');adminApp.classList.remove('hidden');}
-async function verifyAdminSession(){
-  try{
-    const response=await fetch('/api/domain-prices',{credentials:'same-origin',cache:'no-store'});
-    if(response.status===401){showLogin();return;}
-    showDashboard();
-    if(response.ok){const data=await response.json();renderDomainPrices(data.prices||[]);}
-    else if(response.status!==503){showLogin();}
-  }catch(error){showLogin();loginMessage.textContent='Could not verify your login. Please try again.';}
-}
-loginForm.addEventListener('submit',async event=>{
-  event.preventDefault();const button=document.getElementById('adminLoginButton');
-  button.disabled=true;button.textContent='Signing in…';loginMessage.textContent='';
-  try{
-    const response=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:document.getElementById('adminPassword').value})});
-    const data=await response.json().catch(()=>({}));
-    if(!response.ok)throw new Error(data.error||'Unable to sign in.');
-    document.getElementById('adminPassword').value='';
-    showDashboard();await loadDomainPrices();
-  }catch(error){loginMessage.textContent=error.message;document.getElementById('adminPassword').value='';}
-  finally{button.disabled=false;button.textContent='Sign in securely';}
-});
 document.getElementById('logoutBtn').addEventListener('click',async()=>{
-  try{await fetch('/api/logout',{method:'POST',credentials:'same-origin'});}
-  finally{showLogin();loginMessage.textContent='You have been logged out.';window.scrollTo({top:0,behavior:'smooth'});}
+  try{
+    await fetch('/api/logout',{method:'POST',credentials:'same-origin'});
+  }finally{
+    location.replace('/admin-login.html');
+  }
 });
 function addClient(){const name=prompt('Client or business name?');if(!name)return;const type=prompt('Business type?','Business')||'Business';const row=document.createElement('tr');row.innerHTML='<td><div class="client"><span class="mini"></span></div></td><td></td><td>Not connected</td><td><span class="pill pending">New</span></td><td><button class="btn small">Manage</button></td>';row.querySelector('.client').append(document.createTextNode(name));row.querySelectorAll('td')[1].textContent=type;document.getElementById('clientRows').append(row);document.getElementById('clientCount').textContent=Number(document.getElementById('clientCount').textContent)+1;}
 function addWebsite(){const name=prompt('Website/project name?');if(!name)return;alert(name+' noted for this demo. Persistent website records will be added after database setup.');}
