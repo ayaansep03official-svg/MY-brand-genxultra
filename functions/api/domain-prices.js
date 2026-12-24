@@ -62,7 +62,7 @@ export async function onRequest({ request, env }) {
       let body;
       try { body = await request.json(); } catch { return json({ error: "Invalid JSON request." }, 400); }
       const extension = typeof body?.extension === "string" ? body.extension.trim().toLowerCase() : "";
-      if (!/^\\.[a-z0-9-]{2,15}$/.test(extension)) return json({ error: "Enter a valid domain extension." }, 400);
+      if (!/^\.[a-z0-9-]{2,15}$/.test(extension)) return json({ error: "Enter a valid domain extension." }, 400);
       const result = await env.WEBSTUDIO_DB.prepare("DELETE FROM domain_prices WHERE extension = ?").bind(extension).run();
       if (!result.meta?.changes) return json({ error: "Domain extension not found." }, 404);
       return json({ ok: true, deleted: extension });
@@ -79,7 +79,7 @@ export async function onRequest({ request, env }) {
     const price = Number(body?.price);
     const description = typeof body?.description === "string" ? body.description.trim().slice(0, 240) : "";
 
-    if (!/^\\.[a-z0-9-]{2,15}$/.test(extension)) {
+    if (!/^\.[a-z0-9-]{2,15}$/.test(extension)) {
       return json({ error: "Enter a valid domain extension, for example .com." }, 400);
     }
     if (!Number.isFinite(price) || price < 0 || price > 100000000) {
