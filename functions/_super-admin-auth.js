@@ -68,7 +68,7 @@ export async function createAdminSession(env, adminId) {
 }
 export async function checkLoginRateLimit(request, env) {
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-  const key = await sha256(ip);
+  const key = await hashSessionToken(ip);
   const row = await env.SUPER_ADMIN_DB.prepare("SELECT attempts, window_started_at, locked_until FROM super_admin_login_attempts WHERE ip_hash=?").bind(key).first();
   const now = Math.floor(Date.now() / 1000);
   return { blocked: Boolean(row?.locked_until && Number(row.locked_until) > now), key, row };
