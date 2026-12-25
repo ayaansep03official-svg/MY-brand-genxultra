@@ -75,7 +75,8 @@ export async function checkLoginRateLimit(request, env) {
 }
 export async function recordLoginFailure(env, state) {
   const now = Math.floor(Date.now() / 1000);
-  const stillInWindow = Number(state.row?.window_started_at || 0) > now - 900;
+  const lockExpired = Boolean(state.row?.locked_until && Number(state.row.locked_until) <= now);
+  const stillInWindow = !lockExpired && Number(state.row?.window_started_at || 0) > now - 900;
   const attempts = stillInWindow ? Number(state.row.attempts) + 1 : 1;
   const windowStarted = stillInWindow ? Number(state.row.window_started_at) : now;
   const lockedUntil = attempts >= 6 ? now + 900 : null;
@@ -86,8 +87,9 @@ export async function clearLoginFailures(env, key) {
 }
 export function sameOrigin(request) {
   const origin = request.headers.get("Origin");
-  return origin === new URL(request.url).origin;
+  if (!origin) return false;
+  try { return new URL(origin).origin === new URL(request.url).origin; } catch { return false; }
 }
 export function secureHeaders(extra = {}) {
-  return { "Cache-Control": "no-store, private, max-age=0", "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer", "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'", ...extra };
+  return { "Cache-Control": "no-store, private, max-age=0", "Pragma": "no-cache", "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer", "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()", "Cross-Origin-Opener-Policy": "same-origin", "Cross-Origin-Resource-Policy": "same-origin", "Strict-Transport-Security": "max-age=31536000; includeSubDomains", "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src 'self' https:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'", ...extra };
 }
