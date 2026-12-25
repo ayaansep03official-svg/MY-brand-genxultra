@@ -2,7 +2,8 @@ import { hasValidSession } from "./_auth.js";
 import { onRequest as superAdminPage } from "./_super-admin-page.js";
 
 function normalizedPath(pathname) {
-  return pathname.replace(/\\/+$/, "") || "/";
+  while (pathname.endsWith("/") && pathname.length > 1) pathname = pathname.slice(0, -1);
+  return pathname;
 }
 
 export async function onRequest(context) {
