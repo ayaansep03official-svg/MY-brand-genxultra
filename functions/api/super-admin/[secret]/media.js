@@ -2,13 +2,13 @@ import { validPathSecret, json, sameOrigin, requireAdmin } from "../../../_super
 
 const MAX_NAME = 180;
 const MAX_ALT = 500;
-const ALLOWED_MIME = new Set(["image/jpeg","image/png","image/webp","image/gif","image/svg+xml","image/avif","video/mp4","video/webm","application/pdf"]);
+const ALLOWED_MIME = new Set(["image/jpeg","image/png","image/webp","image/gif","image/avif","video/mp4","video/webm","application/pdf"]);
 
 function safePublicUrl(value) {
   if (typeof value !== "string" || value.length > 2048) return null;
   try {
     const url = new URL(value);
-    if (!["https:","http:"].includes(url.protocol) || url.username || url.password) return null;
+    if (url.protocol !== "https:" || url.username || url.password) return null;
     return url.toString();
   } catch { return null; }
 }
