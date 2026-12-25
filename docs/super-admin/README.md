@@ -44,6 +44,8 @@ The database creation, binding, secret configuration, and migration execution ar
 - PBKDF2 password hashing and D1-backed sessions.
 - IP-based login throttling.
 - Client list and create APIs, with activity logging.
+- Website list and create APIs, with client association and activity logging.
+- Dashboard forms for adding and viewing clients and websites.
 - Separate schema for clients, websites, pages, page sections, media, services, settings, sessions, and activity logs.
 
 The first dashboard slice currently supports adding and listing clients. Website/page editing and media management are subsequent implementation steps.
