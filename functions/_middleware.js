@@ -1,22 +1,27 @@
 import { hasValidSession } from "./_auth.js";
+import { onRequest as superAdminPage } from "./super-admin-panel-[secret].js";
 
 function normalizedPath(pathname) {
-  // Cloudflare Pages serves .html files through clean URLs and accepts trailing slashes.
-  return pathname.replace(/\/+$/, "") || "/";
+  return pathname.replace(/\\/+$/, "") || "/";
 }
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
   const pathname = normalizedPath(url.pathname);
-  const isAdminDashboard =
-    pathname === "/admin-dashboard" ||
-    pathname === "/admin-dashboard.html";
 
-  if (!isAdminDashboard) {
-    return context.next();
+  // The new Super Admin URL is intercepted here so the secret is checked
+  // before any page content is returned. The old Admin Panel stays separate.
+  const superAdminPrefix = "/super-admin-panel-";
+  if (pathname.startsWith(superAdminPrefix)) {
+    let secret = "";
+    try { secret = decodeURIComponent(pathname.slice(superAdminPrefix.length)); } catch { return new Response("Not Found", { status: 404 }); }
+    if (!secret || secret.includes("/")) return new Response("Not Found", { status: 404 });
+    return superAdminPage({ ...context, params: { secret } });
   }
 
-  // Fail closed: if the secret is missing, the session check returns false.
+  const isAdminDashboard = pathname === "/admin-dashboard" || pathname === "/admin-dashboard.html";
+  if (!isAdminDashboard) return context.next();
+
   if (!await hasValidSession(context.request, context.env)) {
     const loginUrl = new URL("/admin-login.html", url);
     loginUrl.searchParams.set("next", "/admin-dashboard.html");
@@ -31,10 +36,5 @@ export async function onRequest(context) {
   headers.set("X-Frame-Options", "DENY");
   headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   headers.set("Content-Security-Policy", "frame-ancestors 'none'");
-
-  return new Response(response.body, {
-    status: response.status,
-    statusText: response.statusText,
-    headers
-  });
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
