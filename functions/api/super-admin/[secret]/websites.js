@@ -5,7 +5,7 @@ export async function onRequestGet({ request, env, params }) {
   const auth = await requireAdmin(request, env);
   if (auth.response) return auth.response;
   const result = await env.SUPER_ADMIN_DB.prepare(
-    "SELECT w.id,w.client_id,w.name,w.site_type,w.primary_domain,w.status,w.created_at,c.name AS client_name FROM websites w LEFT JOIN clients c ON c.id=w.client_id ORDER BY w.created_at DESC LIMIT 100"
+    "SELECT w.id,w.client_id,w.name,w.site_type,w.primary_domain,w.preview_url,w.repository_url,w.deployment_url,w.status,w.created_at,c.name AS client_name FROM websites w LEFT JOIN clients c ON c.id=w.client_id ORDER BY w.created_at DESC LIMIT 100"
   ).all();
   return json({ websites: result.results || [] });
 }
@@ -37,11 +37,14 @@ export async function onRequestPatch({ request, env, params }) {
   const clientId=typeof body.client_id==="string"&&body.client_id?body.client_id:null;
   const siteType=typeof body.site_type==="string"?body.site_type:"business";
   const domain=typeof body.primary_domain==="string"?body.primary_domain.trim().toLowerCase():"";
+  const preview=typeof body.preview_url==="string"?body.preview_url.trim().slice(0,500):"";
+  const repository=typeof body.repository_url==="string"?body.repository_url.trim().slice(0,500):"";
+  const deployment=typeof body.deployment_url==="string"?body.deployment_url.trim().slice(0,500):"";
   const status=typeof body.status==="string"?body.status:"draft";
   if(!id||!name||name.length>140||!["business","portfolio","ecommerce","restaurant","service","other"].includes(siteType)||domain.length>253||!["draft","live","maintenance","archived"].includes(status))return json({error:"Enter valid website details."},400);
   if(clientId){const client=await env.SUPER_ADMIN_DB.prepare("SELECT id FROM clients WHERE id=?").bind(clientId).first();if(!client)return json({error:"Selected client was not found."},404)}
   const current=await env.SUPER_ADMIN_DB.prepare("SELECT id FROM websites WHERE id=?").bind(id).first();if(!current)return json({error:"Website not found."},404);
-  await env.SUPER_ADMIN_DB.prepare("UPDATE websites SET client_id=?,name=?,site_type=?,primary_domain=?,status=?,updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(clientId,name,siteType,domain||null,status,id).run();
+  await env.SUPER_ADMIN_DB.prepare("undefined").bind(clientId,name,siteType,domain||null,preview||null,repository||null,deployment||null,status,id).run();
   await env.SUPER_ADMIN_DB.prepare("INSERT INTO activity_logs (id,admin_id,website_id,client_id,action,entity_type,entity_id,details_json) VALUES (?,?,?,?,?,?,?,?)").bind(crypto.randomUUID(),auth.session.admin_id,id,clientId,"website.updated","website",id,JSON.stringify({name,siteType,status})).run();
   return json({ok:true});
 }
