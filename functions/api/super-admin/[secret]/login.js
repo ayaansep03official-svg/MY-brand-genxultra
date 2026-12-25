@@ -50,7 +50,7 @@ export async function onRequestPost({ request, env, params }) {
     const submittedCode=typeof body.totp_code==="string"?body.totp_code.trim():"";
     let secondFactorValid=await verifyTotp(secret,submittedCode);
     let usedRecoveryCode=false;
-    if(!secondFactorValid && /^[A-Fa-f0-9]{32}(?:-[A-Fa-f0-9]{8}){3}$/.test(submittedCode)){
+    if(!secondFactorValid && /^[A-Fa-f0-9]{8}(?:-[A-Fa-f0-9]{8}){3}$/.test(submittedCode)){
       const normalized=submittedCode.replaceAll("-","").toUpperCase();
       const codeHash=await hashSessionToken(normalized);
       const recovery=await env.SUPER_ADMIN_DB.prepare("SELECT id FROM mfa_recovery_codes WHERE admin_id=? AND code_hash=? AND used_at IS NULL LIMIT 1").bind(admin.id,codeHash).first();
