@@ -11,7 +11,9 @@ This feature is being developed separately from the existing Admin Panel.
 - Every Super Admin API validates the secret path and independently checks the server-side session.
 - Passwords are stored as PBKDF2-SHA-256 hashes with unique salts. Session tokens are random, stored hashed in D1, and expire after 8 hours.
 - Login attempts are rate-limited per IP hash: six failures in a 15-minute window trigger a 15-minute lock.
-- Admin HTML responses are private/no-store and have restrictive security headers.
+- Admin HTML and API responses are private/no-store. Responses include anti-framing, no-sniff, strict referrer, permissions, cross-origin isolation, HSTS, and restrictive CSP headers.
+- State-changing API requests require a same-origin Origin header and a valid server-side session.
+- Login throttling stores only a hash of the client IP. The lockout window resets after expiry.
 
 ## Cloudflare configuration (not yet performed)
 
@@ -45,10 +47,13 @@ The database creation, binding, secret configuration, and migration execution ar
 - IP-based login throttling.
 - Client list and create APIs, with activity logging.
 - Website list and create APIs, with client association and activity logging.
-- Dashboard forms for adding and viewing clients and websites.
+- Dashboard forms for adding, viewing, editing, and deleting clients and websites.
+- Page creation and page-section add/edit/delete management.
+- Media metadata registration/list/delete API and a dashboard media library. This does not upload file bytes; it records an asset already stored elsewhere. Cloudflare R2 upload integration is still pending.
+- Activity log API with website/client/action filtering and bounded pagination, plus a read-only dashboard viewer.
 - Separate schema for clients, websites, pages, page sections, media, services, settings, sessions, and activity logs.
 
-The current dashboard supports adding and listing clients and websites. Website editing, page/section editing, and media management are subsequent implementation steps.
+Static JavaScript syntax parsing has passed for the changed files. Cloudflare runtime tests, D1 migration, bindings, secrets, and deployment are still pending.
 
 ## Database tables
 
