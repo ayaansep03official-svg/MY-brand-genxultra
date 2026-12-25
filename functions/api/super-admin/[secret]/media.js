@@ -9,11 +9,13 @@ export async function onRequestGet({request,env,params}) {
   const url=new URL(request.url), mediaId=url.searchParams.get("id");
   if(mediaId){
     if(!env.SUPER_ADMIN_R2) return json({error:"R2 storage is not configured."},503);
-    const record=await env.SUPER_ADMIN_DB.prepare("SELECT object_key,file_name,mime_type FROM media WHERE id=?").bind(mediaId).first();
+    const record=await env.SUPER_ADMIN_DB.prepare("SELECT m.object_key,m.file_name,m.mime_type,m.website_id,w.client_id FROM media m JOIN websites w ON w.id=m.website_id WHERE m.id=?").bind(mediaId).first();
     if(!record) return json({error:"Media not found."},404);
     const object=await env.SUPER_ADMIN_R2.get(record.object_key);
     if(!object) return json({error:"Stored file not found."},404);
-    const headers=new Headers({"Content-Type":record.mime_type,"Content-Disposition":'inline; filename="'+safeName(record.file_name)+'"',"X-Content-Type-Options":"nosniff","Cache-Control":"private, no-store","Content-Security-Policy":"default-src 'none'; sandbox"});
+    const disposition=record.mime_type==="application/pdf"?"attachment":"inline";
+    await env.SUPER_ADMIN_DB.prepare("INSERT INTO activity_logs (id,admin_id,website_id,client_id,action,entity_type,entity_id,details_json) VALUES (?,?,?,?,?,?,?,?)").bind(crypto.randomUUID(),auth.session.admin_id,record.website_id,record.client_id,"media.opened","media",mediaId,JSON.stringify({file_name:record.file_name})).run();
+    const headers=new Headers({"Content-Type":record.mime_type,"Content-Disposition":disposition+'; filename="'+safeName(record.file_name)+'"',"X-Content-Type-Options":"nosniff","Cache-Control":"private, no-store","Content-Security-Policy":"default-src 'none'; sandbox"});
     object.writeHttpMetadata(headers);
     return new Response(object.body,{headers});
   }
@@ -82,7 +84,9 @@ export async function onRequestDelete({request,env,params}) {
   const id=typeof body.id==="string"?body.id:"";
   const item=await env.SUPER_ADMIN_DB.prepare("SELECT m.id,m.website_id,m.file_name,m.object_key,w.client_id FROM media m JOIN websites w ON w.id=m.website_id WHERE m.id=?").bind(id).first();
   if(!item) return json({error:"Media item not found."},404);
-  if(env.SUPER_ADMIN_R2) await env.SUPER_ADMIN_R2.delete(item.object_key).catch(()=>{});
+  const isPrivateR2Object=typeof item.object_key==="string"&&item.object_key.startsWith("super-admin/"+item.website_id+"/");
+  if(isPrivateR2Object&&!env.SUPER_ADMIN_R2)return json({error:"R2 storage is not configured; media record was kept."},503);
+  if(isPrivateR2Object){try{await env.SUPER_ADMIN_R2.delete(item.object_key)}catch{return json({error:"Stored file could not be deleted; media record was kept."},503);}}
   await env.SUPER_ADMIN_DB.prepare("DELETE FROM media WHERE id=?").bind(id).run();
   await env.SUPER_ADMIN_DB.prepare("INSERT INTO activity_logs (id,admin_id,website_id,client_id,action,entity_type,entity_id,details_json) VALUES (?,?,?,?,?,?,?,?)").bind(crypto.randomUUID(),auth.session.admin_id,item.website_id,item.client_id,"media.deleted","media",id,JSON.stringify({file_name:item.file_name})).run();
   return json({ok:true});
