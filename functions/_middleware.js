@@ -18,14 +18,20 @@ export async function onRequest(context) {
     return superAdminPage({ ...context, params: { secret } });
   }
 
-  // The original secret-based Super Admin URL remains supported.
-  const superAdminPrefix = "/super-admin-panel-";
-  if (pathname.startsWith(superAdminPrefix)) {
-    let secret = "";
-    try { secret = decodeURIComponent(pathname.slice(superAdminPrefix.length)); } catch { return new Response("Not Found", { status: 404 }); }
-    if (!secret || secret.includes("/")) return new Response("Not Found", { status: 404 });
-    return superAdminPage({ ...context, params: { secret } });
+  // Keep the path secret internal: rewrite the clean API URL to the existing
+  // secret-validated route before Cloudflare resolves the API Function.
+  const publicSuperAdminApi = "/api/super-admin";
+  if (pathname === publicSuperAdminApi || pathname.startsWith(publicSuperAdminApi + "/")) {
+    const secret = context.env.SUPER_ADMIN_PATH_SECRET || "";
+    if (secret.length < 20) return new Response("Not Found", { status: 404 });
+    const suffix = pathname.slice(publicSuperAdminApi.length);
+    const rewritten = new URL(url);
+    rewritten.pathname = publicSuperAdminApi + "/" + encodeURIComponent(secret) + suffix;
+    return context.next({ request: new Request(rewritten.toString(), context.request) });
   }
+
+  // Retired: the Super Admin is now entered only through /gx-admin.
+  if (pathname.startsWith("/super-admin-panel-")) return new Response("Not Found", { status: 404 });
 
   const isAdminDashboard = pathname === "/admin-dashboard" || pathname === "/admin-dashboard.html";
   if (!isAdminDashboard) return context.next();
