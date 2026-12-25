@@ -318,6 +318,24 @@ html[data-theme="night"] .addon-price{color:#ddd}
 @media(max-width:900px){.addon-grid{grid-template-columns:1fr;max-width:650px}}
 
 
+
+/* Mobile hero spacing: keep the floating preview clear of all copy */
+@media (max-width:760px){
+  .hero-layout{grid-template-columns:minmax(0,1fr);gap:34px}
+  .hero-copy{position:relative;z-index:2}
+  .hero-copy .hero-meta{margin-bottom:4px}
+  .hero-visual{position:relative;z-index:1;height:350px;margin-top:8px}
+  .float-chip{max-width:calc(100% - 24px)}
+  .chip-top{top:8px;right:4px}
+  .chip-bottom{bottom:8px;left:4px}
+}
+@media (max-width:380px){
+  .hero-layout{gap:30px}
+  .hero-visual{height:320px;margin-top:6px}
+  .chip-top{right:2px}
+  .chip-bottom{left:2px}
+}
+
 </style>
 </head>
 <body>
