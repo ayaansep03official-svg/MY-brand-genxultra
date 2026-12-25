@@ -1,71 +1,64 @@
 # GenXultra Super Admin System
 
-This feature is being developed separately from the existing Admin Panel.
+This feature is developed separately from the existing Admin Panel. It must use its own D1 database and R2 bucket.
 
-## Isolation and security
+## Security model
 
-- Existing Admin Panel routes and its WEBSTUDIO_DB binding remain separate.
-- New system uses a separate Cloudflare D1 binding named SUPER_ADMIN_DB.
-- The private entry URL format is /super-admin-panel-<secret>. The secret is read only from the Cloudflare Pages environment variable SUPER_ADMIN_PATH_SECRET; never commit it.
-- Configure a random path secret with at least 20 characters. The path is an additional obscurity layer, not authentication.
-- Every Super Admin API validates the secret path and independently checks the server-side session.
-- Passwords are stored as PBKDF2-SHA-256 hashes with unique salts. Session tokens are random, stored hashed in D1, and expire after 8 hours.
-- Login attempts are rate-limited per IP hash: six failures in a 15-minute window trigger a 15-minute lock. Login also requires a valid Cloudflare Turnstile challenge.\n- Optional TOTP MFA is supported. TOTP secrets are encrypted at rest with AES-GCM using SUPER_ADMIN_TOTP_ENCRYPTION_KEY; keep this key backed up and unchanged. Enabling MFA means authenticator codes are required at every new login. There are no recovery codes yet, so do not enable MFA until you have tested the authenticator and secured a backup device.
-- Admin HTML and API responses are private/no-store. Responses include anti-framing, no-sniff, strict referrer, permissions, cross-origin isolation, HSTS, and restrictive CSP headers.
-- State-changing API requests require a same-origin Origin header and a valid server-side session.
-- Login throttling stores only a hash of the client IP. The lockout window resets after expiry.
+- Private entry path: `/super-admin-panel-<secret>`. The path secret is stored only in Cloudflare environment secrets. It is an extra obscurity layer, not authentication.
+- Every API independently validates the secret path and server-side session.
+- Admin dashboard HTML is not sent to unauthenticated visitors.
+- Passwords use PBKDF2-SHA256 with unique salts. Session tokens are random, stored as hashes, HttpOnly, Secure, SameSite=Strict, and expire after eight hours.
+- Login attempts are rate-limited by hashed client IP. Six failures in 15 minutes trigger a 15-minute lock.
+- Cloudflare Turnstile verification is mandatory for login.
+- TOTP MFA is supported. Authenticator secrets are encrypted at rest with AES-GCM using `SUPER_ADMIN_TOTP_ENCRYPTION_KEY`.
+- MFA currently has no recovery codes. Do not enable it until an authenticator is configured and a secure backup device is available.
+- Mutating API requests require a same-origin Origin header and a valid session.
+- Responses use no-store, CSP, anti-framing, no-sniff, HSTS, permissions, and cross-origin security headers.
+- Media is stored in a private R2 bucket. Uploads are limited to 25 MB and checked against file signatures. SVG/HTML uploads are rejected.
 
-## Cloudflare configuration (not yet performed)
+## Cloudflare setup — not yet performed
 
-In the Cloudflare Pages project settings, configure these Production and Preview values:
+Configure both Production and Preview environments where applicable:
 
-1. Create a new D1 database for this feature and bind it as SUPER_ADMIN_DB.
-2. Add secret SUPER_ADMIN_PATH_SECRET (at least 20 random characters).
-3. Add secret SUPER_ADMIN_EMAIL (the initial administrator email).
-4. Add secret SUPER_ADMIN_PASSWORD (a strong initial password; it is never stored in Git).
-5. Apply the migration below to the new database only.
+1. Create a new D1 database and bind it as `SUPER_ADMIN_DB`. Never reuse `WEBSTUDIO_DB`.
+2. Create a private R2 bucket and bind it as `SUPER_ADMIN_R2`. Do not enable public bucket access.
+3. Create a Cloudflare Turnstile widget for the exact Super Admin hostname. Add:
+   - Secret `SUPER_ADMIN_TURNSTILE_SECRET`
+   - Variable `SUPER_ADMIN_TURNSTILE_SITE_KEY`
+4. Add secret `SUPER_ADMIN_PATH_SECRET` with at least 20 random characters.
+5. Add secret `SUPER_ADMIN_EMAIL` for the initial administrator.
+6. Add secret `SUPER_ADMIN_PASSWORD` for the initial administrator. It is not committed to Git.
+7. Add secret `SUPER_ADMIN_TOTP_ENCRYPTION_KEY` with at least 32 random characters. Back it up securely and never rotate it while MFA is enabled; losing it prevents decrypting enrolled authenticator secrets.
 
-The first successful login with the configured email and password creates the initial Super Admin record. After that, authentication uses the salted password hash stored in D1.
+The first successful login with the configured email and password creates the initial administrator. Later logins use the stored password hash. Turnstile must be configured before login can succeed.
 
-## Initial migration
+## D1 migrations
 
-File: migrations/super-admin/0001_initial_schema.sql
-
-Apply only to a newly created, separate D1 database. Never run it against the old WEBSTUDIO_DB database. Run 0001 first, then 0002.
+Apply migrations in order to the new, separate database only:
 
 ```sh
-npx wrangler d1 execute <NEW_SUPER_ADMIN_DATABASE_NAME> --remote --file=migrations/super-admin/0001_initial_schema.sql\nnpx wrangler d1 execute <NEW_SUPER_ADMIN_DATABASE_NAME> --remote --file=migrations/super-admin/0002_totp_mfa.sql
+npx wrangler d1 execute <NEW_SUPER_ADMIN_DATABASE_NAME> --remote --file=migrations/super-admin/0001_initial_schema.sql
+npx wrangler d1 execute <NEW_SUPER_ADMIN_DATABASE_NAME> --remote --file=migrations/super-admin/0002_totp_mfa.sql
 ```
 
-The database creation, bindings, R2 bucket, Turnstile widget, secrets, and migrations are Cloudflare account actions and have not been performed by this GitHub work.
+Do not run these migrations against the existing website database.
 
-## Current implementation
+## Implemented
 
-- Secret-path login page and initial dashboard.
-- Super Admin login, session check, and logout APIs.
-- PBKDF2 password hashing and D1-backed sessions.
-- IP-based login throttling.
-- Client list and create APIs, with activity logging.
-- Website list and create APIs, with client association and activity logging.
-- Dashboard forms for adding, viewing, editing, and deleting clients and websites.
-- Page creation and page-section add/edit/delete management.
-- Private Cloudflare R2 media uploads (25 MB maximum), authenticated file retrieval, and deletion. Uploads validate MIME types against file signatures; SVG and HTML are not accepted. R2 bucket access must remain private.
-- Activity log API with website/client/action filtering and bounded pagination, plus a read-only dashboard viewer.
-- Separate schema for clients, websites, pages, page sections, media, services, settings, sessions, and activity logs.
+- Separate Super Admin login and dashboard routes.
+- PBKDF2 password hashing, hashed server-side sessions, logout, and rate limiting.
+- Mandatory Cloudflare Turnstile challenge on login.
+- TOTP MFA enrollment, encrypted secret storage, and authenticator verification at login.
+- Client and website create/list/edit/delete management.
+- Page and page-section management.
+- Private R2 upload, authenticated retrieval, and deletion.
+- Activity log API and read-only dashboard viewer with bounded pagination.
+- Server-side session checks on every protected API.
 
-Static JavaScript syntax parsing has passed for the changed files. Cloudflare runtime tests, D1 migration, bindings, secrets, and deployment are still pending.
+## Verification status
+
+Static JavaScript syntax parsing has passed for the changed files. Cloudflare runtime tests have not been run. D1 migrations, R2 binding, Turnstile widget, secrets, and deployment have not been configured. No production deployment or merge to `main` has been performed.
 
 ## Database tables
 
-- super_admins: administrator identities and salted password hashes
-- super_admin_login_attempts: login throttling state (IP is stored as a hash)
-- super_admin_sessions: server-validated sessions
-- clients: client records
-- websites: client website projects and deployment metadata
-- pages, page_sections: editable page structure and content
-- media: metadata for files stored in object storage
-- services: website service/catalog entries
-- website_settings: per-website settings
-- activity_logs: administrative activity history
-
-All client-owned website content is scoped through website_id; each future API must verify website/client scope on every request.
+`super_admins`, `super_admin_login_attempts`, `super_admin_sessions`, `clients`, `websites`, `pages`, `page_sections`, `media`, `services`, `website_settings`, and `activity_logs`.
