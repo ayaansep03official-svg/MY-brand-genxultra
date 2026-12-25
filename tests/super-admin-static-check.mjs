@@ -17,7 +17,7 @@ for (const file of moduleFiles) {
   const source = await readFile(file, "utf8");
   execFileSync(process.execPath, ["--check", "--input-type=module"], { input: source, stdio: ["pipe", "pipe", "pipe"] });
 }
-console.log(\`PASS: syntax checked \${moduleFiles.length} Super Admin modules.\`);
+console.log("PASS: syntax checked " + moduleFiles.length + " Super Admin modules.");
 
 const pagePath = join(root, "functions", "_super-admin-page.js");
 const pageSource = (await readFile(pagePath, "utf8"))
