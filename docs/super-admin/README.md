@@ -1,6 +1,6 @@
 # GenXultra Super Admin System
 
-This feature is developed separately from the existing Admin Panel. It uses its own D1 database. Media Library stores external HTTPS URLs and metadata; it does not upload or host file contents.
+This feature is developed separately from the existing Admin Panel. It uses its own D1 database and Supabase Storage for public website images. D1 stores image metadata and the public URL; Supabase stores the image bytes.
 
 ## Security model
 
@@ -14,9 +14,9 @@ This feature is developed separately from the existing Admin Panel. It uses its 
 - Recovery codes are shown only once after MFA enrollment or rotation. Store them offline; each code can be used once. A used recovery code is recorded in the security activity log.
 - Mutating API requests require a same-origin Origin header and a valid session.
 - Responses use no-store, CSP, anti-framing, no-sniff, HSTS, permissions, and cross-origin security headers.
-- Media Library registers externally hosted HTTPS media URLs and metadata. It does not upload files or act as a file host.
+- Media Library uploads JPEG, PNG, WebP and GIF images (maximum 6 MB each) to a public Supabase Storage bucket. Files are validated by signature; SVG and other file types are rejected. Upload/delete operations run server-side after Super Admin session and same-origin checks.
 
-## Cloudflare setup — not yet performed
+## Supabase Storage setup — not yet performed\n\nCreate a Supabase project and a **public** Storage bucket named `genxultra-public-media` for public website images only. A public bucket means anyone with an image URL can view that image; never upload private client documents or confidential material to it. Keep upload and delete operations server-side. Add these values as Cloudflare Pages secrets/variables for both Preview and Production:\n\n- `SUPABASE_URL` — the project URL (HTTPS).\n- `SUPABASE_SECRET_KEY` — a server-only Supabase secret key. If using the legacy key, `SUPABASE_SERVICE_ROLE_KEY` is also accepted. Never expose either key in browser code, GitHub, or chat.\n\nThe bucket must already exist before uploads. No Supabase account, project, bucket, secret, or runtime connection has been created by this code change.\n\n## Cloudflare setup — not yet performed
 
 Configure both Production and Preview environments where applicable:
 
@@ -52,7 +52,7 @@ Do not run these migrations against the existing website database.
 - TOTP MFA enrollment, encrypted secret storage, authenticator verification, one-time recovery codes, and password+TOTP-protected recovery-code rotation.
 - Client and website create/list/edit/delete management.
 - Page and page-section management.
-- External media URL registration, listing, and metadata removal (the original hosted file is not deleted).
+- Supabase Storage image upload, listing, public URL display, and deletion; website deletion also removes its Supabase images.
 - Activity log API and read-only dashboard viewer with bounded pagination.
 - Domain price manager (create/update, hide/show, delete) in the separate Super Admin database.
 - Client request tracker (create, status updates, delete).
