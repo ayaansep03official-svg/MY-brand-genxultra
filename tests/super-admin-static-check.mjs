@@ -57,3 +57,54 @@ const inlineScripts = [...authorizedHtml.matchAll(/<script>([\s\S]*?)<\/script>/
 assert.ok(inlineScripts.length > 0, "Expected an authenticated dashboard script.");
 for (const script of inlineScripts) new Function(script);
 console.log("PASS: unauthenticated response contains login only; authenticated dashboard scripts parse.");
+const authSource = await readFile(join(root, "functions", "_super-admin-auth.js"), "utf8");
+const auth = await import("data:text/javascript;base64," + Buffer.from(authSource).toString("base64"));
+const pathSecret = "a".repeat(32);
+assert.equal(auth.validPathSecret({ secret: pathSecret }, { SUPER_ADMIN_PATH_SECRET: pathSecret }), true);
+assert.equal(auth.validPathSecret({ secret: "b".repeat(32) }, { SUPER_ADMIN_PATH_SECRET: pathSecret }), false);
+assert.equal(auth.validPathSecret({ secret: "short" }, { SUPER_ADMIN_PATH_SECRET: "short" }), false);
+
+const passwordRecord = await auth.hashPassword("Test-only-password-42!");
+assert.equal(await auth.verifyPassword("Test-only-password-42!", passwordRecord.salt, passwordRecord.hash), true);
+assert.equal(await auth.verifyPassword("wrong-password", passwordRecord.salt, passwordRecord.hash), false);
+assert.match(auth.sessionCookie("x".repeat(43)), /HttpOnly; Secure; SameSite=Strict; Path=\\//);
+assert.equal(auth.sameOrigin(new Request("https://studio.example/api", { method: "POST", headers: { Origin: "https://studio.example" } })), true);
+assert.equal(auth.sameOrigin(new Request("https://studio.example/api", { method: "POST", headers: { Origin: "https://evil.example" } })), false);
+
+function decodeBase32(value) {
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+  let bits = 0, buffer = 0;
+  const output = [];
+  for (const char of value) {
+    buffer = (buffer << 5) | alphabet.indexOf(char);
+    bits += 5;
+    if (bits >= 8) {
+      output.push((buffer >>> (bits - 8)) & 255);
+      bits -= 8;
+    }
+  }
+  return new Uint8Array(output);
+}
+async function currentTotp(secret) {
+  const step = Math.floor(Date.now() / 30000);
+  const key = await crypto.subtle.importKey("raw", decodeBase32(secret), { name: "HMAC", hash: "SHA-1" }, false, ["sign"]);
+  const counter = new Uint8Array(8);
+  let value = BigInt(step);
+  for (let i = 7; i >= 0; i--) {
+    counter[i] = Number(value & 255n);
+    value >>= 8n;
+  }
+  const mac = new Uint8Array(await crypto.subtle.sign("HMAC", key, counter));
+  const offset = mac[mac.length - 1] & 15;
+  const binary = ((mac[offset] & 127) << 24) | (mac[offset + 1] << 16) | (mac[offset + 2] << 8) | mac[offset + 3];
+  return String(binary % 1000000).padStart(6, "0");
+}
+const totpSecret = auth.generateTotpSecret();
+assert.match(totpSecret, /^[A-Z2-7]{32}$/);
+assert.equal(await auth.verifyTotp(totpSecret, await currentTotp(totpSecret)), true);
+assert.equal(await auth.verifyTotp(totpSecret, "not-a-code"), false);
+const encryptionEnv = { SUPER_ADMIN_TOTP_ENCRYPTION_KEY: "test-only-encryption-key-that-is-long-enough" };
+const encryptedTotp = await auth.encryptTotpSecret(totpSecret, encryptionEnv);
+assert.equal(await auth.decryptTotpSecret(encryptedTotp, encryptionEnv), totpSecret);
+console.log("PASS: password hashing, path secret, origin check, secure cookie, TOTP, and encrypted TOTP checks.");
+
