@@ -62,7 +62,7 @@ Do not run these migrations against the existing website database.
 
 ## Verification status
 
-A GitHub Actions static-check workflow and Node-based checks have been added for module syntax, login-only HTML delivery, dashboard script parsing, password hashing, origin validation, TOTP, and encrypted TOTP. A successful Actions run has not yet been confirmed. Cloudflare runtime tests have not been run. D1 migrations, R2 binding, Turnstile widget, secrets, and deployment have not been configured. No production deployment or merge to `main` has been performed.
+A GitHub Actions static-check workflow and Node-based checks have been added for module syntax, login-only HTML delivery, dashboard script parsing, password hashing, origin validation, TOTP, and encrypted TOTP. The GitHub Actions static-check workflow passed on commit `d369560572fb0d543643c6842e83994e40f9866d`. Cloudflare runtime tests have not been run. D1 migrations, R2 binding, Turnstile widget, secrets, and deployment have not been configured. No production deployment or merge to `main` has been performed.
 
 ## Database tables
 
