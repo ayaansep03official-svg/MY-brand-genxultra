@@ -18,8 +18,3 @@ export async function onRequestPost({ request, env, params }) {
   await env.SUPER_ADMIN_DB.prepare("INSERT INTO activity_logs (id,admin_id,action,entity_type,entity_id,details_json) VALUES (?,?,?,?,?,?)").bind(crypto.randomUUID(),auth.session.admin_id,"client.created","client",id,JSON.stringify({name})).run();
   return json({ok:true,id},201);
 }
-export function onRequest({request}) {
-  if(request.method==="GET") return onRequestGet;
-  if(request.method==="POST") return onRequestPost;
-  return new Response("Method Not Allowed",{status:405,headers:{Allow:"GET, POST"}});
-}
