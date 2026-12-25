@@ -1,4 +1,21 @@
-import { validPathSecret, json, sameOrigin, requireAdmin, generateTotpSecret, encryptTotpSecret, decryptTotpSecret, verifyTotp } from "../../../_super-admin-auth.js";
+import { validPathSecret, json, sameOrigin, requireAdmin, generateTotpSecret, encryptTotpSecret, decryptTotpSecret, verifyTotp, verifyPassword, hashSessionToken } from "../../../_super-admin-auth.js";
+
+function makeRecoveryCodes() {
+  return Array.from({length:10}, () => {
+    const bytes=crypto.getRandomValues(new Uint8Array(16));
+    const hex=Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("").toUpperCase();
+    return hex.match(/.{1,8}/g).join("-");
+  });
+}
+async function saveRecoveryCodes(env, adminId, codes) {
+  const statements=[env.SUPER_ADMIN_DB.prepare("DELETE FROM mfa_recovery_codes WHERE admin_id=?").bind(adminId)];
+  for(const code of codes) statements.push(env.SUPER_ADMIN_DB.prepare("INSERT INTO mfa_recovery_codes (id,admin_id,code_hash) VALUES (?,?,?)").bind(crypto.randomUUID(),adminId,await hashSessionToken(code.replaceAll("-",""))));
+  await env.SUPER_ADMIN_DB.batch(statements);
+}
+async function logSecurityEvent(env, adminId, action) {
+  await env.SUPER_ADMIN_DB.prepare("INSERT INTO activity_logs (id,admin_id,action,entity_type,entity_id,details_json) VALUES (?,?,?,?,?,?)")
+    .bind(crypto.randomUUID(),adminId,action,"super_admin",adminId,"{}").run();
+}
 
 export async function onRequestPost({request,env,params}) {
   if(!validPathSecret(params,env)) return json({error:"Not found."},404);
@@ -21,9 +38,26 @@ export async function onRequestPost({request,env,params}) {
     if(!admin?.totp_secret_ciphertext || admin.totp_enabled) return json({error:"Start MFA setup first."},409);
     let secret; try{secret=await decryptTotpSecret(admin.totp_secret_ciphertext,env)}catch{return json({error:"Unable to decrypt MFA setup. Check the configured encryption key."},503);}
     if(!await verifyTotp(secret,body.code)) return json({error:"Invalid authenticator code. Try the current 6-digit code."},400);
-    await env.SUPER_ADMIN_DB.prepare("UPDATE super_admins SET totp_enabled=1 WHERE id=?").bind(auth.session.admin_id).run();
-    await env.SUPER_ADMIN_DB.prepare("INSERT INTO activity_logs (id,admin_id,action,entity_type,entity_id,details_json) VALUES (?,?,?,?,?,?)").bind(crypto.randomUUID(),auth.session.admin_id,"security.mfa_enabled","super_admin",auth.session.admin_id,"{}").run();
-    return json({ok:true,enabled:true});
+    const codes=makeRecoveryCodes();
+    const statements=[
+      env.SUPER_ADMIN_DB.prepare("UPDATE super_admins SET totp_enabled=1 WHERE id=?").bind(auth.session.admin_id),
+      env.SUPER_ADMIN_DB.prepare("DELETE FROM mfa_recovery_codes WHERE admin_id=?").bind(auth.session.admin_id)
+    ];
+    for(const code of codes) statements.push(env.SUPER_ADMIN_DB.prepare("INSERT INTO mfa_recovery_codes (id,admin_id,code_hash) VALUES (?,?,?)").bind(crypto.randomUUID(),auth.session.admin_id,await hashSessionToken(code.replaceAll("-",""))));
+    statements.push(env.SUPER_ADMIN_DB.prepare("INSERT INTO activity_logs (id,admin_id,action,entity_type,entity_id,details_json) VALUES (?,?,?,?,?,?)").bind(crypto.randomUUID(),auth.session.admin_id,"security.mfa_enabled","super_admin",auth.session.admin_id,"{}"));
+    await env.SUPER_ADMIN_DB.batch(statements);
+    return json({ok:true,enabled:true,recovery_codes:codes});
+  }
+  if(body.action==="regenerate_recovery_codes"){
+    const admin=await env.SUPER_ADMIN_DB.prepare("SELECT password_hash,password_salt,totp_enabled,totp_secret_ciphertext FROM super_admins WHERE id=?").bind(auth.session.admin_id).first();
+    if(!admin?.totp_enabled) return json({error:"Enable two-factor authentication first."},409);
+    if(typeof body.password!=="string" || body.password.length>1024 || !await verifyPassword(body.password,admin.password_salt,admin.password_hash)) return json({error:"Current password is incorrect."},401);
+    let secret; try{secret=await decryptTotpSecret(admin.totp_secret_ciphertext,env)}catch{return json({error:"MFA verification is unavailable. Check the encryption configuration."},503);}
+    if(!await verifyTotp(secret,body.code)) return json({error:"Enter a valid current authenticator code."},401);
+    const codes=makeRecoveryCodes();
+    await saveRecoveryCodes(env,auth.session.admin_id,codes);
+    await logSecurityEvent(env,auth.session.admin_id,"security.mfa_recovery_codes_regenerated");
+    return json({ok:true,recovery_codes:codes});
   }
   return json({error:"Unknown MFA action."},400);
 }
