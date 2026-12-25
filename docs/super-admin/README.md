@@ -10,7 +10,7 @@ This feature is being developed separately from the existing Admin Panel.
 - Configure a random path secret with at least 20 characters. The path is an additional obscurity layer, not authentication.
 - Every Super Admin API validates the secret path and independently checks the server-side session.
 - Passwords are stored as PBKDF2-SHA-256 hashes with unique salts. Session tokens are random, stored hashed in D1, and expire after 8 hours.
-- Login attempts are rate-limited per IP hash: six failures in a 15-minute window trigger a 15-minute lock.
+- Login attempts are rate-limited per IP hash: six failures in a 15-minute window trigger a 15-minute lock. Login also requires a valid Cloudflare Turnstile challenge.\n- Optional TOTP MFA is supported. TOTP secrets are encrypted at rest with AES-GCM using SUPER_ADMIN_TOTP_ENCRYPTION_KEY; keep this key backed up and unchanged. Enabling MFA means authenticator codes are required at every new login. There are no recovery codes yet, so do not enable MFA until you have tested the authenticator and secured a backup device.
 - Admin HTML and API responses are private/no-store. Responses include anti-framing, no-sniff, strict referrer, permissions, cross-origin isolation, HSTS, and restrictive CSP headers.
 - State-changing API requests require a same-origin Origin header and a valid server-side session.
 - Login throttling stores only a hash of the client IP. The lockout window resets after expiry.
@@ -31,13 +31,13 @@ The first successful login with the configured email and password creates the in
 
 File: migrations/super-admin/0001_initial_schema.sql
 
-Apply only to a newly created, separate D1 database. Never run it against the old WEBSTUDIO_DB database.
+Apply only to a newly created, separate D1 database. Never run it against the old WEBSTUDIO_DB database. Run 0001 first, then 0002.
 
 ```sh
-npx wrangler d1 execute <NEW_SUPER_ADMIN_DATABASE_NAME> --remote --file=migrations/super-admin/0001_initial_schema.sql
+npx wrangler d1 execute <NEW_SUPER_ADMIN_DATABASE_NAME> --remote --file=migrations/super-admin/0001_initial_schema.sql\nnpx wrangler d1 execute <NEW_SUPER_ADMIN_DATABASE_NAME> --remote --file=migrations/super-admin/0002_totp_mfa.sql
 ```
 
-The database creation, binding, secret configuration, and migration execution are Cloudflare account actions and have not been performed by this GitHub work.
+The database creation, bindings, R2 bucket, Turnstile widget, secrets, and migrations are Cloudflare account actions and have not been performed by this GitHub work.
 
 ## Current implementation
 
@@ -49,7 +49,7 @@ The database creation, binding, secret configuration, and migration execution ar
 - Website list and create APIs, with client association and activity logging.
 - Dashboard forms for adding, viewing, editing, and deleting clients and websites.
 - Page creation and page-section add/edit/delete management.
-- Media metadata registration/list/delete API and a dashboard media library. This does not upload file bytes; it records an asset already stored elsewhere. Cloudflare R2 upload integration is still pending.
+- Private Cloudflare R2 media uploads (25 MB maximum), authenticated file retrieval, and deletion. Uploads validate MIME types against file signatures; SVG and HTML are not accepted. R2 bucket access must remain private.
 - Activity log API with website/client/action filtering and bounded pagination, plus a read-only dashboard viewer.
 - Separate schema for clients, websites, pages, page sections, media, services, settings, sessions, and activity logs.
 
