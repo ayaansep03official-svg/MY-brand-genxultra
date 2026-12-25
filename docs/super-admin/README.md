@@ -10,8 +10,8 @@ This feature is developed separately from the existing Admin Panel. It must use 
 - Passwords use PBKDF2-SHA256 with unique salts. Session tokens are random, stored as hashes, HttpOnly, Secure, SameSite=Strict, and expire after eight hours.
 - Login attempts are rate-limited by hashed client IP. Six failures in 15 minutes trigger a 15-minute lock.
 - Cloudflare Turnstile verification is mandatory for login.
-- TOTP MFA is supported. Authenticator secrets are encrypted at rest with AES-GCM using `SUPER_ADMIN_TOTP_ENCRYPTION_KEY`.
-- MFA currently has no recovery codes. Do not enable it until an authenticator is configured and a secure backup device is available.
+- TOTP MFA is supported. Authenticator secrets are encrypted at rest with AES-GCM using `SUPER_ADMIN_TOTP_ENCRYPTION_KEY`. Enabling MFA creates ten high-entropy, single-use recovery codes; only their SHA-256 hashes are stored. Recovery-code rotation requires the current password and TOTP code.
+- Recovery codes are shown only once after MFA enrollment or rotation. Store them offline; each code can be used once. A used recovery code is recorded in the security activity log.
 - Mutating API requests require a same-origin Origin header and a valid session.
 - Responses use no-store, CSP, anti-framing, no-sniff, HSTS, permissions, and cross-origin security headers.
 - Media is stored in a private R2 bucket. Uploads are limited to 25 MB and checked against file signatures. SVG/HTML uploads are rejected.
@@ -39,7 +39,7 @@ Apply migrations in order to the new, separate database only:
 ```sh
 npx wrangler d1 execute <NEW_SUPER_ADMIN_DATABASE_NAME> --remote --file=migrations/super-admin/0001_initial_schema.sql
 npx wrangler d1 execute <NEW_SUPER_ADMIN_DATABASE_NAME> --remote --file=migrations/super-admin/0002_totp_mfa.sql
-npx wrangler d1 execute <NEW_SUPER_ADMIN_DATABASE_NAME> --remote --file=migrations/super-admin/0003_legacy_workspace_features.sql
+npx wrangler d1 execute <NEW_SUPER_ADMIN_DATABASE_NAME> --remote --file=migrations/super-admin/0003_legacy_workspace_features.sql\nnpx wrangler d1 execute <NEW_SUPER_ADMIN_DATABASE_NAME> --remote --file=migrations/super-admin/0004_mfa_recovery_codes.sql
 ```
 
 Do not run these migrations against the existing website database.
@@ -49,7 +49,7 @@ Do not run these migrations against the existing website database.
 - Separate Super Admin login and dashboard routes.
 - PBKDF2 password hashing, hashed server-side sessions, logout, and rate limiting.
 - Mandatory Cloudflare Turnstile challenge on login.
-- TOTP MFA enrollment, encrypted secret storage, and authenticator verification at login.
+- TOTP MFA enrollment, encrypted secret storage, authenticator verification, one-time recovery codes, and password+TOTP-protected recovery-code rotation.
 - Client and website create/list/edit/delete management.
 - Page and page-section management.
 - Private R2 upload, authenticated retrieval, and deletion.
@@ -65,4 +65,4 @@ Static JavaScript syntax parsing has passed for the changed files. Cloudflare ru
 
 ## Database tables
 
-`super_admins`, `super_admin_login_attempts`, `super_admin_sessions`, `clients`, `websites`, `pages`, `page_sections`, `media`, `services`, `website_settings`, `activity_logs`, `domain_prices`, and `client_requests`.
+`super_admins`, `super_admin_login_attempts`, `super_admin_sessions`, `mfa_recovery_codes`, `clients`, `websites`, `pages`, `page_sections`, `media`, `services`, `website_settings`, `activity_logs`, `domain_prices`, and `client_requests`.
