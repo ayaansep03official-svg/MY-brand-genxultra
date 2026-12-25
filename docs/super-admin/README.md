@@ -1,6 +1,6 @@
 # GenXultra Super Admin System
 
-This feature is developed separately from the existing Admin Panel. It must use its own D1 database and R2 bucket.
+This feature is developed separately from the existing Admin Panel. It uses its own D1 database. Media Library stores external HTTPS URLs and metadata; it does not upload or host file contents.
 
 ## Security model
 
@@ -14,14 +14,13 @@ This feature is developed separately from the existing Admin Panel. It must use 
 - Recovery codes are shown only once after MFA enrollment or rotation. Store them offline; each code can be used once. A used recovery code is recorded in the security activity log.
 - Mutating API requests require a same-origin Origin header and a valid session.
 - Responses use no-store, CSP, anti-framing, no-sniff, HSTS, permissions, and cross-origin security headers.
-- Media is stored in a private R2 bucket. Uploads are limited to 25 MB and checked against file signatures. SVG/HTML uploads are rejected.
+- Media Library registers externally hosted HTTPS media URLs and metadata. It does not upload files or act as a file host.
 
 ## Cloudflare setup — not yet performed
 
 Configure both Production and Preview environments where applicable:
 
 1. Create a new D1 database and bind it as `SUPER_ADMIN_DB`. Never reuse `WEBSTUDIO_DB`.
-2. Create a private R2 bucket and bind it as `SUPER_ADMIN_R2`. Do not enable public bucket access.
 3. Create a Cloudflare Turnstile widget for the exact Super Admin hostname. Add:
    - Secret `SUPER_ADMIN_TURNSTILE_SECRET`
    - Variable `SUPER_ADMIN_TURNSTILE_SITE_KEY`
@@ -53,7 +52,7 @@ Do not run these migrations against the existing website database.
 - TOTP MFA enrollment, encrypted secret storage, authenticator verification, one-time recovery codes, and password+TOTP-protected recovery-code rotation.
 - Client and website create/list/edit/delete management.
 - Page and page-section management.
-- Private R2 upload, authenticated retrieval, and deletion.
+- External media URL registration, listing, and metadata removal (the original hosted file is not deleted).
 - Activity log API and read-only dashboard viewer with bounded pagination.
 - Domain price manager (create/update, hide/show, delete) in the separate Super Admin database.
 - Client request tracker (create, status updates, delete).
@@ -62,7 +61,7 @@ Do not run these migrations against the existing website database.
 
 ## Verification status
 
-A GitHub Actions static-check workflow and Node-based checks have been added for module syntax, login-only HTML delivery, dashboard script parsing, password hashing, origin validation, TOTP, and encrypted TOTP. The GitHub Actions static-check workflow passed on commit `42646ddb2fd5bf1c24e6fb9a7ddfec2e4f61b479`. Cloudflare runtime tests have not been run. D1 migrations, R2 binding, Turnstile widget, secrets, and deployment have not been configured. No production deployment or merge to `main` has been performed.
+A GitHub Actions static-check workflow and Node-based checks have been added for module syntax, login-only HTML delivery, dashboard script parsing, password hashing, origin validation, TOTP, and encrypted TOTP. The GitHub Actions static-check workflow passed on commit `42646ddb2fd5bf1c24e6fb9a7ddfec2e4f61b479`. Cloudflare runtime tests have not been run. D1 migrations, Turnstile widget, secrets, and deployment have not been configured. No production deployment or merge to `main` has been performed.
 
 ## Database tables
 
