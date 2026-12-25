@@ -48,7 +48,7 @@ The database creation, binding, secret configuration, and migration execution ar
 - Dashboard forms for adding and viewing clients and websites.
 - Separate schema for clients, websites, pages, page sections, media, services, settings, sessions, and activity logs.
 
-The first dashboard slice currently supports adding and listing clients. Website/page editing and media management are subsequent implementation steps.
+The current dashboard supports adding and listing clients and websites. Website editing, page/section editing, and media management are subsequent implementation steps.
 
 ## Database tables
 
