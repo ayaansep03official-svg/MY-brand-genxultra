@@ -55,7 +55,12 @@ export async function onRequestDelete({ request, env, params }) {
   let body;try{body=await request.json()}catch{return json({error:"Invalid request."},400)}
   const id=typeof body.id==="string"?body.id:"";
   const current=await env.SUPER_ADMIN_DB.prepare("SELECT id,name FROM websites WHERE id=?").bind(id).first();if(!current)return json({error:"Website not found."},404);
-  await env.SUPER_ADMIN_DB.prepare("INSERT INTO activity_logs (id,admin_id,action,entity_type,entity_id,details_json) VALUES (?,?,?,?,?,?)").bind(crypto.randomUUID(),auth.session.admin_id,"website.deleted","website",id,JSON.stringify({name:current.name})).run();
+  const mediaRows=await env.SUPER_ADMIN_DB.prepare("SELECT object_key FROM media WHERE website_id=?").bind(id).all();
+  const r2Prefix="super-admin/"+id+"/";
+  const r2Keys=(mediaRows.results||[]).map(row=>row.object_key).filter(key=>typeof key==="string"&&key.startsWith(r2Prefix));
+  if(r2Keys.length&&!env.SUPER_ADMIN_R2)return json({error:"R2 storage is required to safely delete this website's stored media. Configure SUPER_ADMIN_R2 and retry."},503);
+  if(r2Keys.length){try{for(let i=0;i<r2Keys.length;i+=1000)await env.SUPER_ADMIN_R2.delete(r2Keys.slice(i,i+1000));}catch{return json({error:"Stored media could not be fully removed. The website record was kept; retry after checking R2."},503);}}
+  await env.SUPER_ADMIN_DB.prepare("INSERT INTO activity_logs (id,admin_id,action,entity_type,entity_id,details_json) VALUES (?,?,?,?,?,?)").bind(crypto.randomUUID(),auth.session.admin_id,"website.deleted","website",id,JSON.stringify({name:current.name,removed_r2_objects:r2Keys.length})).run();
   await env.SUPER_ADMIN_DB.prepare("DELETE FROM websites WHERE id=?").bind(id).run();
-  return json({ok:true});
+  return json({ok:true,removed_r2_objects:r2Keys.length});
 }
