@@ -10,6 +10,7 @@ const moduleFiles = [
   join(root, "functions", "_super-admin-auth.js"),
   join(root, "functions", "_super-admin-page.js"),
   join(root, "functions", "_middleware.js"),
+  join(root, "functions", "api", "public-domain-prices.js"),
   ...apiFiles
 ];
 
