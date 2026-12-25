@@ -17,12 +17,12 @@ for (const file of moduleFiles) {
   const source = await readFile(file, "utf8");
   execFileSync(process.execPath, ["--check", "--input-type=module"], { input: source, stdio: ["pipe", "pipe", "pipe"] });
 }
-console.log(`PASS: syntax checked ${moduleFiles.length} Super Admin modules.`);
+console.log(\`PASS: syntax checked \${moduleFiles.length} Super Admin modules.\`);
 
 const pagePath = join(root, "functions", "_super-admin-page.js");
 const pageSource = (await readFile(pagePath, "utf8"))
-  .replace(/^import .*;\\s*$/gm, "")
-  .replace(/\\bexport\\s+(?=(async\\s+)?function\\b)/g, "");
+  .replace(/^import .*;\s*$/gm, "")
+  .replace(/\bexport\s+(?=(async\s+)?function\b)/g, "");
 const buildHandler = new Function(
   "validPathSecret",
   "getAdminSession",
@@ -53,7 +53,7 @@ const authorizedResponse = await authorizedHandler({
 const authorizedHtml = await authorizedResponse.text();
 assert.match(authorizedHtml, /Client Management/);
 assert.match(authorizedHtml, /Generate new recovery codes/);
-const inlineScripts = [...authorizedHtml.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)].map(match => match[1]);
+const inlineScripts = [...authorizedHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]);
 assert.ok(inlineScripts.length > 0, "Expected an authenticated dashboard script.");
 for (const script of inlineScripts) new Function(script);
 console.log("PASS: unauthenticated response contains login only; authenticated dashboard scripts parse.");
