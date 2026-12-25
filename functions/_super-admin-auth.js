@@ -93,3 +93,47 @@ export function sameOrigin(request) {
 export function secureHeaders(extra = {}) {
   return { "Cache-Control": "no-store, private, max-age=0", "Pragma": "no-cache", "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer", "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()", "Cross-Origin-Opener-Policy": "same-origin", "Cross-Origin-Resource-Policy": "same-origin", "Strict-Transport-Security": "max-age=31536000; includeSubDomains", "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src 'self' https:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'", ...extra };
 }
+
+const B32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+export function generateTotpSecret() {
+  const bytes = crypto.getRandomValues(new Uint8Array(20));
+  let bits = 0, value = 0, out = "";
+  for (const byte of bytes) { value = (value << 8) | byte; bits += 8; while (bits >= 5) { out += B32[(value >>> (bits - 5)) & 31]; bits -= 5; } }
+  if (bits) out += B32[(value << (5 - bits)) & 31];
+  return out;
+}
+function decodeBase32(text) {
+  let bits = 0, value = 0; const out = [];
+  for (const ch of text.toUpperCase().replace(/=+$/,"")) { const n=B32.indexOf(ch); if(n<0) throw new Error("Invalid TOTP secret"); value=(value<<5)|n; bits+=5; if(bits>=8){out.push((value >>> (bits-8))&255);bits-=8;} }
+  return new Uint8Array(out);
+}
+async function totpEncryptionKey(env) {
+  if (typeof env.SUPER_ADMIN_TOTP_ENCRYPTION_KEY !== "string" || env.SUPER_ADMIN_TOTP_ENCRYPTION_KEY.length < 32) throw new Error("TOTP encryption key is not configured.");
+  const digest=await crypto.subtle.digest("SHA-256",enc(env.SUPER_ADMIN_TOTP_ENCRYPTION_KEY));
+  return crypto.subtle.importKey("raw",digest,{name:"AES-GCM"},false,["encrypt","decrypt"]);
+}
+export async function encryptTotpSecret(secret, env) {
+  const iv=crypto.getRandomValues(new Uint8Array(12)), key=await totpEncryptionKey(env);
+  const encrypted=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,enc(secret));
+  return toB64(new Uint8Array([...iv,...new Uint8Array(encrypted)]));
+}
+export async function decryptTotpSecret(ciphertext, env) {
+  const raw=fromB64(ciphertext), iv=raw.slice(0,12), data=raw.slice(12), key=await totpEncryptionKey(env);
+  const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv},key,data);
+  return new TextDecoder().decode(plain);
+}
+async function totpAt(secret, timeStep) {
+  const key=await crypto.subtle.importKey("raw",decodeBase32(secret),{name:"HMAC",hash:"SHA-1"},false,["sign"]);
+  const counter=new Uint8Array(8); let n=BigInt(timeStep);
+  for(let i=7;i>=0;i--){counter[i]=Number(n&255n);n>>=8n;}
+  const mac=new Uint8Array(await crypto.subtle.sign("HMAC",key,counter));
+  const offset=mac[mac.length-1]&15;
+  const binary=((mac[offset]&127)<<24)|(mac[offset+1]<<16)|(mac[offset+2]<<8)|mac[offset+3];
+  return String(binary%1000000).padStart(6,"0");
+}
+export async function verifyTotp(secret, code) {
+  if(typeof code!=="string" || !/^\\d{6}$/.test(code)) return false;
+  const step=Math.floor(Date.now()/30000);
+  for(let drift=-1;drift<=1;drift++) if(await totpAt(secret,step+drift)===code) return true;
+  return false;
+}
