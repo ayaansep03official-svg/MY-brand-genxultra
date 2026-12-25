@@ -1,4 +1,4 @@
-import { validPathSecret, json, sameOrigin, hashPassword, verifyPassword, createAdminSession, checkLoginRateLimit, recordLoginFailure, clearLoginFailures, decryptTotpSecret, verifyTotp } from "../../../_super-admin-auth.js";
+import { validPathSecret, json, sameOrigin, hashPassword, verifyPassword, createAdminSession, checkLoginRateLimit, recordLoginFailure, clearLoginFailures, decryptTotpSecret, verifyTotp, hashSessionToken } from "../../../_super-admin-auth.js";
 
 export async function onRequestPost({ request, env, params }) {
   if (!validPathSecret(params, env)) return json({ error: "Not found." }, 404);
@@ -47,9 +47,24 @@ export async function onRequestPost({ request, env, params }) {
     let secret;
     try { secret = await decryptTotpSecret(admin.totp_secret_ciphertext, env); }
     catch { return json({ error: "MFA verification is unavailable. Check the encryption configuration." }, 503); }
-    if (!await verifyTotp(secret, body.totp_code)) {
+    const submittedCode=typeof body.totp_code==="string"?body.totp_code.trim():"";
+    let secondFactorValid=await verifyTotp(secret,submittedCode);
+    let usedRecoveryCode=false;
+    if(!secondFactorValid && /^[A-Fa-f0-9]{32}(?:-[A-Fa-f0-9]{8}){3}$/.test(submittedCode)){
+      const normalized=submittedCode.replaceAll("-","").toUpperCase();
+      const codeHash=await hashSessionToken(normalized);
+      const recovery=await env.SUPER_ADMIN_DB.prepare("SELECT id FROM mfa_recovery_codes WHERE admin_id=? AND code_hash=? AND used_at IS NULL LIMIT 1").bind(admin.id,codeHash).first();
+      if(recovery){
+        const consumed=await env.SUPER_ADMIN_DB.prepare("UPDATE mfa_recovery_codes SET used_at=CURRENT_TIMESTAMP WHERE id=? AND used_at IS NULL").bind(recovery.id).run();
+        usedRecoveryCode=Number(consumed.meta?.changes||0)===1;
+      }
+    }
+    if(!secondFactorValid && !usedRecoveryCode){
       await recordLoginFailure(env, limit);
-      return json({ error: "Incorrect email, password, or authenticator code." }, 401);
+      return json({ error: "Incorrect email, password, or authenticator/recovery code." }, 401);
+    }
+    if(usedRecoveryCode){
+      await env.SUPER_ADMIN_DB.prepare("INSERT INTO activity_logs (id,admin_id,action,entity_type,entity_id,details_json) VALUES (?,?,?,?,?,?)").bind(crypto.randomUUID(),admin.id,"security.mfa_recovery_code_used","super_admin",admin.id,"{}").run();
     }
   }
   await clearLoginFailures(env, limit.key);
