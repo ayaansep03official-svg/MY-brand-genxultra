@@ -36,7 +36,7 @@ export async function verifyPassword(password, saltText, expectedHash) {
     return diff === 0;
   } catch { return false; }
 }
-async function sha256(value) {
+export async function hashSessionToken(value) {
   return toB64(new Uint8Array(await crypto.subtle.digest("SHA-256", enc(value))));
 }
 function cookieValue(request) {
@@ -51,7 +51,7 @@ export async function getAdminSession(request, env) {
   if (!env.SUPER_ADMIN_DB) return null;
   const token = cookieValue(request);
   if (!/^[A-Za-z0-9_-]{40,100}$/.test(token)) return null;
-  const tokenHash = await sha256(token);
+  const tokenHash = await hashSessionToken(token);
   const row = await env.SUPER_ADMIN_DB.prepare("SELECT s.id AS session_id, s.admin_id, a.email, a.display_name, a.role FROM super_admin_sessions s JOIN super_admins a ON a.id=s.admin_id WHERE s.token_hash=? AND s.expires_at > datetime('now') AND a.is_active=1 LIMIT 1").bind(tokenHash).first();
   if (row) await env.SUPER_ADMIN_DB.prepare("UPDATE super_admin_sessions SET last_seen_at=CURRENT_TIMESTAMP WHERE id=?").bind(row.session_id).run();
   return row || null;
@@ -62,7 +62,7 @@ export async function requireAdmin(request, env) {
 }
 export async function createAdminSession(env, adminId) {
   const token = toB64(crypto.getRandomValues(new Uint8Array(32)));
-  const tokenHash = await sha256(token);
+  const tokenHash = await hashSessionToken(token);
   await env.SUPER_ADMIN_DB.prepare("INSERT INTO super_admin_sessions (id, admin_id, token_hash, expires_at) VALUES (?, ?, ?, datetime('now', '+8 hours'))").bind(crypto.randomUUID(), adminId, tokenHash).run();
   return sessionCookie(token);
 }
