@@ -39,7 +39,8 @@ Apply migrations in order to the new, separate database only:
 ```sh
 npx wrangler d1 execute <NEW_SUPER_ADMIN_DATABASE_NAME> --remote --file=migrations/super-admin/0001_initial_schema.sql
 npx wrangler d1 execute <NEW_SUPER_ADMIN_DATABASE_NAME> --remote --file=migrations/super-admin/0002_totp_mfa.sql
-npx wrangler d1 execute <NEW_SUPER_ADMIN_DATABASE_NAME> --remote --file=migrations/super-admin/0003_legacy_workspace_features.sql\nnpx wrangler d1 execute <NEW_SUPER_ADMIN_DATABASE_NAME> --remote --file=migrations/super-admin/0004_mfa_recovery_codes.sql
+npx wrangler d1 execute <NEW_SUPER_ADMIN_DATABASE_NAME> --remote --file=migrations/super-admin/0003_legacy_workspace_features.sql
+npx wrangler d1 execute <NEW_SUPER_ADMIN_DATABASE_NAME> --remote --file=migrations/super-admin/0004_mfa_recovery_codes.sql
 ```
 
 Do not run these migrations against the existing website database.
@@ -61,7 +62,7 @@ Do not run these migrations against the existing website database.
 
 ## Verification status
 
-Static JavaScript syntax parsing has passed for the changed files. Cloudflare runtime tests have not been run. D1 migrations, R2 binding, Turnstile widget, secrets, and deployment have not been configured. No production deployment or merge to `main` has been performed.
+A GitHub Actions static-check workflow and Node-based checks have been added for module syntax, login-only HTML delivery, dashboard script parsing, password hashing, origin validation, TOTP, and encrypted TOTP. A successful Actions run has not yet been confirmed. Cloudflare runtime tests have not been run. D1 migrations, R2 binding, Turnstile widget, secrets, and deployment have not been configured. No production deployment or merge to `main` has been performed.
 
 ## Database tables
 
