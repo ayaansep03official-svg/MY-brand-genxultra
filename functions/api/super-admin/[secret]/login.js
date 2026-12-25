@@ -39,4 +39,3 @@ export async function onRequestPost({ request, env, params }) {
   const cookie = await createAdminSession(env, admin.id);
   return json({ ok: true, admin: { email: admin.email, display_name: admin.display_name, role: admin.role } }, 200, { "Set-Cookie": cookie });
 }
-export function onRequest({ request }) { return request.method === "POST" ? new Response("Method Not Allowed",{status:405,headers:{Allow:"POST"}}) : new Response("Method Not Allowed",{status:405,headers:{Allow:"POST"}}); }
