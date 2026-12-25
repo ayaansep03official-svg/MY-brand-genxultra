@@ -58,7 +58,7 @@ export async function onRequestDelete({ request, env, params }) {
   const mediaRows=await env.SUPER_ADMIN_DB.prepare("SELECT object_key FROM media WHERE website_id=?").bind(id).all();
   const supabaseKeys=(mediaRows.results||[]).map(row=>row.object_key).filter(key=>typeof key==="string"&&key.startsWith("supabase:")).map(key=>key.slice("supabase:".length));
   if(supabaseKeys.length){
-    const base=typeof env.SUPABASE_URL==="string"?env.SUPABASE_URL.replace(/\\/+$/,""):"";
+    const base=typeof env.SUPABASE_URL==="string"?env.SUPABASE_URL.replace(/\/+$/,""):"";
     const secret=env.SUPABASE_SECRET_KEY||env.SUPABASE_SERVICE_ROLE_KEY;
     let parsed;try{parsed=new URL(base)}catch{return json({error:"Supabase Storage configuration is missing. Website record was kept."},503)}
     if(parsed.protocol!=="https:"||!parsed.hostname.endsWith(".supabase.co")||!secret)return json({error:"Supabase Storage configuration is missing. Website record was kept."},503);
