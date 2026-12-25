@@ -25,7 +25,46 @@ let turnstileToken="";window.onTurnstileSuccess=token=>{turnstileToken=token};co
   const dashboardHtml = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>GenXultra Super Admin Dashboard</title>
 <style>
-:root{color-scheme:dark;--bg:#090b10;--line:#283244;--text:#edf2fa;--muted:#9aa8ba;--red:#ff354d;--green:#43d49b}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0,#29121a 0,transparent 40%),var(--bg);color:var(--text);font:15px/1.5 system-ui,Segoe UI,sans-serif;min-height:100vh}.wrap{width:min(1100px,92%);margin:0 auto;padding:36px 0}.brand{font-weight:800;letter-spacing:.08em;color:var(--red)}h1{font-size:clamp(28px,5vw,42px);margin:8px 0}p{color:var(--muted)}.card{background:rgba(18,23,34,.94);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 20px 70px #0005}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0}.stat{font-size:28px;font-weight:800}.muted{color:var(--muted)}.row{display:flex;gap:10px;flex-wrap:wrap}.field{display:block;flex:1;min-width:180px;width:100%;padding:13px 14px;margin:8px 0 16px;border-radius:10px;border:1px solid var(--line);background:#090e17;color:var(--text);font:inherit}button{border:0;border-radius:10px;padding:12px 17px;background:var(--red);color:white;font-weight:750;cursor:pointer}button.secondary{background:#273244}.error{color:#ff8794;min-height:24px}.client{padding:14px;border:1px solid var(--line);border-radius:12px;margin:10px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.badge{color:var(--green)}small{color:var(--muted)}@media(max-width:520px){.card{padding:18px}.wrap{padding:22px 0}}
+:root{color-scheme:dark;--bg:#080b12;--panel:#111827;--panel2:#151e2e;--line:#26344a;--text:#f3f6fc;--muted:#9baac0;--red:#ff4057;--red2:#c91f3b;--green:#49d6a1;--shadow:0 18px 55px #0006}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 8% 0%,#3a1424 0,transparent 34%),radial-gradient(ellipse at 95% 12%,#102b43 0,transparent 30%),var(--bg);color:var(--text);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+.wrap{width:min(1240px,94%);margin:0 auto;padding:34px 0 60px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.13em;color:#ff7182;font-size:12px}
+.brand:before{content:"";width:9px;height:9px;border-radius:3px;background:var(--red);box-shadow:0 0 18px #ff4057}
+.top{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin:20px 0 28px;padding:24px 26px;border:1px solid #344158;border-radius:22px;background:linear-gradient(120deg,#171d2bde,#101827e8);box-shadow:var(--shadow)}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.1;letter-spacing:-.04em;margin:5px 0 8px}
+h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
+p{color:var(--muted);margin:6px 0 16px}
+.card{background:linear-gradient(145deg,#151e2eeF,#101725f7);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow);min-width:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 20px}
+.grid .card{position:relative;overflow:hidden}
+.grid .card:after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;right:-40px;top:-48px;background:#ff405714}
+.stat{font-size:34px;font-weight:850;letter-spacing:-.04em;margin-top:5px}
+.muted,small{color:var(--muted)}
+.badge{color:var(--green);font-size:24px}
+.row{display:flex;gap:11px;flex-wrap:wrap;align-items:center}
+.field{display:block;flex:1;min-width:180px;width:100%;padding:13px 15px;margin:8px 0 16px;border-radius:12px;border:1px solid #33425a;background:#0a111e;color:var(--text);font:inherit;outline:none;transition:border-color .2s,box-shadow .2s}
+.field:focus{border-color:#ff5268;box-shadow:0 0 0 3px #ff40571c}
+textarea.field{resize:vertical}
+button{border:1px solid transparent;border-radius:12px;padding:12px 18px;background:linear-gradient(135deg,var(--red),var(--red2));color:white;font-weight:760;cursor:pointer;transition:transform .18s,filter .18s,background .18s}
+button:hover{filter:brightness(1.1);transform:translateY(-1px)}
+button:disabled{opacity:.6;cursor:wait;transform:none}
+button.secondary{background:#202c40;border-color:#35445b;color:#e8eef8}
+.error{color:#ff8794;min-height:24px}
+.client{padding:16px 17px;border:1px solid #2b3a50;border-radius:15px;margin:11px 0;background:#0c1421;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.client strong{font-size:15px}
+.client .row{gap:8px}
+.client button{padding:9px 13px;font-size:13px}
+label{color:var(--muted)}
+select.field{cursor:pointer}
+code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#dce7f7}
+#recoveryCodes{border:1px solid #34445d!important;background:#080f1a!important}
+#startMfaBtn,#verifyMfaBtn{margin:5px 0}
+.wrap> .card{margin-top:16px!important}
+.wrap> .card h2:before{content:"";display:inline-block;width:4px;height:19px;border-radius:4px;background:var(--red);margin-right:11px;vertical-align:-3px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.wrap{width:min(100% - 26px,680px);padding:20px 0 42px}.top{padding:20px}.card{padding:19px}.stat{font-size:30px}}
+@media(max-width:430px){.field{min-width:100%}.row button{width:100%}.top{align-items:flex-start}}
 </style></head><body><main class="wrap"><div class="brand">GENXULTRA / CONTROL CENTER</div><div class="top"><div><h1>Dashboard</h1><p>Signed in as ${escapeHtml(session.display_name)} (${escapeHtml(session.email)})</p></div><button class="secondary" id="logoutBtn">Sign out</button></div>
 <div class="grid"><div class="card"><div class="muted">Clients</div><div class="stat" id="clientCount">—</div></div><div class="card"><div class="muted">Managed websites</div><div class="stat" id="websiteCount">—</div></div><div class="card"><div class="muted">System status</div><div class="stat badge">Protected</div></div></div>
 <div class="card"><h2>Client Management</h2><form id="clientForm" class="row"><input class="field" name="name" placeholder="Client name" required maxlength="120"><input class="field" name="email" type="email" placeholder="Email (optional)" maxlength="254"><button type="submit">Add client</button></form><div class="error" id="clientError" role="alert"></div><div id="clients"></div></div>
