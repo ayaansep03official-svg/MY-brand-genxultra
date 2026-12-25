@@ -1,6 +1,6 @@
 const COOKIE = "__Host-gx_super_admin";
 const SESSION_SECONDS = 8 * 60 * 60;
-const PBKDF2_ITERATIONS = 310000;
+const PBKDF2_ITERATIONS = 100000;
 const enc = value => new TextEncoder().encode(value);
 const toB64 = bytes => {
   let binary = "";
