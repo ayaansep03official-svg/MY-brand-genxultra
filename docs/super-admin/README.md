@@ -16,18 +16,27 @@ This feature is developed separately from the existing Admin Panel. It uses its 
 - Responses use no-store, CSP, anti-framing, no-sniff, HSTS, permissions, and cross-origin security headers.
 - Media Library uploads JPEG, PNG, WebP and GIF images (maximum 6 MB each) to a public Supabase Storage bucket. Files are validated by signature; SVG and other file types are rejected. Upload/delete operations run server-side after Super Admin session and same-origin checks.
 
-## Supabase Storage setup — not yet performed\n\nCreate a Supabase project and a **public** Storage bucket named `genxultra-public-media` for public website images only. A public bucket means anyone with an image URL can view that image; never upload private client documents or confidential material to it. Keep upload and delete operations server-side. Add these values as Cloudflare Pages secrets/variables for both Preview and Production:\n\n- `SUPABASE_URL` — the project URL (HTTPS).\n- `SUPABASE_SECRET_KEY` — a server-only Supabase secret key. If using the legacy key, `SUPABASE_SERVICE_ROLE_KEY` is also accepted. Never expose either key in browser code, GitHub, or chat.\n\nThe bucket must already exist before uploads. No Supabase account, project, bucket, secret, or runtime connection has been created by this code change.\n\n## Cloudflare setup — not yet performed
+## Supabase Storage setup — not yet performed
+
+Create a Supabase project and a **public** Storage bucket named `genxultra-public-media` for public website images only. A public bucket means anyone with an image URL can view that image; never upload private client documents or confidential material to it. Keep upload and delete operations server-side. Add these values as Cloudflare Pages secrets/variables for both Preview and Production:
+
+- `SUPABASE_URL` — the project URL (HTTPS).
+- `SUPABASE_SECRET_KEY` — a server-only Supabase secret key. If using the legacy key, `SUPABASE_SERVICE_ROLE_KEY` is also accepted. Never expose either key in browser code, GitHub, or chat.
+
+The bucket must already exist before uploads. No Supabase account, project, bucket, secret, or runtime connection has been created by this code change.
+
+## Cloudflare setup — not yet performed
 
 Configure both Production and Preview environments where applicable:
 
 1. Create a new D1 database and bind it as `SUPER_ADMIN_DB`. Never reuse `WEBSTUDIO_DB`.
-3. Create a Cloudflare Turnstile widget for the exact Super Admin hostname. Add:
+2. Create a Cloudflare Turnstile widget for the exact Super Admin hostname. Add:
    - Secret `SUPER_ADMIN_TURNSTILE_SECRET`
    - Variable `SUPER_ADMIN_TURNSTILE_SITE_KEY`
-4. Add secret `SUPER_ADMIN_PATH_SECRET` with at least 20 random characters.
-5. Add secret `SUPER_ADMIN_EMAIL` for the initial administrator.
-6. Add secret `SUPER_ADMIN_PASSWORD` for the initial administrator. It is not committed to Git.
-7. Add secret `SUPER_ADMIN_TOTP_ENCRYPTION_KEY` with at least 32 random characters. Back it up securely and never rotate it while MFA is enabled; losing it prevents decrypting enrolled authenticator secrets.
+3. Add secret `SUPER_ADMIN_PATH_SECRET` with at least 20 random characters.
+4. Add secret `SUPER_ADMIN_EMAIL` for the initial administrator.
+5. Add secret `SUPER_ADMIN_PASSWORD` for the initial administrator. It is not committed to Git.
+6. Add secret `SUPER_ADMIN_TOTP_ENCRYPTION_KEY` with at least 32 random characters. Back it up securely and never rotate it while MFA is enabled; losing it prevents decrypting enrolled authenticator secrets.
 
 The first successful login with the configured email and password creates the initial administrator. Later logins use the stored password hash. Turnstile must be configured before login can succeed.
 
