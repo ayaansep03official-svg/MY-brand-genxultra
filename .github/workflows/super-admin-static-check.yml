@@ -1,0 +1,25 @@
+name: Super Admin Static Security Checks
+
+on:
+  push:
+    branches:
+      - feature/super-admin-foundation
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run Super Admin static checks
+        run: node tests/super-admin-static-check.mjs
