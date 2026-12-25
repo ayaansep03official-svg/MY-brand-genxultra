@@ -67,7 +67,7 @@ assert.equal(auth.validPathSecret({ secret: "short" }, { SUPER_ADMIN_PATH_SECRET
 const passwordRecord = await auth.hashPassword("Test-only-password-42!");
 assert.equal(await auth.verifyPassword("Test-only-password-42!", passwordRecord.salt, passwordRecord.hash), true);
 assert.equal(await auth.verifyPassword("wrong-password", passwordRecord.salt, passwordRecord.hash), false);
-assert.ok(auth.sessionCookie("x".repeat(43)).includes("HttpOnly; Secure; SameSite=Strict; Path=/"));
+assert.ok(auth.sessionCookie("x".repeat(43)).includes("Path=/; HttpOnly; Secure; SameSite=Strict"));
 assert.equal(auth.sameOrigin(new Request("https://studio.example/api", { method: "POST", headers: { Origin: "https://studio.example" } })), true);
 assert.equal(auth.sameOrigin(new Request("https://studio.example/api", { method: "POST", headers: { Origin: "https://evil.example" } })), false);
 
