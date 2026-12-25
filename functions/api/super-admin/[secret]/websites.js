@@ -44,7 +44,7 @@ export async function onRequestPatch({ request, env, params }) {
   if(!id||!name||name.length>140||!["business","portfolio","ecommerce","restaurant","service","other"].includes(siteType)||domain.length>253||!["draft","live","maintenance","archived"].includes(status))return json({error:"Enter valid website details."},400);
   if(clientId){const client=await env.SUPER_ADMIN_DB.prepare("SELECT id FROM clients WHERE id=?").bind(clientId).first();if(!client)return json({error:"Selected client was not found."},404)}
   const current=await env.SUPER_ADMIN_DB.prepare("SELECT id FROM websites WHERE id=?").bind(id).first();if(!current)return json({error:"Website not found."},404);
-  await env.SUPER_ADMIN_DB.prepare("undefined").bind(clientId,name,siteType,domain||null,preview||null,repository||null,deployment||null,status,id).run();
+  await env.SUPER_ADMIN_DB.prepare("UPDATE websites SET client_id=?,name=?,site_type=?,primary_domain=?,preview_url=?,repository_url=?,deployment_url=?,status=?,updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(clientId,name,siteType,domain||null,preview||null,repository||null,deployment||null,status,id).run();
   await env.SUPER_ADMIN_DB.prepare("INSERT INTO activity_logs (id,admin_id,website_id,client_id,action,entity_type,entity_id,details_json) VALUES (?,?,?,?,?,?,?,?)").bind(crypto.randomUUID(),auth.session.admin_id,id,clientId,"website.updated","website",id,JSON.stringify({name,siteType,status})).run();
   return json({ok:true});
 }
