@@ -6,7 +6,7 @@ const escapeHtml = value => String(value).replaceAll("&", "&amp;").replaceAll("<
 export async function onRequest({ request, env, params }) {
   if (!validPathSecret(params, env)) return new Response("Not Found", { status: 404 });
   const session = await getAdminSession(request, env);
-  const api = `/api/super-admin/${encodeURIComponent(params.secret)}`;
+  const api = "/api/super-admin";
   const apiJson = escapeScript(api);
   const turnstileSiteKey = escapeHtml(env.SUPER_ADMIN_TURNSTILE_SITE_KEY || "");
 
