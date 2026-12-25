@@ -1,5 +1,5 @@
 import { hasValidSession } from "./_auth.js";
-import { onRequest as superAdminPage } from "./super-admin-panel-[secret].js";
+import { onRequest as superAdminPage } from "./_super-admin-page.js";
 
 function normalizedPath(pathname) {
   return pathname.replace(/\\/+$/, "") || "/";
