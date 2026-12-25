@@ -4,4 +4,3 @@ export async function onRequestGet({ request, env, params }) {
   const admin = await getAdminSession(request, env);
   return admin ? json({ admin: { email: admin.email, display_name: admin.display_name, role: admin.role } }) : json({ error: "Authentication required." }, 401);
 }
-export function onRequest({request}) { return request.method === "GET" ? onRequestGet : new Response("Method Not Allowed",{status:405,headers:{Allow:"GET"}}); }
