@@ -14,4 +14,3 @@ export async function onRequestPost({ request, env, params }) {
   }
   return json({ ok: true },200,{"Set-Cookie":sessionCookie("",0)});
 }
-export function onRequest({request}) { return request.method === "POST" ? onRequestPost : new Response("Method Not Allowed",{status:405,headers:{Allow:"POST"}}); }
