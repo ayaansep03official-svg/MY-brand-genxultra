@@ -10,8 +10,15 @@ export async function onRequest(context) {
   const url = new URL(context.request.url);
   const pathname = normalizedPath(url.pathname);
 
-  // The new Super Admin URL is intercepted here so the secret is checked
-  // before any page content is returned. The old Admin Panel stays separate.
+  // Short, memorable entry point. The secret stays server-side and is still
+  // validated by the Super Admin page handler; login, Turnstile and MFA remain required.
+  if (pathname === "/gx-admin") {
+    const secret = context.env.SUPER_ADMIN_PATH_SECRET || "";
+    if (!secret) return new Response("Not Found", { status: 404 });
+    return superAdminPage({ ...context, params: { secret } });
+  }
+
+  // The original secret-based Super Admin URL remains supported.
   const superAdminPrefix = "/super-admin-panel-";
   if (pathname.startsWith(superAdminPrefix)) {
     let secret = "";
