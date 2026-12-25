@@ -39,6 +39,7 @@ Apply migrations in order to the new, separate database only:
 ```sh
 npx wrangler d1 execute <NEW_SUPER_ADMIN_DATABASE_NAME> --remote --file=migrations/super-admin/0001_initial_schema.sql
 npx wrangler d1 execute <NEW_SUPER_ADMIN_DATABASE_NAME> --remote --file=migrations/super-admin/0002_totp_mfa.sql
+npx wrangler d1 execute <NEW_SUPER_ADMIN_DATABASE_NAME> --remote --file=migrations/super-admin/0003_legacy_workspace_features.sql
 ```
 
 Do not run these migrations against the existing website database.
@@ -53,6 +54,9 @@ Do not run these migrations against the existing website database.
 - Page and page-section management.
 - Private R2 upload, authenticated retrieval, and deletion.
 - Activity log API and read-only dashboard viewer with bounded pagination.
+- Domain price manager (create/update, hide/show, delete) in the separate Super Admin database.
+- Client request tracker (create, status updates, delete).
+- Website update/publishing workspace for repository, preview, and deployment links; actual deployment remains in the hosting platform.
 - Server-side session checks on every protected API.
 
 ## Verification status
@@ -61,4 +65,4 @@ Static JavaScript syntax parsing has passed for the changed files. Cloudflare ru
 
 ## Database tables
 
-`super_admins`, `super_admin_login_attempts`, `super_admin_sessions`, `clients`, `websites`, `pages`, `page_sections`, `media`, `services`, `website_settings`, and `activity_logs`.
+`super_admins`, `super_admin_login_attempts`, `super_admin_sessions`, `clients`, `websites`, `pages`, `page_sections`, `media`, `services`, `website_settings`, `activity_logs`, `domain_prices`, and `client_requests`.
