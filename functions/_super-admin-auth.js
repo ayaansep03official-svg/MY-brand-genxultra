@@ -132,7 +132,7 @@ async function totpAt(secret, timeStep) {
   return String(binary%1000000).padStart(6,"0");
 }
 export async function verifyTotp(secret, code) {
-  if(typeof code!=="string" || !/^\\d{6}$/.test(code)) return false;
+  if(typeof code!=="string" || !/^\d{6}$/.test(code)) return false;
   const step=Math.floor(Date.now()/30000);
   for(let drift=-1;drift<=1;drift++) if(await totpAt(secret,step+drift)===code) return true;
   return false;
