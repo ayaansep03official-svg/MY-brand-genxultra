@@ -56,11 +56,18 @@ export async function onRequestDelete({ request, env, params }) {
   const id=typeof body.id==="string"?body.id:"";
   const current=await env.SUPER_ADMIN_DB.prepare("SELECT id,name FROM websites WHERE id=?").bind(id).first();if(!current)return json({error:"Website not found."},404);
   const mediaRows=await env.SUPER_ADMIN_DB.prepare("SELECT object_key FROM media WHERE website_id=?").bind(id).all();
-  const r2Prefix="super-admin/"+id+"/";
-  const r2Keys=(mediaRows.results||[]).map(row=>row.object_key).filter(key=>typeof key==="string"&&key.startsWith(r2Prefix));
-  if(r2Keys.length&&!env.SUPER_ADMIN_R2)return json({error:"R2 storage is required to safely delete this website's stored media. Configure SUPER_ADMIN_R2 and retry."},503);
-  if(r2Keys.length){try{for(let i=0;i<r2Keys.length;i+=1000)await env.SUPER_ADMIN_R2.delete(r2Keys.slice(i,i+1000));}catch{return json({error:"Stored media could not be fully removed. The website record was kept; retry after checking R2."},503);}}
-  await env.SUPER_ADMIN_DB.prepare("INSERT INTO activity_logs (id,admin_id,action,entity_type,entity_id,details_json) VALUES (?,?,?,?,?,?)").bind(crypto.randomUUID(),auth.session.admin_id,"website.deleted","website",id,JSON.stringify({name:current.name,removed_r2_objects:r2Keys.length})).run();
+  const supabaseKeys=(mediaRows.results||[]).map(row=>row.object_key).filter(key=>typeof key==="string"&&key.startsWith("supabase:")).map(key=>key.slice("supabase:".length));
+  if(supabaseKeys.length){
+    const base=typeof env.SUPABASE_URL==="string"?env.SUPABASE_URL.replace(/\\/+$/,""):"";
+    const secret=env.SUPABASE_SECRET_KEY||env.SUPABASE_SERVICE_ROLE_KEY;
+    let parsed;try{parsed=new URL(base)}catch{return json({error:"Supabase Storage configuration is missing. Website record was kept."},503)}
+    if(parsed.protocol!=="https:"||!parsed.hostname.endsWith(".supabase.co")||!secret)return json({error:"Supabase Storage configuration is missing. Website record was kept."},503);
+    try{
+      const response=await fetch(base+"/storage/v1/object/genxultra-public-media",{method:"DELETE",headers:{apikey:secret,Authorization:"Bearer "+secret,"Content-Type":"application/json"},body:JSON.stringify({prefixes:supabaseKeys})});
+      if(!response.ok)return json({error:"Supabase could not delete this website's images. Website record was kept."},503);
+    }catch{return json({error:"Supabase could not delete this website's images. Website record was kept."},503)}
+  }
+  await env.SUPER_ADMIN_DB.prepare("INSERT INTO activity_logs (id,admin_id,action,entity_type,entity_id,details_json) VALUES (?,?,?,?,?,?)").bind(crypto.randomUUID(),auth.session.admin_id,"website.deleted","website",id,JSON.stringify({name:current.name,removed_supabase_objects:supabaseKeys.length})).run();
   await env.SUPER_ADMIN_DB.prepare("DELETE FROM websites WHERE id=?").bind(id).run();
-  return json({ok:true,removed_r2_objects:r2Keys.length});
+  return json({ok:true,removed_supabase_objects:supabaseKeys.length});
 }
