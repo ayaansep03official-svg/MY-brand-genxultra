@@ -8,8 +8,10 @@ export async function onRequestPost({ request, env, params }) {
   try { body = await request.json(); } catch { return json({ error: "Invalid request." }, 400); }
   const turnstileToken = typeof body.turnstile_token === "string" ? body.turnstile_token : "";
   if (!turnstileToken || turnstileToken.length > 2048) return json({ error: "Complete the security check." }, 400);
-  const limit = await checkLoginRateLimit(request, env);
-  if (limit.blocked) return json({ error: "Too many login attempts. Try again in 15 minutes." }, 429);
+  const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+  const password = typeof body.password === "string" ? body.password : "";
+  const limit = await checkLoginRateLimit(request, env, email);
+  if (limit.blocked) return json({ error: `Please wait ${limit.retryAfter} seconds before trying again.` }, 429, { "Retry-After": String(limit.retryAfter) });
   const verifyForm = new FormData();
   verifyForm.set("secret", env.SUPER_ADMIN_TURNSTILE_SECRET);
   verifyForm.set("response", turnstileToken);
@@ -21,8 +23,6 @@ export async function onRequestPost({ request, env, params }) {
   } catch { return json({ error: "Security verification is temporarily unavailable." }, 503); }
   const expectedHostname = new URL(request.url).hostname.toLowerCase();
   if (!challenge.success || typeof challenge.hostname !== "string" || challenge.hostname.toLowerCase() !== expectedHostname) return json({ error: "Security verification failed. Please try again." }, 403);
-  const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
-  const password = typeof body.password === "string" ? body.password : "";
   if (!email || !password || email.length > 254 || password.length > 1024) {
     await recordLoginFailure(env, limit);
     return json({ error: "Incorrect email or password." }, 401);
@@ -68,7 +68,7 @@ export async function onRequestPost({ request, env, params }) {
       await env.SUPER_ADMIN_DB.prepare("INSERT INTO activity_logs (id,admin_id,action,entity_type,entity_id,details_json) VALUES (?,?,?,?,?,?)").bind(crypto.randomUUID(),admin.id,"security.mfa_recovery_code_used","super_admin",admin.id,"{}").run();
     }
   }
-  await clearLoginFailures(env, limit.key);
+  await clearLoginFailures(env, limit);
   await env.SUPER_ADMIN_DB.prepare("UPDATE super_admins SET last_login_at=CURRENT_TIMESTAMP WHERE id=?").bind(admin.id).run();
   const cookie = await createAdminSession(env, admin.id);
   return json({ ok: true, admin: { email: admin.email, display_name: admin.display_name, role: admin.role } }, 200, { "Set-Cookie": cookie });
