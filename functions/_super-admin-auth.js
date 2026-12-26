@@ -66,24 +66,49 @@ export async function createAdminSession(env, adminId) {
   await env.SUPER_ADMIN_DB.prepare("INSERT INTO super_admin_sessions (id, admin_id, token_hash, expires_at) VALUES (?, ?, ?, datetime('now', '+8 hours'))").bind(crypto.randomUUID(), adminId, tokenHash).run();
   return sessionCookie(token);
 }
-export async function checkLoginRateLimit(request, env) {
+const RATE_WINDOW_SECONDS = 15 * 60;
+const accountDelay = attempts => attempts < 3 ? 0 : [2, 5, 10, 20, 30][Math.min(attempts - 3, 4)];
+const ipDelay = attempts => attempts < 8 ? 0 : [2, 4, 8, 12, 15][Math.min(attempts - 8, 4)];
+async function readAttempt(db, scope, keyHash) {
+  return db.prepare("SELECT attempts, window_started_at, last_attempt_at FROM super_admin_login_throttles WHERE scope=? AND key_hash=?").bind(scope, keyHash).first();
+}
+function activeAttempt(row, now) {
+  return row && Number(row.window_started_at) > now - RATE_WINDOW_SECONDS ? row : null;
+}
+export async function checkLoginRateLimit(request, env, email) {
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-  const key = await hashSessionToken(ip);
-  const row = await env.SUPER_ADMIN_DB.prepare("SELECT attempts, window_started_at, locked_until FROM super_admin_login_attempts WHERE ip_hash=?").bind(key).first();
+  const ipKey = await hashSessionToken("ip:" + ip);
+  const accountKey = await hashSessionToken("account:" + String(email || "").trim().toLowerCase());
   const now = Math.floor(Date.now() / 1000);
-  return { blocked: Boolean(row?.locked_until && Number(row.locked_until) > now), key, row };
+  const [rawIp, rawAccount] = await Promise.all([
+    readAttempt(env.SUPER_ADMIN_DB, "ip", ipKey),
+    readAttempt(env.SUPER_ADMIN_DB, "account", accountKey)
+  ]);
+  const ipRow = activeAttempt(rawIp, now);
+  const accountRow = activeAttempt(rawAccount, now);
+  const remaining = (row, delay) => row ? Math.max(0, delay(Number(row.attempts)) - (now - Number(row.last_attempt_at))) : 0;
+  const retryAfter = Math.max(remaining(ipRow, ipDelay), remaining(accountRow, accountDelay));
+  return { blocked: retryAfter > 0, retryAfter, ipKey, accountKey, ipRow, accountRow, now };
+}
+async function recordAttempt(env, scope, keyHash, row, now) {
+  const stillInWindow = row && Number(row.window_started_at) > now - RATE_WINDOW_SECONDS;
+  const attempts = stillInWindow ? Number(row.attempts) + 1 : 1;
+  const windowStarted = stillInWindow ? Number(row.window_started_at) : now;
+  await env.SUPER_ADMIN_DB.prepare(
+    "INSERT INTO super_admin_login_throttles (scope,key_hash,attempts,window_started_at,last_attempt_at) VALUES (?,?,?,?,?) ON CONFLICT(scope,key_hash) DO UPDATE SET attempts=excluded.attempts,window_started_at=excluded.window_started_at,last_attempt_at=excluded.last_attempt_at"
+  ).bind(scope, keyHash, attempts, windowStarted, now).run();
 }
 export async function recordLoginFailure(env, state) {
-  const now = Math.floor(Date.now() / 1000);
-  const lockExpired = Boolean(state.row?.locked_until && Number(state.row.locked_until) <= now);
-  const stillInWindow = !lockExpired && Number(state.row?.window_started_at || 0) > now - 900;
-  const attempts = stillInWindow ? Number(state.row.attempts) + 1 : 1;
-  const windowStarted = stillInWindow ? Number(state.row.window_started_at) : now;
-  const lockedUntil = attempts >= 6 ? now + 900 : null;
-  await env.SUPER_ADMIN_DB.prepare("INSERT INTO super_admin_login_attempts (ip_hash, attempts, window_started_at, locked_until) VALUES (?, ?, ?, ?) ON CONFLICT(ip_hash) DO UPDATE SET attempts=excluded.attempts, window_started_at=excluded.window_started_at, locked_until=excluded.locked_until").bind(state.key, attempts, windowStarted, lockedUntil).run();
+  await Promise.all([
+    recordAttempt(env, "ip", state.ipKey, state.ipRow, state.now),
+    recordAttempt(env, "account", state.accountKey, state.accountRow, state.now)
+  ]);
 }
-export async function clearLoginFailures(env, key) {
-  await env.SUPER_ADMIN_DB.prepare("DELETE FROM super_admin_login_attempts WHERE ip_hash=?").bind(key).run();
+export async function clearLoginFailures(env, state) {
+  await env.SUPER_ADMIN_DB.batch([
+    env.SUPER_ADMIN_DB.prepare("DELETE FROM super_admin_login_throttles WHERE scope='ip' AND key_hash=?").bind(state.ipKey),
+    env.SUPER_ADMIN_DB.prepare("DELETE FROM super_admin_login_throttles WHERE scope='account' AND key_hash=?").bind(state.accountKey)
+  ]);
 }
 export function sameOrigin(request) {
   const origin = request.headers.get("Origin");
