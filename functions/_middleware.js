@@ -27,7 +27,7 @@ export async function onRequest(context) {
     const suffix = pathname.slice(publicSuperAdminApi.length);
     const rewritten = new URL(url);
     rewritten.pathname = publicSuperAdminApi + "/" + encodeURIComponent(secret) + suffix;
-    return context.next({ request: new Request(rewritten.toString(), context.request) });
+    return context.next(new Request(rewritten.toString(), context.request));
   }
 
   // Retired: the Super Admin is now entered only through /gx-admin.
