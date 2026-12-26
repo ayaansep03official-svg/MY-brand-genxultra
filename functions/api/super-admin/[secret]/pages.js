@@ -27,7 +27,7 @@ export async function onRequestPost({ request, env, params }) {
   const pageType = typeof body.page_type === "string" ? body.page_type.trim() : "standard";
   if (!websiteId || !title || title.length > 140 || !["standard","landing","contact","about"].includes(pageType)) return json({ error: "Enter a valid website, title, and page type." }, 400);
   if (!path.startsWith("/")) path = "/" + path;
-  if (path.length > 180 || /[?#\\s]/.test(path) || path.includes("..") || !/^\/[a-zA-Z0-9/_-]*$/.test(path)) return json({ error: "Use a simple page path such as /about." }, 400);
+  if (path.length > 180 || /[?#\s]/.test(path) || path.includes("..") || !/^\/[a-zA-Z0-9/_-]*$/.test(path)) return json({ error: "Use a simple page path such as /about." }, 400);
   const website = await env.SUPER_ADMIN_DB.prepare("SELECT id,client_id FROM websites WHERE id=?").bind(websiteId).first();
   if (!website) return json({ error: "Website not found." }, 404);
   const id = crypto.randomUUID();
