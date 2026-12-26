@@ -19,7 +19,8 @@ export async function onRequestPost({ request, env, params }) {
     const check = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: verifyForm });
     challenge = await check.json();
   } catch { return json({ error: "Security verification is temporarily unavailable." }, 503); }
-  if (!challenge.success || (challenge.hostname && challenge.hostname !== new URL(request.url).hostname)) return json({ error: "Security verification failed. Please try again." }, 403);
+  const expectedHostname = new URL(request.url).hostname.toLowerCase();
+  if (!challenge.success || typeof challenge.hostname !== "string" || challenge.hostname.toLowerCase() !== expectedHostname) return json({ error: "Security verification failed. Please try again." }, 403);
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   const password = typeof body.password === "string" ? body.password : "";
   if (!email || !password || email.length > 254 || password.length > 1024) {
