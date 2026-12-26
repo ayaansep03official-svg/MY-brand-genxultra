@@ -18,18 +18,6 @@ export async function onRequest(context) {
     return superAdminPage({ ...context, params: { secret } });
   }
 
-  // Keep the path secret internal: rewrite the clean API URL to the existing
-  // secret-validated route before Cloudflare resolves the API Function.
-  const publicSuperAdminApi = "/api/super-admin";
-  if (pathname === publicSuperAdminApi || pathname.startsWith(publicSuperAdminApi + "/")) {
-    const secret = context.env.SUPER_ADMIN_PATH_SECRET || "";
-    if (secret.length < 20) return new Response("Not Found", { status: 404 });
-    const suffix = pathname.slice(publicSuperAdminApi.length);
-    const rewritten = new URL(url);
-    rewritten.pathname = publicSuperAdminApi + "/" + encodeURIComponent(secret) + suffix;
-    return context.next(new Request(rewritten.toString(), context.request));
-  }
-
   // Retired: the Super Admin is now entered only through /gx-admin.
   if (pathname.startsWith("/super-admin-panel-")) return new Response("Not Found", { status: 404 });
 
