@@ -55,6 +55,35 @@ a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--m
 .pricing-card{position:relative;padding:30px 26px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(150deg,#ededed,#dedede);box-shadow:0 12px 30px rgba(0,0,0,.07);display:flex;flex-direction:column;transition:transform .25s,border-color .25s,box-shadow .25s}
 .pricing-card:hover{transform:translateY(-8px);border-color:#777;box-shadow:0 20px 45px rgba(0,0,0,.14)}
 .pricing-card.featured{border:2px solid #287bff;box-shadow:0 15px 38px rgba(40,123,255,.14)}
+/* Premium pack: restrained glass edge with a slow moving light sweep. */
+.pricing-card.premium-pack{
+  border:1px solid rgba(100,145,210,.42);
+  background:linear-gradient(150deg,rgba(255,255,255,.76),rgba(224,231,240,.68));
+  isolation:isolate;
+}
+.pricing-card.premium-pack::before{
+  content:"";
+  position:absolute;
+  inset:-1px;
+  padding:1px;
+  border-radius:inherit;
+  background:conic-gradient(from 0deg,transparent 0deg 245deg,rgba(110,165,255,.12) 275deg,rgba(255,255,255,.95) 295deg,rgba(105,165,255,.78) 310deg,transparent 340deg 360deg);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  pointer-events:none;
+  animation:premiumEdgeLight 7s linear infinite;
+  opacity:.82;
+}
+@keyframes premiumEdgeLight{to{transform:rotate(360deg)}}
+html[data-theme="night"] .pricing-card.premium-pack{
+  background:linear-gradient(150deg,rgba(58,68,82,.82),rgba(35,39,48,.88));
+  border-color:rgba(135,175,235,.38);
+}
+html[data-theme="night"] .pricing-card.premium-pack::before{
+  background:conic-gradient(from 0deg,transparent 0deg 245deg,rgba(105,165,255,.12) 275deg,rgba(225,240,255,.9) 295deg,rgba(105,165,255,.85) 310deg,transparent 340deg 360deg);
+}
+@media(prefers-reduced-motion:reduce){.pricing-card.premium-pack::before{animation:none;opacity:.35}}
 .pricing-card .plan-badge{position:absolute;top:17px;right:17px;padding:5px 9px;border-radius:99px;background:#287bff;color:#fff;font-size:10px;font-weight:850;letter-spacing:.7px}
 .pricing-card h3{font-size:20px;margin:0 0 5px}.pricing-card .plan-for{font-size:13px;color:var(--muted);min-height:42px}
 .pricing-card .price{font-size:42px;line-height:1.15;font-weight:900;letter-spacing:-2px;margin:15px 0 20px}.pricing-card .price small{font-size:13px;font-weight:600;letter-spacing:0;color:var(--muted)}
@@ -600,7 +629,7 @@ section[id],.hero[id]{scroll-margin-top:105px}
 <div class="pricing-grid">
 <article class="pricing-card reveal"><h3>Starter</h3><div class="plan-for">For personal projects and small businesses</div><div class="price">৳1,000 <small>/ starting</small></div><ul class="pricing-features"><li>Modern website design</li><li>Mobile-responsive layout</li><li>Unlimited color customization</li><li>Basic animations</li><li>Contact information</li><li>SEO Support</li><li>Basic support</li><li><strong>1 month free service</strong> after launch</li></ul><a class="example-btn" href="https://genxultra-starter-example.pages.dev/" target="_blank" rel="noopener noreferrer">View Example ↗</a><a class="btn secondary" href="#contact">Get Started ↗</a></article>
 <article class="pricing-card featured reveal"><span class="plan-badge">MOST POPULAR</span><h3>Business</h3><div class="plan-for">For growing businesses and brands</div><div class="price">৳2,500 <small>/ starting</small></div><ul class="pricing-features"><li>Premium UI design</li><li>Fully responsive layout</li><li>Unlimited color customization</li><li>Smooth animations</li><li>Contact form</li><li>Social media integration</li><li>SEO Support</li><li>Full support</li><li><strong>2 months free service</strong> after launch</li></ul><a class="example-btn" href="https://genxultra-business-example.pages.dev/" target="_blank" rel="noopener noreferrer">View Example ↗</a><a class="btn" href="#contact">Get Started ↗</a></article>
-<article class="pricing-card reveal"><h3>Premium</h3><div class="plan-for">For professional websites and advanced needs</div><div class="price">৳5,000 <small>/ starting</small></div><ul class="pricing-features"><li>Premium UI/UX design</li><li>Advanced animations</li><li>Unlimited color customization</li><li>Fully responsive layout</li><li>Advanced features</li><li>Contact form</li><li>Social media integration</li><li>SEO Support</li><li>Priority support</li><li><strong>4 months free service</strong> after launch</li></ul><a class="example-btn" href="https://genxultra-premium-example.pages.dev/" target="_blank" rel="noopener noreferrer">View Example ↗</a><a class="btn secondary" href="#contact">Get Started ↗</a></article>
+<article class="pricing-card reveal premium-pack"><h3>Premium</h3><div class="plan-for">For professional websites and advanced needs</div><div class="price">৳5,000 <small>/ starting</small></div><ul class="pricing-features"><li>Premium UI/UX design</li><li>Advanced animations</li><li>Unlimited color customization</li><li>Fully responsive layout</li><li>Advanced features</li><li>Contact form</li><li>Social media integration</li><li>SEO Support</li><li>Priority support</li><li><strong>4 months free service</strong> after launch</li></ul><a class="example-btn" href="https://genxultra-premium-example.pages.dev/" target="_blank" rel="noopener noreferrer">View Example ↗</a><a class="btn secondary" href="#contact">Get Started ↗</a></article>
 </div>
 <div class="pricing-resource-box reveal">
   <div class="pricing-resource-copy">
