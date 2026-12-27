@@ -8,18 +8,16 @@ function normalizedPath(pathname) {
 export async function onRequest(context) {
   const url = new URL(context.request.url);
   const pathname = normalizedPath(url.pathname);
-  const isAdminDashboard =
-    pathname === "/admin-dashboard" ||
-    pathname === "/admin-dashboard.html";
+  const protectedPages = new Set(["/admin-dashboard", "/admin-dashboard.html", "/website-builder", "/website-builder.html"]);
 
-  if (!isAdminDashboard) {
+  if (!protectedPages.has(pathname)) {
     return context.next();
   }
 
   // Fail closed: if the secret is missing, the session check returns false.
   if (!await hasValidSession(context.request, context.env)) {
     const loginUrl = new URL("/admin-login.html", url);
-    loginUrl.searchParams.set("next", "/admin-dashboard.html");
+    loginUrl.searchParams.set("next", pathname.startsWith("/website-builder") ? "/website-builder.html" : "/admin-dashboard.html");
     return Response.redirect(loginUrl, 302);
   }
 
