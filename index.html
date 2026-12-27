@@ -375,6 +375,21 @@ html[data-theme="night"] .moon-icon{opacity:1}
  .hero-visual{height:320px;margin:0 auto}
 }
 
+
+/* Hosting and add-on details: keep labels, prices and descriptions clearly separated */
+.addon-list{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:0}
+.addon-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;column-gap:16px;row-gap:5px;padding:16px 0;border-top:1px solid var(--line);min-width:0}
+.addon-name{display:block;font-size:14px;font-weight:750;line-height:1.45;min-width:0}
+.addon-price{display:block;font-size:13px;font-weight:750;line-height:1.45;text-align:right;max-width:210px}
+.addon-detail{display:block;grid-column:1/-1;margin:0;color:var(--muted);font-size:13px;line-height:1.65;max-width:68ch;overflow-wrap:anywhere}
+html[data-theme="night"] .addon-list li{border-color:var(--line)}
+@media(max-width:520px){
+ .addon-card{padding:20px}
+ .addon-list li{grid-template-columns:1fr;row-gap:4px;padding:14px 0}
+ .addon-price{text-align:left;max-width:none;color:var(--text)}
+ .addon-detail{grid-column:1}
+}
+
 </style>
 </head>
 <body>
