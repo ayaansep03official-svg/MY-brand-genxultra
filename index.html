@@ -742,10 +742,21 @@ function setActiveNav(link){
 
 function updateActiveNavFromScroll(){
   if(!navSections.length)return;
+
+  // At the bottom of the document, the final section should own the active state.
+  // Its heading can sit below the normal scroll marker because the contact section
+  // is near the end of the page and the browser cannot scroll any farther.
+  const scrollBottom=window.scrollY+window.innerHeight;
+  const pageBottom=document.documentElement.scrollHeight;
+  if(scrollBottom>=pageBottom-8){
+    setActiveNav(navSections[navSections.length-1].link);
+    return;
+  }
+
   const marker=window.scrollY+Math.min(window.innerHeight*.34,230);
   let current=navSections[0];
   for(const item of navSections){
-    if(item.section.offsetTop<=marker)current=item;
+    if(item.section.getBoundingClientRect().top+window.scrollY<=marker)current=item;
     else break;
   }
   setActiveNav(current.link);
