@@ -608,14 +608,31 @@ section[id],.hero[id]{scroll-margin-top:105px}
 .pricing-selector-actions button{width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);font-size:20px;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
 .pricing-selector-actions button:hover{background:var(--panel2);border-color:#888;transform:translateY(-2px)}
 .pricing-selector-actions button:focus-visible,.pricing-card:focus-visible{outline:3px solid #287bff;outline-offset:4px}
-.pricing-grid{perspective:1300px;align-items:stretch;isolation:isolate}
-.pricing-grid .pricing-card{grid-row:1;transform-style:preserve-3d;transition:transform .48s cubic-bezier(.16,1,.3,1),opacity .35s,filter .35s,box-shadow .35s;cursor:pointer}
-.pricing-grid .pricing-card.is-selected{grid-column:2;z-index:3;transform:translateY(-13px) translateZ(54px) scale(1.035);opacity:1;filter:none;box-shadow:0 25px 58px rgba(0,0,0,.17)}
-.pricing-grid .pricing-card.is-book-left{grid-column:1;z-index:1;transform:perspective(900px) rotateY(7deg) translateZ(-38px) scale(.94);opacity:.82;filter:saturate(.82)}
-.pricing-grid .pricing-card.is-book-right{grid-column:3;z-index:1;transform:perspective(900px) rotateY(-7deg) translateZ(-38px) scale(.94);opacity:.82;filter:saturate(.82)}
-.pricing-grid .pricing-card.is-selected:hover{transform:translateY(-17px) translateZ(58px) scale(1.045)}
-.pricing-grid .pricing-card.is-book-left:hover{transform:perspective(900px) rotateY(7deg) translateZ(-28px) scale(.95)}
-.pricing-grid .pricing-card.is-book-right:hover{transform:perspective(900px) rotateY(-7deg) translateZ(-28px) scale(.95)}
+/* Keep every card in the same grid track so selection animates continuously,
+   rather than snapping when grid-column changes. */
+.pricing-grid{perspective:1500px;align-items:stretch;isolation:isolate}
+.pricing-grid .pricing-card{
+  grid-row:1;grid-column:1/-1;width:31%;justify-self:center;
+  transform-style:preserve-3d;backface-visibility:hidden;
+  will-change:transform,opacity;
+  transition:transform .78s cubic-bezier(.22,1,.36,1),opacity .62s ease,filter .62s ease,box-shadow .62s ease,border-color .5s ease;
+  cursor:pointer;
+}
+.pricing-grid .pricing-card.is-selected{
+  z-index:3;transform:translate3d(0,-13px,64px) scale(1.035);
+  opacity:1;filter:none;box-shadow:0 25px 58px rgba(0,0,0,.17)
+}
+.pricing-grid .pricing-card.is-book-left{
+  z-index:1;transform:translate3d(-112%,0,-42px) perspective(1100px) rotateY(7deg) scale(.94);
+  opacity:.82;filter:saturate(.82)
+}
+.pricing-grid .pricing-card.is-book-right{
+  z-index:1;transform:translate3d(112%,0,-42px) perspective(1100px) rotateY(-7deg) scale(.94);
+  opacity:.82;filter:saturate(.82)
+}
+.pricing-grid .pricing-card.is-selected:hover{transform:translate3d(0,-17px,68px) scale(1.045)}
+.pricing-grid .pricing-card.is-book-left:hover{transform:translate3d(-112%,-3px,-38px) perspective(1100px) rotateY(7deg) scale(.95)}
+.pricing-grid .pricing-card.is-book-right:hover{transform:translate3d(112%,-3px,-38px) perspective(1100px) rotateY(-7deg) scale(.95)}
 html[data-theme="night"] .pricing-selector-actions button{background:#303030;color:#f4f4f4;border-color:#555}
 @media(max-width:900px){
   .pricing-grid{grid-template-columns:1fr;max-width:560px;margin-inline:auto;perspective:none}
