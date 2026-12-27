@@ -678,6 +678,25 @@ html[data-theme="night"] .pricing-selector-actions button{background:#303030;col
     transform:translate3d(0,-6px,0) scale(1)!important;
   }
   .pricing-selector-controls{max-width:560px;margin-inline:auto;margin-bottom:14px}
+
+  /* Keep mobile package switching stable: remove competing float motion
+     and use a steady Premium edge instead of a masked animated sweep. */
+  .pricing-grid .pricing-card{
+    animation:none!important;
+    will-change:auto;
+  }
+  .pricing-grid .pricing-card.premium-pack{
+    border:1px solid rgba(105,155,225,.58);
+    box-shadow:0 10px 28px rgba(55,105,185,.12);
+  }
+  .pricing-grid .pricing-card.premium-pack::before{
+    display:none;
+    animation:none!important;
+  }
+  html[data-theme="night"] .pricing-grid .pricing-card.premium-pack{
+    border-color:rgba(135,175,235,.52);
+    box-shadow:0 10px 28px rgba(65,115,195,.16);
+  }
 }
 @media(prefers-reduced-motion:reduce){
   .pricing-grid .pricing-card,.pricing-selector-actions button{transition:none!important}
