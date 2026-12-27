@@ -43,7 +43,7 @@ a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--m
 .feature-panel .big{font-size:58px;font-weight:900;letter-spacing:-4px;color:#222}
 .feature-list{display:grid;gap:13px;margin-top:20px}.feature-list span:before{content:"✓";color:#333;font-weight:900;margin-right:10px}
 .project{min-height:220px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,#eaeaea,#d2d2d2)}
-.project-tag{font-size:11px;color:#777;text-transform:uppercase;letter-spacing:1.5px;font-weight:800}.project a{font-size:13px;color:#222;font-weight:700}
+.project-tag{font-size:11px;color:#777;text-transform:uppercase;letter-spacing:1.5px;font-weight:800}.work-item a{font-size:13px;color:#222;font-weight:700}
 .steps{counter-reset:step}.step{counter-increment:step}.step .icon:before{content:"0" counter(step);font-size:14px;font-weight:900}
 .pricing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
 .pricing-card{position:relative;padding:30px 26px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(150deg,#ededed,#dedede);box-shadow:0 12px 30px rgba(0,0,0,.07);display:flex;flex-direction:column;transition:transform .25s,border-color .25s,box-shadow .25s}
@@ -77,52 +77,6 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:#777;font-size:12px
 @media(max-width:760px){.nav{display:none;position:absolute;top:65px;left:0;right:0;padding:18px;background:rgba(225,225,225,.98);border:1px solid var(--line);border-radius:16px;flex-direction:column;gap:18px}.nav.open{display:flex}.menu{display:block}.nav-cta{display:none}.hero{min-height:680px}.hero h1{letter-spacing:-2.5px}.hero p{font-size:16px}.grid{grid-template-columns:1fr}.about-grid{grid-template-columns:1fr;gap:25px}.section{padding:75px 0}.cta-box{padding:28px}.hero-meta{gap:18px}.mobile-only{display:inline}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
-/* Liquid-glass navigation details */
-.topbar:after{content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.38),transparent 38%,rgba(255,255,255,.12));opacity:.8}
-.topbar>*{position:relative;z-index:1}
-.nav a{padding:7px 10px;border-radius:10px;transition:background .25s,color .25s,transform .25s}
-.nav a:hover{background:rgba(255,255,255,.65);color:#111;transform:translateY(-1px)}
-.nav-cta{box-shadow:0 5px 18px rgba(0,0,0,.15),inset 0 1px 0 rgba(255,255,255,.16)}
-@media(max-width:760px){.nav.open{background:rgba(232,232,232,.88);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 14px 35px rgba(0,0,0,.14)}}
-
-/* Sliding liquid-glass active navigation pill */
-.nav{position:relative;isolation:isolate}
-.nav-liquid-pill{position:absolute;left:0;top:50%;height:34px;width:0;transform:translate(0,-50%);border:1px solid rgba(255,255,255,.9);border-radius:12px;background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(205,205,205,.58));box-shadow:0 4px 14px rgba(0,0,0,.10),inset 0 1px 0 rgba(255,255,255,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);opacity:0;pointer-events:none;transition:left .42s cubic-bezier(.2,.8,.2,1),width .42s cubic-bezier(.2,.8,.2,1),opacity .2s}
-.nav a{position:relative;z-index:1}
-.nav a.is-active{color:#111}
-@media(max-width:760px){.nav-liquid-pill{display:none}.nav a.is-active{background:#d2d2d2;color:#111}}
-@media(prefers-reduced-motion:reduce){.nav-liquid-pill{transition:none}}
-
-/* Animated website preview beside the hero copy */
-.hero-layout{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:34px;position:relative;z-index:1}
-.hero-copy{min-width:0}.hero-copy h1{font-size:clamp(43px,5.7vw,76px);letter-spacing:-4px}
-.hero-visual{height:440px;position:relative;display:grid;place-items:center;perspective:1000px;isolation:isolate}
-.browser-card{width:min(100%,440px);position:relative;z-index:2;border:1px solid rgba(255,255,255,.95);border-radius:20px;overflow:hidden;background:rgba(245,245,245,.82);box-shadow:0 32px 75px rgba(0,0,0,.18),0 8px 24px rgba(0,0,0,.08),inset 0 1px 0 #fff;transform:rotateY(-9deg) rotateX(4deg);animation:websiteFloat 6s ease-in-out infinite;backdrop-filter:blur(18px)}
-.browser-bar{height:42px;display:flex;align-items:center;gap:12px;padding:0 14px;background:rgba(220,220,220,.78);border-bottom:1px solid #d0d0d0;color:#777;font-size:10px}.browser-bar>span{flex:1;text-align:center;margin-left:-34px}.browser-bar>b{font-size:13px;color:#444}.browser-dots{display:flex;gap:5px}.browser-dots i{width:7px;height:7px;border-radius:50%;background:#999}.browser-dots i:first-child{background:#777}
-.mock-site{padding:20px 22px 22px;background:linear-gradient(145deg,#f5f5f5,#e2e2e2)}.mock-nav{display:flex;align-items:center;gap:8px}.mock-nav strong{font-size:13px;letter-spacing:1px}.mock-nav strong span{color:#888}.mock-nav>div{display:flex;gap:7px;margin-left:auto}.mock-nav>div i{width:25px;height:4px;border-radius:5px;background:#c5c5c5}.mock-nav button{width:45px;height:15px;border:0;border-radius:5px;background:#222;margin-left:7px}
-.mock-hero{padding:38px 10px 28px}.mock-hero small{font-size:8px;letter-spacing:2px;color:#777;font-weight:800}.mock-title{font-size:clamp(30px,4vw,48px);font-weight:900;line-height:.98;letter-spacing:-2px;margin:12px 0;color:#202020}.mock-title em{font-style:normal;color:#858585}.mock-line{height:5px;width:68%;border-radius:8px;background:#c8c8c8;margin:14px 0 7px}.mock-line:after{content:"";display:block;width:62%;height:5px;border-radius:8px;background:#d5d5d5;transform:translateY(10px)}.mock-button{width:76px;height:22px;border-radius:6px;background:#222;margin-top:22px}
-.mock-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:8px}.mock-cards>div{padding:10px;border:1px solid #d1d1d1;border-radius:9px;background:rgba(255,255,255,.7)}.mock-cards b{display:block;height:32px;border-radius:5px;background:linear-gradient(135deg,#bbb,#e0e0e0);margin-bottom:9px}.mock-cards i{display:block;height:4px;border-radius:5px;background:#c8c8c8;margin-top:5px}.mock-cards i:last-child{width:65%}
-.orbit{position:absolute;border:1px solid rgba(255,255,255,.7);border-radius:50%;z-index:0}.orbit-one{width:390px;height:390px;animation:orbitSpin 24s linear infinite}.orbit-two{width:470px;height:300px;transform:rotate(-27deg);border-style:dashed;opacity:.65;animation:orbitSpin 32s linear infinite reverse}.float-chip{position:absolute;z-index:3;padding:10px 14px;border:1px solid rgba(255,255,255,.9);border-radius:13px;background:rgba(245,245,245,.78);backdrop-filter:blur(16px);box-shadow:0 10px 28px rgba(0,0,0,.12);font-size:11px;font-weight:800;color:#333;animation:chipBob 4.5s ease-in-out infinite}.chip-top{top:48px;right:-2px}.chip-bottom{bottom:42px;left:-8px;animation-delay:-2s}.chip-bottom span{font-size:9px;margin-right:5px}.visual-spark{position:absolute;color:#555;z-index:2}.spark-one{top:84px;left:8%;font-size:29px;animation:sparkPulse 3s ease-in-out infinite}.spark-two{right:8%;bottom:75px;font-size:22px;animation:sparkPulse 3.5s ease-in-out infinite reverse}
-@keyframes websiteFloat{0%,100%{transform:translateY(0) rotateY(-9deg) rotateX(4deg)}50%{transform:translateY(-13px) rotateY(-5deg) rotateX(2deg)}}@keyframes orbitSpin{to{rotate:360deg}}@keyframes chipBob{0%,100%{translate:0 0}50%{translate:0 -9px}}@keyframes sparkPulse{0%,100%{opacity:.4;scale:.8}50%{opacity:1;scale:1.15}}
-@media(max-width:900px){.hero-layout{grid-template-columns:1fr;gap:12px}.hero-copy h1{max-width:700px}.hero-visual{height:390px;margin-top:8px}.browser-card{width:min(88%,440px)}.chip-top{right:3%}.chip-bottom{left:3%}}
-@media(max-width:760px){.hero{padding-top:125px}.hero-copy h1{font-size:clamp(43px,11vw,64px);letter-spacing:-2.8px}.hero-visual{height:330px;margin-top:0}.browser-card{width:88%;transform:none;animation:websiteFloatMobile 6s ease-in-out infinite}.orbit-one{width:290px;height:290px}.orbit-two{width:340px;height:230px}.chip-top{top:15px}.chip-bottom{bottom:12px}.mock-site{padding:16px}.mock-hero{padding:27px 7px 20px}.mock-title{font-size:37px}}
-@keyframes websiteFloatMobile{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-@media(prefers-reduced-motion:reduce){.browser-card,.orbit,.float-chip,.visual-spark{animation:none!important}}
-
-/* Smooth scroll-progress and layered reveal motion */
-html{scroll-behavior:smooth}
-.scroll-progress{position:fixed;z-index:30;top:0;left:0;width:100%;height:3px;pointer-events:none;background:rgba(0,0,0,.06)}
-.scroll-progress span{display:block;width:100%;height:100%;background:linear-gradient(90deg,#555,#111,#999);transform:scaleX(0);transform-origin:left center;will-change:transform}
-.reveal{opacity:0;transform:translate3d(0,34px,0) scale(.985);filter:blur(3px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1),filter .75s}
-.reveal.show{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
-.card.reveal:nth-child(3n+2){transition-delay:.08s}.card.reveal:nth-child(3n){transition-delay:.15s}
-.section-head.reveal{transform:translate3d(0,26px,0)}
-.hero-copy>*{animation:heroRise .8s both;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
-.hero-copy>*:nth-child(1){animation-delay:.08s}.hero-copy>*:nth-child(2){animation-delay:.16s}.hero-copy>*:nth-child(3){animation-delay:.24s}.hero-copy>*:nth-child(4){animation-delay:.32s}.hero-copy>*:nth-child(5){animation-delay:.4s}
-@keyframes heroRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal,.reveal.show{opacity:1;transform:none;filter:none;transition:none}.hero-copy>*{animation:none}}
-
-
 /* Day / Night theme switch */
 .theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 12px;border:1px solid rgba(120,120,120,.35);border-radius:12px;background:rgba(255,255,255,.55);color:#171717;font-size:12px;font-weight:800;cursor:pointer;transition:transform .22s,background .3s,color .3s,box-shadow .22s}
 .theme-toggle:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.12)}
@@ -134,7 +88,6 @@ html[data-theme="night"] .topbar:after{background:linear-gradient(115deg,rgba(25
 html[data-theme="night"] .brand b,html[data-theme="night"] .nav,html[data-theme="night"] .kicker,html[data-theme="night"] .hero-meta,html[data-theme="night"] footer,html[data-theme="night"] .project-tag{color:#aaa}
 html[data-theme="night"] .nav a:hover{background:rgba(255,255,255,.12);color:#fff}
 html[data-theme="night"] .nav a.is-active{color:#fff}
-html[data-theme="night"] .nav-liquid-pill{background:linear-gradient(135deg,rgba(90,90,90,.9),rgba(45,45,45,.85));border-color:rgba(255,255,255,.2);box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
 html[data-theme="night"] .nav-cta,html[data-theme="night"] .btn{background:#f2f2f2;color:#111;border-color:#f2f2f2}
 html[data-theme="night"] .btn.secondary{background:#383838;color:#f2f2f2;border-color:#555}
 html[data-theme="night"] .menu{color:#fff}
@@ -148,267 +101,138 @@ html[data-theme="night"] .card{background:#303030;border-color:#484848;box-shado
 html[data-theme="night"] .card:hover{border-color:#777;box-shadow:0 18px 42px rgba(0,0,0,.38)}
 html[data-theme="night"] .icon{background:#414141;color:#f3f3f3}
 html[data-theme="night"] .feature-panel{background:linear-gradient(145deg,#353535,#252525);border-color:#484848}
-html[data-theme="night"] .feature-panel .big,html[data-theme="night"] .feature-list span:before,html[data-theme="night"] .project a{color:#f2f2f2}
+html[data-theme="night"] .feature-panel .big,html[data-theme="night"] .feature-list span:before,html[data-theme="night"] .work-item a{color:#f2f2f2}
 html[data-theme="night"] .project{background:linear-gradient(145deg,#353535,#252525)}
 html[data-theme="night"] .cta-box{background:linear-gradient(130deg,#353535,#252525);border-color:#484848}
 html[data-theme="night"] footer{border-color:#484848}
 html[data-theme="night"] .scroll-progress{background:rgba(255,255,255,.08)}
 html[data-theme="night"] .scroll-progress span{background:linear-gradient(90deg,#777,#fff,#aaa)}
-html[data-theme="night"] .browser-card{background:rgba(43,43,43,.9);border-color:rgba(255,255,255,.2);box-shadow:0 32px 75px rgba(0,0,0,.5),0 8px 24px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.1)}
-html[data-theme="night"] .browser-bar{background:#292929;border-color:#444;color:#aaa}
-html[data-theme="night"] .browser-bar>b{color:#ddd}
-html[data-theme="night"] .mock-site{background:linear-gradient(145deg,#383838,#252525)}
-html[data-theme="night"] .mock-nav strong,html[data-theme="night"] .mock-title{color:#f1f1f1}
-html[data-theme="night"] .mock-nav strong span,html[data-theme="night"] .mock-hero small{color:#aaa}
-html[data-theme="night"] .mock-nav>div i,html[data-theme="night"] .mock-line,html[data-theme="night"] .mock-line:after{background:#555}
-html[data-theme="night"] .mock-nav button,html[data-theme="night"] .mock-button{background:#eee}
-html[data-theme="night"] .mock-cards>div{background:#333;border-color:#555}
-html[data-theme="night"] .mock-cards b{background:linear-gradient(135deg,#555,#777)}
-html[data-theme="night"] .mock-cards i{background:#666}
 html[data-theme="night"] .orbit{border-color:rgba(255,255,255,.2)}
-html[data-theme="night"] .float-chip{background:rgba(48,48,48,.88);border-color:#555;color:#eee;box-shadow:0 10px 28px rgba(0,0,0,.4)}
-html[data-theme="night"] .visual-spark{color:#ddd}
 html[data-theme="night"] .theme-toggle{background:#383838;border-color:#555;color:#f5f5f5}
 @media(max-width:760px){html[data-theme="night"] .nav{background:rgba(38,38,38,.96);border-color:#484848}html[data-theme="night"] .nav a.is-active{background:#484848;color:#fff}}
 @media(prefers-reduced-motion:reduce){.theme-toggle{transition:none}}
-/* Consistent micro-interactions across the whole studio website */
-@media (hover:hover) and (pointer:fine){
-  .card,.feature-panel,.cta-box,.browser-card,.float-chip,.eyebrow,.icon,
-  .hero-meta>div,.feature-list span,.mock-cards>div{
-    transition:transform .28s cubic-bezier(.2,.75,.25,1),box-shadow .28s,border-color .28s,background-color .28s;
-  }
-  .card:hover{transform:translateY(-9px) scale(1.012);box-shadow:0 22px 48px rgba(0,0,0,.15);border-color:#888}
-  .card:hover .icon{transform:translateY(-3px) rotate(-5deg) scale(1.07);background:#c7c7c7;box-shadow:0 7px 16px rgba(0,0,0,.1)}
-  .feature-panel:hover,.cta-box:hover{transform:translateY(-5px);box-shadow:0 20px 42px rgba(0,0,0,.11);border-color:#aaa}
-  .feature-list span:hover{transform:translateX(6px);color:#111}
-  .hero-meta>div:hover{transform:translateY(-4px)}
-  .hero-meta>div:hover strong{letter-spacing:.2px}
-  .eyebrow:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.08);border-color:#aaa}
-  .browser-card:hover{box-shadow:0 38px 85px rgba(0,0,0,.23),0 8px 24px rgba(0,0,0,.1),inset 0 1px 0 #fff}
-  .float-chip:hover{transform:translateY(-5px) scale(1.04);box-shadow:0 16px 34px rgba(0,0,0,.17)}
-  .mock-cards>div:hover{transform:translateY(-5px);background:#fff;box-shadow:0 8px 18px rgba(0,0,0,.09)}
-  .btn,.nav-cta{position:relative;overflow:hidden}
-  .btn:after,.nav-cta:after{content:"";position:absolute;inset:-1px;pointer-events:none;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.28) 48%,transparent 70%);transform:translateX(-130%);transition:transform .55s ease}
-  .btn:hover:after,.nav-cta:hover:after{transform:translateX(130%)}
-  .project a{display:inline-flex;align-items:center;gap:5px;transition:gap .22s,color .22s}
-  .project a:hover{gap:11px;color:#666}
-  footer .foot span:last-child{transition:letter-spacing .25s,color .25s}
-  footer .foot span:last-child:hover{letter-spacing:1px;color:#222}
+/* Impeccable anti-slop pass: clearer hierarchy, fewer effects, honest project framing */
+:root{--bg:#f4f4f2;--panel:#fff;--panel2:#ececea;--text:#171717;--muted:#555;--accent:#171717;--line:#dededb;--max:1160px}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.topbar{position:sticky;top:0;left:auto;transform:none;width:100%;max-width:none;margin:0;padding:13px max(20px,calc((100vw - var(--max))/2));border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;gap:22px}
+.brand{font-size:16px;white-space:nowrap;letter-spacing:-.5px}.brand b{color:var(--muted);font-weight:600}
+.nav{gap:18px;font-size:13px;color:var(--muted)}.nav a{padding:6px 0;border-radius:0;transition:color .18s}.nav a:hover{background:none;color:var(--text);transform:none}
+.nav-cta,.btn{border-radius:7px;background:var(--text);border:1px solid var(--text);box-shadow:none;transition:background .18s,color .18s,border-color .18s}
+.nav-cta:hover,.btn:hover{transform:none;box-shadow:none;background:#3a3a3a;border-color:#3a3a3a}
+.btn.secondary{background:transparent;color:var(--text);border-color:#999}.btn.secondary:hover{background:var(--panel2);color:var(--text);border-color:var(--text)}
+.theme-toggle{border-radius:7px;background:transparent;border-color:#aaa;box-shadow:none}.theme-toggle:hover{transform:none;box-shadow:none;background:var(--panel2)}
+.menu{border-radius:7px;font-size:20px}
+.menu-icon{display:grid;gap:5px;width:18px}
+.menu-icon i{display:block;height:2px;width:18px;background:currentColor;transition:transform .18s}
+.menu[aria-expanded="true"] .menu-icon i:first-child{transform:translateY(3.5px) rotate(45deg)}
+.menu[aria-expanded="true"] .menu-icon i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.hero{min-height:0;padding:clamp(110px,15vh,170px) 0 105px;background:none}.hero:before{display:none}
+.hero-layout{display:block;max-width:var(--max)}.hero-copy{max-width:850px}
+.hero-copy h1,.hero h1{max-width:850px;font-size:clamp(44px,7vw,82px);line-height:1.04;letter-spacing:-.055em;margin:0 0 24px}
+.gradient{background:none;color:var(--text);-webkit-text-fill-color:currentColor}
+.hero p{max-width:62ch;font-size:18px;line-height:1.65;margin-bottom:28px}
+.hero-meta{gap:34px;margin-top:48px;color:var(--muted)}.hero-meta strong{font-size:16px;color:var(--text);font-weight:700}
+.section{padding:86px 0}.section-head{max-width:700px;margin-bottom:34px}.section h2{font-size:clamp(32px,4.6vw,50px);letter-spacing:-.045em;line-height:1.12;margin:0 0 16px}
+.section-head p,.muted{color:var(--muted);max-width:66ch}.about-grid{gap:64px}
+.feature-panel{padding:10px 0 10px 30px;border:0;border-radius:0;background:none;box-shadow:none}.feature-panel .big{font-size:clamp(38px,5vw,54px);letter-spacing:-.05em}.feature-list{gap:10px}
+.work-list{display:grid;grid-template-columns:1fr;max-width:900px}
+.work-item{display:grid;grid-template-columns:minmax(130px,.55fr) minmax(0,1fr) auto;align-items:center;gap:24px;padding:23px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none;min-height:0}
+.work-item:last-child{border-bottom:1px solid var(--line)}.work-item>div{min-width:0}.work-item h3{margin:0 0 5px;font-size:19px}.work-item p{margin:0;color:var(--muted);font-size:14px}
+.project-tag{font-size:11px;color:var(--muted);letter-spacing:.02em;text-transform:none;font-weight:600}.work-item a{font-size:13px;color:var(--text);font-weight:700;white-space:nowrap}
+.pricing-grid{gap:14px}.pricing-card{padding:27px 23px;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:none;transition:border-color .18s}
+.pricing-card:hover{transform:none;border-color:#888;box-shadow:none}.pricing-card.featured{border:1px solid var(--text);box-shadow:none}
+.pricing-card h3{font-size:20px}.pricing-card .price{font-size:38px;letter-spacing:-.045em}.pricing-features{gap:9px;font-size:13px}
+.pricing-features li:before{content:"";display:inline-block;width:7px;height:4px;margin:0 11px 3px 1px;border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg)}
+.pricing-card .example-btn{background:transparent;color:var(--text);border:1px solid #999;box-shadow:none}.pricing-card .example-btn:hover{transform:none;background:var(--panel2);box-shadow:none}
+.pricing-card.featured .btn,.pricing-card.featured .btn:hover{background:var(--text);border-color:var(--text);color:#fff}
+.pricing-utility-links{display:flex;flex-wrap:wrap;gap:22px;margin-top:26px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pricing-utility-links a{font-size:13px;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+.pricing-note{padding:16px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;color:var(--muted);font-size:13px}
+.addon-grid{gap:14px}.addon-card{padding:23px;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:none;transition:border-color .18s}
+.addon-card:hover{transform:none;border-color:#888;box-shadow:none}.addon-price{color:var(--text)}
+.cta-box{padding:40px 0;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;background:none}.contact-row{align-items:center}
+.reveal,.reveal.show{opacity:1;transform:none;filter:none;transition:none}
+.process-list{list-style:none;padding:0;margin:0;max-width:900px;counter-reset:process;display:grid}
+.process-item{counter-increment:process;display:grid;grid-template-columns:54px minmax(0,1fr);column-gap:20px;padding:22px 0;border-top:1px solid var(--line)}
+.process-item:last-child{border-bottom:1px solid var(--line)}.process-item:before{content:"0" counter(process);font-size:13px;color:var(--muted);font-weight:700;padding-top:4px}
+.process-item h3{margin:0 0 5px;font-size:18px}.process-item p{margin:0;color:var(--muted);font-size:14px}
+html[data-theme="night"]{--bg:#202020;--panel:#292929;--panel2:#303030;--text:#f2f2f2;--muted:#c2c2c2;--line:#484848}
+html[data-theme="night"] .topbar{background:var(--bg);border-color:var(--line);box-shadow:none}
+html[data-theme="night"] .brand b,html[data-theme="night"] .nav,html[data-theme="night"] footer{color:var(--muted)}
+html[data-theme="night"] .nav a:hover{background:none;color:#fff}
+html[data-theme="night"] .nav-cta,html[data-theme="night"] .btn{background:#f2f2f2;color:#111;border-color:#f2f2f2}
+html[data-theme="night"] .btn.secondary{background:transparent;color:#f2f2f2;border-color:#888}
+html[data-theme="night"] .theme-toggle{background:transparent;color:#f2f2f2;border-color:#888}
+html[data-theme="night"] .theme-toggle:hover{background:#303030}
+html[data-theme="night"] .feature-panel{background:none;border:0}
+html[data-theme="night"] .pricing-card,html[data-theme="night"] .addon-card{background:var(--panel);border-color:var(--line);box-shadow:none}
+html[data-theme="night"] .pricing-card.featured{border-color:#f2f2f2}
+html[data-theme="night"] .pricing-card .example-btn{background:transparent;color:#f2f2f2;border-color:#888}
+html[data-theme="night"] .pricing-card .example-btn:hover{background:#303030}
+html[data-theme="night"] .pricing-note,html[data-theme="night"] .cta-box{background:none;border-color:var(--line)}
+html[data-theme="night"] .pricing-utility-links{border-color:var(--line)}
+@media(max-width:900px){
+ .topbar{gap:12px;padding-left:20px;padding-right:20px}.nav{gap:10px}
+ .work-item{grid-template-columns:1fr auto;gap:8px 18px}.work-item .project-tag{grid-column:1/-1}
+ .work-item>div:not(.project-tag){grid-column:1}.work-item a{grid-column:2;grid-row:2/4}
 }
-@media (prefers-reduced-motion:reduce){
-  .card,.feature-panel,.cta-box,.browser-card,.float-chip,.eyebrow,.icon,
-  .hero-meta>div,.feature-list span,.mock-cards>div{transition:none!important}
+@media(max-width:760px){
+ .topbar{position:sticky;top:0;width:100%;padding:10px 16px;gap:10px;border-radius:0}
+ .brand{font-size:14px;flex:1}
+ .nav,.nav.open{position:absolute;top:100%;left:0;right:0;width:100%;display:none;flex-direction:column;align-items:stretch;gap:0;padding:10px 16px;background:var(--bg);border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:0 10px 18px rgba(0,0,0,.08)}
+ .nav.open{display:flex}.nav a{min-height:44px;padding:10px 0;border-bottom:1px solid var(--line)}.nav a:last-child{border-bottom:0}
+ .menu{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px}.nav-cta{display:none}.theme-toggle{font-size:11px}
+ .theme-toggle{height:40px;padding:8px 10px;white-space:nowrap}
+ .hero{padding:92px 0 72px}.hero-copy h1,.hero h1{font-size:clamp(42px,11vw,64px);letter-spacing:-.055em}.hero p{font-size:16px}
+ .hero-meta{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:35px}
+ .section{padding:66px 0}.about-grid{grid-template-columns:1fr;gap:24px}.feature-panel{padding:18px 0 0}
+ .work-item{grid-template-columns:1fr;gap:8px}.work-item .project-tag,.work-item>div:not(.project-tag),.work-item a{grid-column:auto;grid-row:auto}.work-item a{white-space:normal;margin-top:5px}
+ .pricing-grid,.addon-grid{grid-template-columns:1fr;max-width:600px}.pricing-card{padding:24px 20px}
+ .cta-box{padding:28px 0}.contact-row{align-items:flex-start}.contact-row .actions{width:100%}.contact-row .btn{width:100%}
+ .process-item{grid-template-columns:36px minmax(0,1fr);gap:14px}
 }
-
-
-/* Site-wide hover feedback: subtle response on every visible element */
-@media (hover:hover) and (pointer:fine){
-  body *{transition-property:filter;transition-duration:.2s;transition-timing-function:ease}
-  body *:hover{filter:brightness(.965)}
-  a:hover,button:hover,.card:hover,.feature-panel:hover,.cta-box:hover,
-  .browser-card:hover,.float-chip:hover,.eyebrow:hover,.icon:hover,
-  .hero-meta>div:hover,.feature-list span:hover,.mock-cards>div:hover{
-    filter:brightness(1.015);
-  }
-  img:hover,svg:hover,video:hover,canvas:hover{filter:brightness(1.04) saturate(1.04)}
-}
-@media(prefers-reduced-motion:reduce){
-  body *{transition:none!important}
-}
-
-/* Mobile navigation and layout fixes */
-@media (max-width: 760px){
-  .topbar{width:calc(100% - 24px);top:10px;padding:8px 11px;gap:8px;border-radius:18px}
-  .brand{font-size:14px;white-space:nowrap;letter-spacing:-.45px}
-  .theme-toggle{width:42px;min-width:42px;height:42px;padding:0;gap:0;border-radius:11px}
-  .theme-toggle .theme-label{display:none}
-  .menu{width:42px;min-width:42px;height:42px;padding:0;display:grid;place-items:center;border:1px solid rgba(120,120,120,.3);border-radius:11px;font-size:23px;line-height:1;cursor:pointer}
-  .nav,.nav.open{
-    position:absolute;
-    top:calc(100% + 9px);
-    left:0;right:0;width:100%;
-    display:none;
-    flex-direction:column;align-items:stretch;gap:4px;
-    padding:10px;
-    border:1px solid var(--line);border-radius:17px;
-    background:rgba(235,235,235,.96);
-    box-shadow:0 16px 38px rgba(0,0,0,.16);
-    z-index:25;
-  }
-  .nav.open{display:flex}
-  .nav a{display:flex;align-items:center;min-height:44px;padding:10px 13px;border-radius:10px;font-size:14px}
-  .nav a:active,.nav a.is-active{background:#d2d2d2;color:#111}
-  .nav-liquid-pill{display:none!important}
-  .hero{padding-top:125px}
-  .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}
-  .pricing-card{padding:26px 21px}
-  .pricing-card .plan-badge{top:14px;right:13px;font-size:9px}
-  .pricing-card h3{padding-right:95px}
-  .cta-box{padding:24px 20px}
-  .contact-row{align-items:flex-start}
-  .contact-row .actions,.contact-row .btn{width:100%}
-  .hero-meta>div{min-width:calc(50% - 12px)}
-}
-@media (max-width:380px){
-  .topbar{width:calc(100% - 16px);padding:7px 8px;gap:6px}
-  .brand{font-size:12.5px}
-  .theme-toggle,.menu{width:39px;min-width:39px;height:39px}
-  .hero-copy h1{font-size:42px;letter-spacing:-2.2px}
-  .hero-visual{height:300px}
-  .float-chip{font-size:9px;padding:8px 10px}
-  .pricing-card{padding:24px 16px}
-}
-@media (min-width:761px) and (max-width:900px){
-  .topbar{padding:10px 12px;gap:8px}
-  .nav{gap:7px;font-size:11px}
-  .nav a{padding:6px 5px}
-  .nav-cta{padding:9px 10px;font-size:11px}
-  .theme-toggle{padding:8px}
-}
-@media (max-width:760px){
-  html[data-theme="night"] .nav,html[data-theme="night"] .nav.open{
-    background:rgba(35,35,35,.97);border-color:#484848
-  }
-  html[data-theme="night"] .nav a:active,html[data-theme="night"] .nav a.is-active{
-    background:#484848;color:#fff
-  }
-}
-
-
-/* Prevent the header from extending past narrow screens */
-@media (max-width: 760px){
-  .topbar{
-    left:12px;right:12px;transform:none;
-    width:auto;max-width:none;min-width:0;
-    display:flex;justify-content:space-between;
-    overflow:visible;
-  }
-  .topbar .brand{order:1;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
-  .topbar .nav-cta{order:2;display:inline-flex!important;flex:0 0 auto;padding:8px 10px;font-size:10px;line-height:1.2;white-space:nowrap;border-radius:10px}
-  .topbar .theme-toggle{order:3;flex:0 0 42px}
-  .topbar .menu{order:4;flex:0 0 42px}
-}
-@media (min-width:761px) and (max-width:1000px){
-  .topbar{width:calc(100% - 24px);padding:9px 10px;gap:5px}
-  .brand{font-size:12px;white-space:nowrap;letter-spacing:-.5px}
-  .nav{gap:1px;font-size:10px;flex:1 1 auto;min-width:0;justify-content:center}
-  .nav a{padding:6px 4px;font-size:10px}
-  .theme-toggle{padding:7px 8px;gap:4px;font-size:10px;white-space:nowrap}
-  .nav-cta{padding:8px 9px;font-size:10px;white-space:nowrap}
-}
-@media (max-width:380px){
-  .topbar{left:8px;right:8px;padding:7px 8px;gap:6px}
-  .topbar .theme-toggle,.topbar .menu{flex-basis:39px;width:39px;min-width:39px}
-}
-
-
-/* Optional add-on services */
-.addon-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
-.addon-card{padding:25px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(150deg,#ededed,#dedede);box-shadow:0 10px 28px rgba(0,0,0,.06);transition:transform .25s,border-color .25s,box-shadow .25s}
-.addon-card:hover{transform:translateY(-6px);border-color:#888;box-shadow:0 17px 38px rgba(0,0,0,.12)}
-.addon-card h3{margin:0 0 5px;font-size:20px}.addon-card .addon-subtitle{margin:0 0 18px;color:var(--muted);font-size:13px}
-.addon-list{list-style:none;padding:0;margin:0;display:grid;gap:14px}
-.addon-list li{padding-bottom:13px;border-bottom:1px solid var(--line)}
-.addon-list li:last-child{padding-bottom:0;border-bottom:0}
-.addon-name{display:block;font-size:14px;font-weight:800}.addon-price{display:block;margin-top:2px;font-size:13px;font-weight:800;color:#555}
-.addon-detail{display:block;margin-top:4px;color:var(--muted);font-size:12px;line-height:1.5}
-html[data-theme="night"] .addon-card{background:linear-gradient(150deg,#353535,#252525);border-color:#484848}
-html[data-theme="night"] .addon-card:hover{border-color:#777}
-html[data-theme="night"] .addon-price{color:#ddd}
-@media(max-width:900px){.addon-grid{grid-template-columns:1fr;max-width:650px}}
-
-
-
-/* Mobile hero spacing: keep the floating preview clear of all copy */
-@media (max-width:760px){
-  .hero-layout{grid-template-columns:minmax(0,1fr);gap:34px}
-  .hero-copy{position:relative;z-index:2}
-  .hero-copy .hero-meta{margin-bottom:4px}
-  .hero-visual{position:relative;z-index:1;height:350px;margin-top:8px}
-  .float-chip{max-width:calc(100% - 24px)}
-  .chip-top{top:8px;right:4px}
-  .chip-bottom{bottom:8px;left:4px}
-}
-@media (max-width:380px){
-  .hero-layout{gap:30px}
-  .hero-visual{height:320px;margin-top:6px}
-  .chip-top{right:2px}
-  .chip-bottom{left:2px}
-}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 
 </style>
 </head>
 <body>
-<div class="scroll-progress" id="scrollProgress" aria-hidden="true"><span></span></div>
+
 <header class="topbar">
 <a class="brand" href="#home">GenXultra <b>Web Studio</b></a>
-<nav class="nav" id="nav"><span class="nav-liquid-pill" aria-hidden="true"></span><a href="#home">Home</a><a href="#about">About</a><a href="#work">Our Work</a><a href="#pricing">Pricing</a><a href="#add-ons">Add-ons</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
-<button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to night mode" title="Switch theme"><span id="themeIcon" aria-hidden="true">☾</span><span class="theme-label">Night</span></button><a class="nav-cta" href="#pricing">Get Started ↗</a><button class="menu" id="menu" type="button" aria-label="Open navigation" aria-controls="nav" aria-expanded="false">☰</button>
+<nav class="nav" id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#work">Our Work</a><a href="#pricing">Pricing</a><a href="#add-ons">Add-ons</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to night mode" title="Switch theme"><span class="theme-label">Dark mode</span></button><a class="nav-cta" href="#pricing">Get Started ↗</a><button class="menu" id="menu" type="button" aria-label="Open navigation" aria-controls="nav" aria-expanded="false"><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
 </header>
 <main>
 <section class="hero" id="home"><div class="wrap hero-layout">
 <div class="hero-copy">
-<div class="eyebrow"><span class="dot"></span> Independent web design studio</div>
+
 <h1>We build websites<br>that make <span class="gradient">an impact.</span></h1>
 <p>Modern, fast and responsive websites for businesses, creators and gaming communities. Your next big idea deserves a brilliant home on the web.</p>
 <div class="actions"><a class="btn" href="#pricing">View Website Plans ↗</a><a class="btn secondary" href="#work">Explore our work ↓</a></div>
-<div class="hero-meta"><div><strong>Responsive</strong>Every screen, beautifully</div><div><strong>Made with care</strong>Thoughtful details</div><div><strong>Built for you</strong>Your goals come first</div></div>
+<div class="hero-meta"><div><strong>Mobile-ready</strong>Layouts for every screen</div><div><strong>Clear scope</strong>Agreed before work begins</div><div><strong>Ongoing care</strong>Support options after launch</div></div>
 </div>
-<div class="hero-visual" aria-label="Animated preview of a modern website design">
-<div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-<div class="float-chip chip-top">✦ Creative design</div>
-<div class="browser-card">
-<div class="browser-bar"><div class="browser-dots"><i></i><i></i><i></i></div><span>yourwebsite.com</span><b>↗</b></div>
-<div class="mock-site">
-<div class="mock-nav"><strong>STUDIO<span>.</span></strong><div><i></i><i></i><i></i></div><button></button></div>
-<div class="mock-hero"><small>DESIGN · BUILD · CREATE</small><div class="mock-title">Make your<br><em>next move.</em></div><div class="mock-line"></div><div class="mock-button"></div></div>
-<div class="mock-cards"><div><b></b><i></i><i></i></div><div><b></b><i></i><i></i></div><div><b></b><i></i><i></i></div></div>
-</div>
-</div>
-<div class="float-chip chip-bottom"><span>●</span> Responsive & ready</div>
-<div class="visual-spark spark-one">✧</div><div class="visual-spark spark-two">✦</div>
-</div>
+
 </div></section>
 <section class="section" id="about"><div class="wrap about-grid">
-<div class="reveal"><div class="kicker">Who we are</div><h2>Small studio.<br><span class="gradient">Big ideas.</span></h2><p class="muted">GenXultra Web Studio is a growing independent web design brand focused on creating clean, engaging and user-friendly websites. We turn ideas into digital experiences that look great and work smoothly.</p><p class="muted">From a personal portfolio to a business website or a gaming hub, we care about the details that make your website feel like yours.</p></div>
-<div class="feature-panel reveal"><div class="kicker">Our approach</div><div class="big">Design<br>with purpose.</div><div class="feature-list"><span>Clear and modern visual design</span><span>Mobile-friendly layouts</span><span>Easy-to-use navigation</span><span>Performance-minded development</span><span>Friendly, straightforward communication</span></div></div>
+<div class="reveal"><h2>Small studio.<br><span class="gradient">Big ideas.</span></h2><p class="muted">GenXultra Web Studio is a growing independent web design brand focused on creating clean, engaging and user-friendly websites. We turn ideas into digital experiences that look great and work smoothly.</p><p class="muted">From a personal portfolio to a business website or a gaming hub, we care about the details that make your website feel like yours.</p></div>
+<div class="feature-panel reveal"><div class="big">Design<br>with purpose.</div><div class="feature-list"><span>Clear and modern visual design</span><span>Mobile-friendly layouts</span><span>Easy-to-use navigation</span><span>Performance-minded development</span><span>Friendly, straightforward communication</span></div></div>
 </div></section>
-<section class="section" id="work"><div class="wrap"><div class="section-head reveal"><div class="kicker">Selected work</div><h2>Made to <span class="gradient">stand out.</span></h2><p>A few project directions from the GenXultra ecosystem. More client projects will be added here as they launch.</p></div>
-<div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-<article class="card project reveal"><div><div class="project-tag">Gaming · Interactive</div><h3>GenXultra Gaming Pro</h3><p>A dark gaming-inspired experience with browser mini-games and animated details.</p></div><a href="https://genxultra-gaming-pro.pages.dev/" target="_blank" rel="noopener noreferrer">View live website ↗</a></article>
-<article class="card project reveal"><div><div class="project-tag">Coding · Creator</div><h3>GenXultra Coding Zone</h3><p>A home for coding tutorials, projects and technology learning.</p></div><a href="https://genxultra-coding-zone.pages.dev/" target="_blank" rel="noopener noreferrer">View live website ↗</a></article>
-<article class="card project reveal"><div><div class="project-tag">Ecommerce · Online Store</div><h3>GenXultra Ecommerce</h3><p>A modern online storefront with product browsing and Daraz affiliate shopping.</p></div><a href="https://genxultra-ecommerce.pages.dev/" target="_blank" rel="noopener noreferrer">View live website ↗</a></article>
+<section class="section" id="work"><div class="wrap"><div class="section-head reveal"><h2>Selected <span class="gradient">projects.</span></h2><p>Projects built across the GenXultra ecosystem. These are in-house examples, not client case studies.</p></div>
+<div class="work-list">
+<article class="work-item reveal"><div><div class="project-tag">Gaming · Interactive</div><h3>GenXultra Gaming Pro</h3><p>A dark gaming-inspired experience with browser mini-games and animated details.</p></div><a href="https://genxultra-gaming-pro.pages.dev/" target="_blank" rel="noopener noreferrer">View live website ↗</a></article>
+<article class="work-item reveal"><div><div class="project-tag">Coding · Creator</div><h3>GenXultra Coding Zone</h3><p>A home for coding tutorials, projects and technology learning.</p></div><a href="https://genxultra-coding-zone.pages.dev/" target="_blank" rel="noopener noreferrer">View live website ↗</a></article>
+<article class="work-item reveal"><div><div class="project-tag">Ecommerce · Online Store</div><h3>GenXultra Ecommerce</h3><p>A modern online storefront with product browsing and Daraz affiliate shopping.</p></div><a href="https://genxultra-ecommerce.pages.dev/" target="_blank" rel="noopener noreferrer">View live website ↗</a></article>
 
 </div></div></section>
 <section class="section" id="pricing"><div class="wrap">
-<div class="section-head reveal"><div class="kicker">Simple, transparent pricing</div><h2>Choose the right<br><span class="gradient">plan for your idea.</span></h2><p>Clear starting prices for your next website. Every project is discussed before work begins, so the final scope and price are agreed in advance.</p></div>
+<div class="section-head reveal"><h2>Choose the right<br><span class="gradient">plan for your idea.</span></h2><p>Clear starting prices for your next website. Every project is discussed before work begins, so the final scope and price are agreed in advance.</p></div>
 <div class="pricing-grid">
-<article class="pricing-card reveal"><h3>Starter</h3><div class="plan-for">For personal projects and small businesses</div><div class="price">৳1,000 <small>/ starting</small></div><ul class="pricing-features"><li>Modern website design</li><li>Mobile-responsive layout</li><li>Unlimited color customization</li><li>Basic animations</li><li>Contact information</li><li>SEO Support</li><li>Basic support</li><li><strong>1 month free service</strong> after launch</li><li><a href="#hosting-options" class="hosting-check-link">Check Hosting Options ↗</a></li></ul><a class="example-btn" href="https://genxultra-starter-example.pages.dev/" target="_blank" rel="noopener noreferrer">View Example ↗</a><a class="btn secondary" href="#contact">Get Started ↗</a></article>
-<article class="pricing-card featured reveal"><span class="plan-badge">MOST POPULAR</span><h3>Business</h3><div class="plan-for">For growing businesses and brands</div><div class="price">৳2,500 <small>/ starting</small></div><ul class="pricing-features"><li>Premium UI design</li><li>Fully responsive layout</li><li>Unlimited color customization</li><li>Smooth animations</li><li>Contact form</li><li>Social media integration</li><li>SEO Support</li><li>Full support</li><li><strong>2 months free service</strong> after launch</li><li><a href="#hosting-options" class="hosting-check-link">Check Hosting Options ↗</a></li></ul><a class="example-btn" href="https://genxultra-business-example.pages.dev/" target="_blank" rel="noopener noreferrer">View Example ↗</a><a class="btn" href="#contact">Get Started ↗</a></article>
-<article class="pricing-card reveal"><h3>Premium</h3><div class="plan-for">For professional websites and advanced needs</div><div class="price">৳5,000 <small>/ starting</small></div><ul class="pricing-features"><li>Premium UI/UX design</li><li>Advanced animations</li><li>Unlimited color customization</li><li>Fully responsive layout</li><li>Advanced features</li><li>Contact form</li><li>Social media integration</li><li>SEO Support</li><li>Priority support</li><li><strong>4 months free service</strong> after launch</li><li><a href="#hosting-options" class="hosting-check-link">Check Hosting Options ↗</a></li></ul><a class="example-btn" href="https://genxultra-premium-example.pages.dev/" target="_blank" rel="noopener noreferrer">View Example ↗</a><a class="btn secondary" href="#contact">Get Started ↗</a></article>
+<article class="pricing-card reveal"><h3>Starter</h3><div class="plan-for">For personal projects and small businesses</div><div class="price">৳1,000 <small>/ starting</small></div><ul class="pricing-features"><li>Modern website design</li><li>Mobile-responsive layout</li><li>Unlimited color customization</li><li>Basic animations</li><li>Contact information</li><li>SEO Support</li><li>Basic support</li><li><strong>1 month free service</strong> after launch</li></ul><a class="example-btn" href="https://genxultra-starter-example.pages.dev/" target="_blank" rel="noopener noreferrer">View Example ↗</a><a class="btn secondary" href="#contact">Get Started ↗</a></article>
+<article class="pricing-card featured reveal"><h3>Business</h3><div class="plan-for">For growing businesses and brands</div><div class="price">৳2,500 <small>/ starting</small></div><ul class="pricing-features"><li>Premium UI design</li><li>Fully responsive layout</li><li>Unlimited color customization</li><li>Smooth animations</li><li>Contact form</li><li>Social media integration</li><li>SEO Support</li><li>Full support</li><li><strong>2 months free service</strong> after launch</li></ul><a class="example-btn" href="https://genxultra-business-example.pages.dev/" target="_blank" rel="noopener noreferrer">View Example ↗</a><a class="btn" href="#contact">Get Started ↗</a></article>
+<article class="pricing-card reveal"><h3>Premium</h3><div class="plan-for">For professional websites and advanced needs</div><div class="price">৳5,000 <small>/ starting</small></div><ul class="pricing-features"><li>Premium UI/UX design</li><li>Advanced animations</li><li>Unlimited color customization</li><li>Fully responsive layout</li><li>Advanced features</li><li>Contact form</li><li>Social media integration</li><li>SEO Support</li><li>Priority support</li><li><strong>4 months free service</strong> after launch</li></ul><a class="example-btn" href="https://genxultra-premium-example.pages.dev/" target="_blank" rel="noopener noreferrer">View Example ↗</a><a class="btn secondary" href="#contact">Get Started ↗</a></article>
 </div>
-<div class="domain-cta reveal">
-  <div class="domain-cta-copy">
-    <div class="kicker">Need a custom domain?</div>
-    <h3>Find your website domain.</h3>
-    <p>Explore domain extensions and send us your preferred domain name. Availability and the final registration price will be confirmed before any order.</p>
-  </div>
-  <a class="btn domain-link" href="domain-plans.html">Explore Domain Options ↗</a>
-</div>
-
-<div class="ownership-cta reveal">
-  <div class="ownership-cta-copy">
-    <div class="kicker">Want complete control?</div>
-    <h3>FULL CONTROL — Complete Website Ownership</h3>
-    <p>Choose a website package and any add-ons first, then explore the optional full-ownership handover. No separate website package is required.</p>
-  </div>
-  <a class="btn ownership-link" href="full-control.html">Explore Full Ownership ↗</a>
-</div>
-
-
-
-<section class="section" id="hosting-options"><div class="wrap">
-<div class="section-head reveal"><div class="kicker">Hosting that fits your needs</div><h2>Choose your <span class="gradient">hosting option.</span></h2><p>Choose who owns and manages the hosting account for your website. We will explain the setup and any provider charges before launch.</p></div>
+<div class="pricing-utility-links"><a href="domain-plans.html">Explore domain options</a><a href="full-control.html">Read about full ownership</a><a href="#hosting-options">Compare hosting options</a></div><section class="section" id="hosting-options"><div class="wrap"><div class="section-head reveal"><h2>Choose your <span class="gradient">hosting option.</span></h2><p>Choose who owns and manages the hosting account for your website. We will explain the setup and any provider charges before launch.</p></div>
 <div class="addon-grid">
 <article class="addon-card reveal"><h3>Option 1 — Customer-Owned Hosting</h3><p class="addon-subtitle">Your account. Your control.</p><ul class="addon-list">
 <li><span class="addon-name">Hosting account</span><span class="addon-price">Customer-owned</span><span class="addon-detail">The customer creates and owns their Cloudflare or other hosting account.</span></li>
@@ -427,7 +251,7 @@ html[data-theme="night"] .addon-price{color:#ddd}
 </div></section>
 
 <section class="section" id="add-ons"><div class="wrap">
-<div class="section-head reveal"><div class="kicker">Make it your own</div><h2>Add-on <span class="gradient">Services.</span></h2><p>Enhance your selected website package with extra features and services tailored to your project.</p></div>
+<div class="section-head reveal"><h2>Add-on <span class="gradient">Services.</span></h2><p>Enhance your selected website package with extra features and services tailored to your project.</p></div>
 <div class="addon-grid">
 <article class="addon-card reveal"><h3>Starter Add-ons</h3><p class="addon-subtitle">Extra options for Starter websites.</p><ul class="addon-list">
 <li><span class="addon-name">Extra Page</span><span class="addon-price">৳20</span><span class="addon-detail">Page setup charge only. Page design, content and requested features are priced separately.</span></li>
@@ -466,66 +290,26 @@ Some requests or situations are outside the included package and may require an 
 The client is responsible for providing accurate text, images, logos, business details and any required account access, and for paying third-party provider charges associated with their website. We will explain any additional work or cost and get the client's approval before starting paid work or making a paid upgrade. No extra charge will be made without approval. Bugs or errors caused by our own work within the agreed project scope will be corrected without an additional development fee.
 </div>
 </div></section>
-<section class="section" id="process"><div class="wrap"><div class="section-head reveal"><div class="kicker">How it works</div><h2>A simple path from idea<br>to <span class="gradient">launch.</span></h2><p>Good websites start with a clear plan. Here's how a typical project can move forward.</p></div>
-<div class="grid steps"><article class="card step reveal"><div class="icon"></div><h3>Tell us your idea</h3><p>Share what your website is for, who it should reach and what you want it to do.</p></article><article class="card step reveal"><div class="icon"></div><h3>Plan & design</h3><p>We agree on the pages, visual direction, content and project scope before building.</p></article><article class="card step reveal"><div class="icon"></div><h3>Build & launch</h3><p>We develop the website, review it together and prepare it for publishing.</p></article></div></div></section>
-<section class="section" id="contact"><div class="wrap"><div class="cta-box reveal"><div class="contact-row"><div><div class="kicker">Have a project in mind?</div><h2>Let's make your idea<br><span class="gradient">real on the web.</span></h2><p class="muted">Tell us what you're imagining. Let's start with a conversation.</p></div><div class="actions"><a class="btn" href="https://wa.me/8801850553213" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a class="btn secondary" href="https://www.facebook.com/profile.php?id=61597832348002&amp;sk=directory_contact_info" target="_blank" rel="noopener noreferrer">Facebook ↗</a></div></div><div class="contact-note">Project details, pricing and timelines are discussed before any work begins.</div></div></div></section>
+<section class="section" id="process"><div class="wrap"><div class="section-head reveal"><h2>A simple path from idea<br>to <span class="gradient">launch.</span></h2><p>Good websites start with a clear plan. Here's how a typical project can move forward.</p></div>
+<ol class="process-list"><li class="process-item reveal"><h3>Tell us your idea</h3><p>Share what your website is for, who it should reach and what you want it to do.</p></li><li class="process-item reveal"><h3>Plan & design</h3><p>We agree on the pages, visual direction, content and project scope before building.</p></li><li class="process-item reveal"><h3>Build & launch</h3><p>We develop the website, review it together and prepare it for publishing.</p></li></ol></div></section>
+<section class="section" id="contact"><div class="wrap"><div class="cta-box reveal"><div class="contact-row"><div><h2>Let's make your idea<br><span class="gradient">real on the web.</span></h2><p class="muted">Tell us what you're imagining. Let's start with a conversation.</p></div><div class="actions"><a class="btn" href="https://wa.me/8801850553213" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a class="btn secondary" href="https://www.facebook.com/profile.php?id=61597832348002&amp;sk=directory_contact_info" target="_blank" rel="noopener noreferrer">Facebook ↗</a></div></div><div class="contact-note">Project details, pricing and timelines are discussed before any work begins.</div></div></div></section>
 </main>
 <footer><div class="wrap foot"><span>© <span id="year"></span> GenXultra Web Studio. Built with purpose.</span><span>Design · Develop · Deliver · <a href="/admin-dashboard" aria-label="Admin login">Admin</a></span></div></footer>
 <script>
 const menu=document.getElementById('menu'),nav=document.getElementById('nav');
-menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
+menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
 document.getElementById('year').textContent=new Date().getFullYear();
-
-const progressFill=document.querySelector('#scrollProgress span');
-let progressQueued=false;
-function updateScrollProgress(){
-  progressQueued=false;
-  const maxScroll=document.documentElement.scrollHeight-window.innerHeight;
-  const amount=maxScroll>0?window.scrollY/maxScroll:0;
-  progressFill.style.transform='scaleX('+Math.min(1,Math.max(0,amount))+')';
-}
-window.addEventListener('scroll',()=>{if(!progressQueued){progressQueued=true;requestAnimationFrame(updateScrollProgress)}},{passive:true});
-window.addEventListener('resize',updateScrollProgress);
-updateScrollProgress();
-
-/* Move the glass pill to the section currently in view. */
-const navLinks=[...nav.querySelectorAll('a[href^="#"]')],pill=nav.querySelector('.nav-liquid-pill');
-function setActiveSection(id){
-  const link=navLinks.find(a=>a.getAttribute('href')==='#'+id);
-  if(!link)return;
-  navLinks.forEach(a=>{const active=a===link;a.classList.toggle('is-active',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
-  if(pill && window.matchMedia('(min-width: 761px)').matches){
-    const navBox=nav.getBoundingClientRect(),linkBox=link.getBoundingClientRect();
-    pill.style.left=(linkBox.left-navBox.left-5)+'px';pill.style.width=(linkBox.width+10)+'px';pill.style.opacity='1';
-  }else if(pill){pill.style.opacity='0'}
-}
-let scrollTick=false;
-function updateActiveOnScroll(){
-  scrollTick=false;
-  const marker=window.innerHeight*.38;
-  let current='home';
-  document.querySelectorAll('main section[id]').forEach(section=>{if(section.getBoundingClientRect().top<=marker)current=section.id});
-  setActiveSection(current);
-}
-window.addEventListener('scroll',()=>{if(!scrollTick){scrollTick=true;requestAnimationFrame(updateActiveOnScroll)}},{passive:true});
-window.addEventListener('resize',updateActiveOnScroll);
-navLinks.forEach(link=>link.addEventListener('click',()=>setActiveSection(link.getAttribute('href').slice(1))));
-updateActiveOnScroll();
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 
 /* Persist the visitor's day/night choice */
 const themeToggle=document.getElementById('themeToggle');
-const themeIcon=document.getElementById('themeIcon');
 const themeLabel=themeToggle.querySelector('.theme-label');
 function applyTheme(theme){
   document.documentElement.setAttribute('data-theme',theme);
   const night=theme==='night';
-  themeIcon.textContent=night?'☀':'☾';
-  themeLabel.textContent=night?'Day':'Night';
+  themeLabel.textContent=night?'Light mode':'Dark mode';
   themeToggle.setAttribute('aria-label',night?'Switch to day mode':'Switch to night mode');
-  document.querySelector('meta[name="theme-color"]').content=night?'#202020':'#f5f5f5';
+  document.querySelector('meta[name="theme-color"]').content=night?'#202020':'#f4f4f2';
 }
 const savedTheme=localStorage.getItem('gx-web-studio-theme');
 applyTheme(savedTheme==='night'?'night':'day');
@@ -542,7 +326,7 @@ document.addEventListener('click',event=>{
     nav.classList.remove('open');
     menu.setAttribute('aria-expanded','false');
     menu.setAttribute('aria-label','Open navigation');
-    menu.textContent='☰';
+    
   }
 });
 document.addEventListener('keydown',event=>{
@@ -550,7 +334,7 @@ document.addEventListener('keydown',event=>{
     nav.classList.remove('open');
     menu.setAttribute('aria-expanded','false');
     menu.setAttribute('aria-label','Open navigation');
-    menu.textContent='☰';
+    
     menu.focus();
   }
 });
@@ -559,7 +343,7 @@ window.addEventListener('resize',()=>{
     nav.classList.remove('open');
     menu.setAttribute('aria-expanded','false');
     menu.setAttribute('aria-label','Open navigation');
-    menu.textContent='☰';
+    
   }
 });
 menu.addEventListener('click',()=>{
