@@ -27,6 +27,46 @@ html[data-theme="night"]{color-scheme:dark;--bg:#1d1d1d;--panel:#2c2c2c;--text:#
 html[data-theme="night"] body{background:var(--bg);color:var(--text)}html[data-theme="night"] header{background:rgba(40,40,40,.88);border-color:#555}html[data-theme="night"] .brand span,html[data-theme="night"] .kicker{color:#aaa}html[data-theme="night"] .back,html[data-theme="night"] .btn.secondary{background:#333;color:#eee;border-color:#555}html[data-theme="night"] .gradient{background:linear-gradient(100deg,#fff,#999);-webkit-background-clip:text;background-clip:text;color:transparent}html[data-theme="night"] .callout{background:#090909}html[data-theme="night"] .notice{background:#3b3525;border-color:#75633a;color:#eee0b5}
 @media(max-width:700px){.grid,.steps,.support-list{grid-template-columns:1fr}.hero{padding:70px 0 35px}h1{letter-spacing:-1.8px}.hero p{font-size:15px}section.content{padding:28px 0 40px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Consistent spacing across ownership information sections */
+.wrap{width:min(1080px,calc(100% - 40px))}
+header{gap:16px;padding:13px 18px}
+.hero{padding:clamp(64px,8vw,88px) 0 clamp(38px,5vw,56px)}
+h1{margin:16px auto 18px;line-height:1.08}
+.hero p{margin:0 auto 22px;line-height:1.7}
+.actions{gap:10px}
+section.content{padding:clamp(34px,4.8vw,52px) 0}
+.section-head{margin-bottom:22px}
+.section-head h2{margin:8px 0 10px;line-height:1.15}
+.section-head p{line-height:1.7}
+.grid{gap:16px;align-items:stretch}
+.card{min-width:0;padding:22px;display:flex;flex-direction:column;gap:0}
+.card h3{margin:0 0 8px;line-height:1.35}
+.card p{line-height:1.7}
+.card ul{margin:12px 0 0;gap:9px;line-height:1.65}
+.callout{margin-top:18px;padding:20px 22px;line-height:1.7}
+.callout p{margin:6px 0 0;line-height:1.7}
+.steps{gap:14px;align-items:stretch}
+.step{min-width:0;padding:19px}
+.step b{margin-bottom:7px;line-height:1.4}
+.step p{line-height:1.65}
+.support-list{gap:12px}
+.support-item{padding:16px;min-width:0}
+.support-item b{margin-bottom:4px;line-height:1.4}
+.support-item span{display:block;line-height:1.6}
+.notice{margin-top:18px;padding:17px 19px;line-height:1.7}
+footer{padding:24px 0}
+@media(max-width:700px){
+  .wrap{width:calc(100% - 32px)}
+  header{width:calc(100% - 24px);padding:11px 14px}
+  .hero{padding:62px 0 34px}
+  section.content{padding:32px 0 40px}
+  .section-head{margin-bottom:18px}
+  .grid,.steps,.support-list{grid-template-columns:1fr;gap:12px}
+  .card,.step,.support-item{padding:18px}
+  .callout{padding:18px}
+}
+
 </style>
 </head>
 <body>
