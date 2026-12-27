@@ -107,20 +107,7 @@ html[data-theme="night"] .cta-box{background:linear-gradient(130deg,#353535,#252
 html[data-theme="night"] footer{border-color:#484848}
 html[data-theme="night"] .scroll-progress{background:rgba(255,255,255,.08)}
 html[data-theme="night"] .scroll-progress span{background:linear-gradient(90deg,#777,#fff,#aaa)}
-html[data-theme="night"] .browser-card{background:rgba(43,43,43,.9);border-color:rgba(255,255,255,.2);box-shadow:0 32px 75px rgba(0,0,0,.5),0 8px 24px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.1)}
-html[data-theme="night"] .browser-bar{background:#292929;border-color:#444;color:#aaa}
-html[data-theme="night"] .browser-bar>b{color:#ddd}
-html[data-theme="night"] .mock-site{background:linear-gradient(145deg,#383838,#252525)}
-html[data-theme="night"] .mock-nav strong,html[data-theme="night"] .mock-title{color:#f1f1f1}
-html[data-theme="night"] .mock-nav strong span,html[data-theme="night"] .mock-hero small{color:#aaa}
-html[data-theme="night"] .mock-nav>div i,html[data-theme="night"] .mock-line,html[data-theme="night"] .mock-line:after{background:#555}
-html[data-theme="night"] .mock-nav button,html[data-theme="night"] .mock-button{background:#eee}
-html[data-theme="night"] .mock-cards>div{background:#333;border-color:#555}
-html[data-theme="night"] .mock-cards b{background:linear-gradient(135deg,#555,#777)}
-html[data-theme="night"] .mock-cards i{background:#666}
 html[data-theme="night"] .orbit{border-color:rgba(255,255,255,.2)}
-html[data-theme="night"] .float-chip{background:rgba(48,48,48,.88);border-color:#555;color:#eee;box-shadow:0 10px 28px rgba(0,0,0,.4)}
-html[data-theme="night"] .visual-spark{color:#ddd}
 html[data-theme="night"] .theme-toggle{background:#383838;border-color:#555;color:#f5f5f5}
 @media(max-width:760px){html[data-theme="night"] .nav{background:rgba(38,38,38,.96);border-color:#484848}html[data-theme="night"] .nav a.is-active{background:#484848;color:#fff}}
 @media(prefers-reduced-motion:reduce){.theme-toggle{transition:none}}
@@ -136,6 +123,10 @@ body{background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,syst
 .btn.secondary{background:transparent;color:var(--text);border-color:#999}.btn.secondary:hover{background:var(--panel2);color:var(--text);border-color:var(--text)}
 .theme-toggle{border-radius:7px;background:transparent;border-color:#aaa;box-shadow:none}.theme-toggle:hover{transform:none;box-shadow:none;background:var(--panel2)}
 .menu{border-radius:7px;font-size:20px}
+.menu-icon{display:grid;gap:5px;width:18px}
+.menu-icon i{display:block;height:2px;width:18px;background:currentColor;transition:transform .18s}
+.menu[aria-expanded="true"] .menu-icon i:first-child{transform:translateY(3.5px) rotate(45deg)}
+.menu[aria-expanded="true"] .menu-icon i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
 .hero{min-height:0;padding:clamp(110px,15vh,170px) 0 105px;background:none}.hero:before{display:none}
 .hero-layout{display:block;max-width:var(--max)}.hero-copy{max-width:850px}
 .hero-copy h1,.hero h1{max-width:850px;font-size:clamp(44px,7vw,82px);line-height:1.04;letter-spacing:-.055em;margin:0 0 24px}
@@ -191,7 +182,7 @@ html[data-theme="night"] .pricing-utility-links{border-color:var(--line)}
  .brand{font-size:14px;flex:1}
  .nav,.nav.open{position:absolute;top:100%;left:0;right:0;width:100%;display:none;flex-direction:column;align-items:stretch;gap:0;padding:10px 16px;background:var(--bg);border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:0 10px 18px rgba(0,0,0,.08)}
  .nav.open{display:flex}.nav a{min-height:44px;padding:10px 0;border-bottom:1px solid var(--line)}.nav a:last-child{border-bottom:0}
- .menu{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px}.nav-cta{display:none}
+ .menu{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px}.nav-cta{display:none}.theme-toggle{font-size:11px}
  .theme-toggle{height:40px;padding:8px 10px;white-space:nowrap}
  .hero{padding:92px 0 72px}.hero-copy h1,.hero h1{font-size:clamp(42px,11vw,64px);letter-spacing:-.055em}.hero p{font-size:16px}
  .hero-meta{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:35px}
@@ -210,7 +201,7 @@ html[data-theme="night"] .pricing-utility-links{border-color:var(--line)}
 <header class="topbar">
 <a class="brand" href="#home">GenXultra <b>Web Studio</b></a>
 <nav class="nav" id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#work">Our Work</a><a href="#pricing">Pricing</a><a href="#add-ons">Add-ons</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
-<button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to night mode" title="Switch theme"><span id="themeIcon" aria-hidden="true">☾</span><span class="theme-label">Night</span></button><a class="nav-cta" href="#pricing">Get Started ↗</a><button class="menu" id="menu" type="button" aria-label="Open navigation" aria-controls="nav" aria-expanded="false">☰</button>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to night mode" title="Switch theme"><span class="theme-label">Dark mode</span></button><a class="nav-cta" href="#pricing">Get Started ↗</a><button class="menu" id="menu" type="button" aria-label="Open navigation" aria-controls="nav" aria-expanded="false"><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
 </header>
 <main>
 <section class="hero" id="home"><div class="wrap hero-layout">
@@ -300,27 +291,25 @@ The client is responsible for providing accurate text, images, logos, business d
 </div>
 </div></section>
 <section class="section" id="process"><div class="wrap"><div class="section-head reveal"><h2>A simple path from idea<br>to <span class="gradient">launch.</span></h2><p>Good websites start with a clear plan. Here's how a typical project can move forward.</p></div>
-<ol class="process-list"><li class="process-item reveal"><h3>Tell us your idea</h3><p>Share what your website is for, who it should reach and what you want it to do.</p></li><article class="card step reveal"><div class="icon"></div><h3>Plan & design</h3><p>We agree on the pages, visual direction, content and project scope before building.</p></article><article class="card step reveal"><div class="icon"></div><h3>Build & launch</h3><p>We develop the website, review it together and prepare it for publishing.</p></article></ol></div></section>
+<ol class="process-list"><li class="process-item reveal"><h3>Tell us your idea</h3><p>Share what your website is for, who it should reach and what you want it to do.</p></li><li class="process-item reveal"><h3>Plan & design</h3><p>We agree on the pages, visual direction, content and project scope before building.</p></li><li class="process-item reveal"><h3>Build & launch</h3><p>We develop the website, review it together and prepare it for publishing.</p></li></ol></div></section>
 <section class="section" id="contact"><div class="wrap"><div class="cta-box reveal"><div class="contact-row"><div><h2>Let's make your idea<br><span class="gradient">real on the web.</span></h2><p class="muted">Tell us what you're imagining. Let's start with a conversation.</p></div><div class="actions"><a class="btn" href="https://wa.me/8801850553213" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a class="btn secondary" href="https://www.facebook.com/profile.php?id=61597832348002&amp;sk=directory_contact_info" target="_blank" rel="noopener noreferrer">Facebook ↗</a></div></div><div class="contact-note">Project details, pricing and timelines are discussed before any work begins.</div></div></div></section>
 </main>
 <footer><div class="wrap foot"><span>© <span id="year"></span> GenXultra Web Studio. Built with purpose.</span><span>Design · Develop · Deliver · <a href="/admin-dashboard" aria-label="Admin login">Admin</a></span></div></footer>
 <script>
 const menu=document.getElementById('menu'),nav=document.getElementById('nav');
-menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
+menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
 document.getElementById('year').textContent=new Date().getFullYear();
 
 /* Persist the visitor's day/night choice */
 const themeToggle=document.getElementById('themeToggle');
-const themeIcon=document.getElementById('themeIcon');
 const themeLabel=themeToggle.querySelector('.theme-label');
 function applyTheme(theme){
   document.documentElement.setAttribute('data-theme',theme);
   const night=theme==='night';
-  themeIcon.textContent=night?'☀':'☾';
-  themeLabel.textContent=night?'Day':'Night';
+  themeLabel.textContent=night?'Light mode':'Dark mode';
   themeToggle.setAttribute('aria-label',night?'Switch to day mode':'Switch to night mode');
-  document.querySelector('meta[name="theme-color"]').content=night?'#202020':'#f5f5f5';
+  document.querySelector('meta[name="theme-color"]').content=night?'#202020':'#f4f4f2';
 }
 const savedTheme=localStorage.getItem('gx-web-studio-theme');
 applyTheme(savedTheme==='night'?'night':'day');
@@ -337,7 +326,7 @@ document.addEventListener('click',event=>{
     nav.classList.remove('open');
     menu.setAttribute('aria-expanded','false');
     menu.setAttribute('aria-label','Open navigation');
-    menu.textContent='☰';
+    
   }
 });
 document.addEventListener('keydown',event=>{
@@ -345,7 +334,7 @@ document.addEventListener('keydown',event=>{
     nav.classList.remove('open');
     menu.setAttribute('aria-expanded','false');
     menu.setAttribute('aria-label','Open navigation');
-    menu.textContent='☰';
+    
     menu.focus();
   }
 });
@@ -354,7 +343,7 @@ window.addEventListener('resize',()=>{
     nav.classList.remove('open');
     menu.setAttribute('aria-expanded','false');
     menu.setAttribute('aria-label','Open navigation');
-    menu.textContent='☰';
+    
   }
 });
 menu.addEventListener('click',()=>{
