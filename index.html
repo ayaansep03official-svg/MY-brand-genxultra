@@ -589,16 +589,26 @@ section[id],.hero[id]{scroll-margin-top:105px}
 .hero-layout{perspective:1200px}
 .reveal{
   opacity:0;
-  transform:translate3d(0,18px,0);
-  transition:opacity .5s ease-out,transform .55s cubic-bezier(.16,1,.3,1);
-  backface-visibility:visible;
+  transform:translate3d(0,26px,0);
+  filter:blur(3px);
+  transition:
+    opacity .68s ease,
+    transform .78s cubic-bezier(.22,1,.36,1),
+    filter .68s ease;
+  transition-delay:var(--reveal-delay,0ms);
+  backface-visibility:hidden;
+  will-change:opacity,transform,filter;
 }
-.reveal.show{opacity:1;transform:translate3d(0,0,0)}
+.reveal.show{
+  opacity:1;
+  transform:translate3d(0,0,0);
+  filter:blur(0);
+}
 @media(max-width:760px){
-  .reveal{transform:translate3d(0,12px,0);transition-duration:.42s,.46s}
+  .reveal{transform:translate3d(0,18px,0);transition-duration:.58s,.66s,.58s}
 }
 @media(prefers-reduced-motion:reduce){
-  .reveal,.reveal.show{opacity:1;transform:none;transition:none}
+  .reveal,.reveal.show{opacity:1;transform:none;filter:none;transition:none;will-change:auto}
 }
 
 /* Book-inspired pricing selector: one plan steps forward while the others recede. */
@@ -901,8 +911,16 @@ updateActiveNavFromScroll();
 
 
 
-/* Smooth section reveals; no per-frame scroll transforms or competing transforms. */
+/* Reveal interface sections and key UI blocks as they enter the viewport. */
 (()=>{
+  const autoRevealSelectors=[
+    '.section-head','.feature-panel','.work-item','.pricing-card',
+    '.pricing-resource-box','.addon-card','.pricing-note',
+    '.process-item','.cta-box'
+  ];
+  document.querySelectorAll(autoRevealSelectors.join(',')).forEach(item=>{
+    item.classList.add('reveal');
+  });
   const revealItems=[...document.querySelectorAll('.reveal')];
   if(!('IntersectionObserver' in window)){
     revealItems.forEach(item=>item.classList.add('show'));
@@ -915,9 +933,13 @@ updateActiveNavFromScroll();
         revealObserver.unobserve(entry.target);
       }
     });
-  },{threshold:0.08,rootMargin:'0px 0px -3% 0px'});
-  revealItems.forEach(item=>revealObserver.observe(item));
-})();;
+  },{threshold:0.08,rootMargin:'0px 0px -5% 0px'});
+  revealItems.forEach((item,index)=>{
+    const siblingIndex=[...item.parentElement.children].indexOf(item);
+    item.style.setProperty('--reveal-delay',Math.min(siblingIndex,3)*85+'ms');
+    revealObserver.observe(item);
+  });
+})();
 
 /* Accessible book-style pricing plan selector. */
 (()=>{
