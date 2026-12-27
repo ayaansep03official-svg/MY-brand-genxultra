@@ -55,7 +55,7 @@ a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--m
 .pricing-card{position:relative;padding:30px 26px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(150deg,#ededed,#dedede);box-shadow:0 12px 30px rgba(0,0,0,.07);display:flex;flex-direction:column;transition:transform .25s,border-color .25s,box-shadow .25s}
 .pricing-card:hover{transform:translateY(-8px);border-color:#777;box-shadow:0 20px 45px rgba(0,0,0,.14)}
 .pricing-card.featured{border:2px solid #287bff;box-shadow:0 15px 38px rgba(40,123,255,.14)}
-/* Premium pack: restrained glass edge with a slow moving light sweep. */
+/* Premium pack: subtle glass border with a smooth, non-rotating light sweep. */
 .pricing-card.premium-pack{
   border:1px solid rgba(100,145,210,.42);
   background:linear-gradient(150deg,rgba(255,255,255,.76),rgba(224,231,240,.68));
@@ -64,27 +64,47 @@ a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--m
 .pricing-card.premium-pack::before{
   content:"";
   position:absolute;
-  inset:-1px;
+  inset:0;
   padding:1px;
   border-radius:inherit;
-  background:conic-gradient(from 0deg,transparent 0deg 245deg,rgba(110,165,255,.12) 275deg,rgba(255,255,255,.95) 295deg,rgba(105,165,255,.78) 310deg,transparent 340deg 360deg);
+  background:linear-gradient(110deg,
+    transparent 22%,
+    rgba(125,175,255,.10) 38%,
+    rgba(255,255,255,.95) 49%,
+    rgba(110,165,255,.65) 55%,
+    transparent 72%);
+  background-size:300% 300%;
+  background-position:100% 50%;
   -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
   -webkit-mask-composite:xor;
+  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
   mask-composite:exclude;
   pointer-events:none;
-  animation:premiumEdgeLight 7s linear infinite;
-  opacity:.82;
+  z-index:0;
+  opacity:.78;
+  animation:premiumEdgeSweep 5.5s ease-in-out infinite;
 }
-@keyframes premiumEdgeLight{to{transform:rotate(360deg)}}
+.pricing-card.premium-pack>*{position:relative;z-index:1}
+@keyframes premiumEdgeSweep{
+  0%,12%{background-position:100% 50%}
+  88%,100%{background-position:0% 50%}
+}
 html[data-theme="night"] .pricing-card.premium-pack{
   background:linear-gradient(150deg,rgba(58,68,82,.82),rgba(35,39,48,.88));
   border-color:rgba(135,175,235,.38);
 }
 html[data-theme="night"] .pricing-card.premium-pack::before{
-  background:conic-gradient(from 0deg,transparent 0deg 245deg,rgba(105,165,255,.12) 275deg,rgba(225,240,255,.9) 295deg,rgba(105,165,255,.85) 310deg,transparent 340deg 360deg);
+  background:linear-gradient(110deg,
+    transparent 22%,
+    rgba(105,165,255,.10) 38%,
+    rgba(225,240,255,.9) 49%,
+    rgba(105,165,255,.75) 55%,
+    transparent 72%);
+  background-size:300% 300%;
 }
-@media(prefers-reduced-motion:reduce){.pricing-card.premium-pack::before{animation:none;opacity:.35}}
-.pricing-card .plan-badge{position:absolute;top:17px;right:17px;padding:5px 9px;border-radius:99px;background:#287bff;color:#fff;font-size:10px;font-weight:850;letter-spacing:.7px}
+@media(prefers-reduced-motion:reduce){
+  .pricing-card.premium-pack::before{animation:none;opacity:.32;background-position:50% 50%}
+}.pricing-card .plan-badge{position:absolute;top:17px;right:17px;padding:5px 9px;border-radius:99px;background:#287bff;color:#fff;font-size:10px;font-weight:850;letter-spacing:.7px}
 .pricing-card h3{font-size:20px;margin:0 0 5px}.pricing-card .plan-for{font-size:13px;color:var(--muted);min-height:42px}
 .pricing-card .price{font-size:42px;line-height:1.15;font-weight:900;letter-spacing:-2px;margin:15px 0 20px}.pricing-card .price small{font-size:13px;font-weight:600;letter-spacing:0;color:var(--muted)}
 .pricing-features{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:11px;flex:1;font-size:13px}.pricing-features li:before{content:"✓";color:#287bff;font-weight:900;margin-right:10px}
