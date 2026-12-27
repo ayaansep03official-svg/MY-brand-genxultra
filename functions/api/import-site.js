@@ -49,8 +49,13 @@ export async function onRequest({ request, env }) {
     if (new TextEncoder().encode(html).length > 500000) {
       return json({ error: "The webpage is larger than the 500 KB import limit." }, 413);
     }
-    const title = html.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i)?.[1]
-      ?.replace(/<[^>]+>/g, " ").replace(/\\s+/g, " ").trim().slice(0, 80) || url.hostname;
+    const lowerHtml = html.toLowerCase();
+    const titleStart = lowerHtml.indexOf("<title");
+    const titleOpenEnd = titleStart >= 0 ? lowerHtml.indexOf(">", titleStart) : -1;
+    const titleEnd = titleOpenEnd >= 0 ? lowerHtml.indexOf("</title>", titleOpenEnd) : -1;
+    const title = titleEnd > titleOpenEnd
+      ? html.slice(titleOpenEnd + 1, titleEnd).replace(/<[^>]*>/g, " ").split(/\\s+/).filter(Boolean).join(" ").slice(0, 80)
+      : url.hostname;
     return json({ ok: true, url: url.href, html, title });
   } catch (error) {
     console.error("Website import failed:", error);
