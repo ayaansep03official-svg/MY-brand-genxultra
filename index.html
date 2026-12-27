@@ -323,6 +323,29 @@ html[data-theme="night"] .pricing-resource-actions .resource-primary{background:
 html[data-theme="night"] .pricing-resource-actions .resource-secondary{background:transparent;color:#f2f2f2;border-color:#888}
 @media(max-width:760px){.pricing-resource-box{grid-template-columns:1fr;padding:22px}.pricing-resource-actions{display:grid;grid-template-columns:1fr}.pricing-resource-actions .btn{width:100%}.pricing-resource-extra{grid-column:1}}
 
+
+/* Sliding day/night control */
+.theme-toggle{
+  width:62px;height:36px;min-width:62px;padding:3px;
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid #b8b8b2;border-radius:999px;
+  background:#e7e7df;color:#333;cursor:pointer;
+  transition:background-color .32s ease,border-color .32s ease;
+}
+.theme-toggle:hover{transform:none;box-shadow:none;background:#deded5}
+.theme-toggle:focus-visible{outline:3px solid #287bff;outline-offset:3px}
+.theme-track{position:relative;display:flex;align-items:center;justify-content:space-between;width:100%;height:100%;padding:0 6px}
+.theme-icon{position:relative;z-index:1;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:opacity .22s ease,transform .32s ease}
+.moon-icon{opacity:.48}
+.theme-thumb{position:absolute;z-index:0;top:1px;left:1px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2);transition:transform .42s cubic-bezier(.2,.8,.2,1),background-color .32s ease}
+html[data-theme="night"] .theme-toggle{background:#292f3b;border-color:#596579;color:#e9eef8}
+html[data-theme="night"] .theme-toggle:hover{background:#343d4d}
+html[data-theme="night"] .theme-thumb{transform:translateX(26px);background:#e9edf5}
+html[data-theme="night"] .sun-icon{opacity:.48}
+html[data-theme="night"] .moon-icon{opacity:1}
+@media(max-width:760px){.theme-toggle{width:62px;height:36px;min-width:62px;padding:3px}}
+@media(prefers-reduced-motion:reduce){.theme-toggle,.theme-icon,.theme-thumb{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -330,7 +353,7 @@ html[data-theme="night"] .pricing-resource-actions .resource-secondary{backgroun
 <header class="topbar">
 <a class="brand" href="#home">GenXultra <b>Web Studio</b></a>
 <nav class="nav" id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#work">Our Work</a><a href="#pricing">Pricing</a><a href="#add-ons">Add-ons</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
-<button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to night mode" title="Switch theme"><span class="theme-label">Dark mode</span></button><a class="nav-cta" href="#pricing">Get Started ↗</a><button class="menu" id="menu" type="button" aria-label="Open navigation" aria-controls="nav" aria-expanded="false"><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to night mode" aria-pressed="false" title="Switch theme"><span class="theme-track" aria-hidden="true"><svg class="theme-icon sun-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-icon moon-icon" viewBox="0 0 24 24"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.6 8.6 0 1 0 20.2 15.3Z"/></svg><span class="theme-thumb"></span></span></button><a class="nav-cta" href="#pricing">Get Started ↗</a><button class="menu" id="menu" type="button" aria-label="Open navigation" aria-controls="nav" aria-expanded="false"><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
 </header>
 <main>
 <section class="hero" id="home"><div class="wrap hero-layout">
@@ -455,12 +478,13 @@ document.getElementById('year').textContent=new Date().getFullYear();
 
 /* Persist the visitor's day/night choice */
 const themeToggle=document.getElementById('themeToggle');
-const themeLabel=themeToggle.querySelector('.theme-label');
+
 function applyTheme(theme){
   document.documentElement.setAttribute('data-theme',theme);
   const night=theme==='night';
-  themeLabel.textContent=night?'Light mode':'Dark mode';
+  themeToggle.setAttribute('aria-pressed',String(night));
   themeToggle.setAttribute('aria-label',night?'Switch to day mode':'Switch to night mode');
+  themeToggle.title=night?'Switch to day mode':'Switch to night mode';
   document.querySelector('meta[name="theme-color"]').content=night?'#202020':'#f4f4f2';
 }
 const savedTheme=localStorage.getItem('gx-web-studio-theme');
