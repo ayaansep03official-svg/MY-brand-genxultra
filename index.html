@@ -160,10 +160,14 @@ body{background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,syst
 .addon-card:hover{transform:none;border-color:#888;box-shadow:none}.addon-price{color:var(--text)}
 .cta-box{padding:40px 0;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;background:none}.contact-row{align-items:center}
 .reveal,.reveal.show{opacity:1;transform:none;filter:none;transition:none}
-.process-list{list-style:none;padding:0;margin:0;max-width:900px;counter-reset:process;display:grid}
-.process-item{counter-increment:process;display:grid;grid-template-columns:54px minmax(0,1fr);column-gap:20px;padding:22px 0;border-top:1px solid var(--line)}
-.process-item:last-child{border-bottom:1px solid var(--line)}.process-item:before{content:"0" counter(process);font-size:13px;color:var(--muted);font-weight:700;padding-top:4px}
-.process-item h3{margin:0 0 5px;font-size:18px}.process-item p{margin:0;color:var(--muted);font-size:14px}
+.process-list{list-style:none;padding:0;margin:0;max-width:none;counter-reset:process;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.process-item{counter-increment:process;display:block;min-width:0;padding:24px 22px;border:1px solid var(--line);border-radius:12px;background:var(--panel);transition:border-color .2s,background .2s}
+.process-item:hover{border-color:#999}
+.process-item:before{content:"STEP 0" counter(process);display:block;margin-bottom:20px;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.08em}
+.process-item h3{margin:0 0 9px;font-size:19px;letter-spacing:-.025em}.process-item p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+html[data-theme="night"] .process-item{background:var(--panel);border-color:var(--line)}
+html[data-theme="night"] .process-item:hover{border-color:#888}
+@media(max-width:760px){.process-list{grid-template-columns:1fr;gap:12px}.process-item{padding:22px}}
 html[data-theme="night"]{--bg:#202020;--panel:#292929;--panel2:#303030;--text:#f2f2f2;--muted:#c2c2c2;--line:#484848}
 html[data-theme="night"] .topbar{background:var(--bg);border-color:var(--line);box-shadow:none}
 html[data-theme="night"] .brand b,html[data-theme="night"] .nav,html[data-theme="night"] footer{color:var(--muted)}
@@ -439,7 +443,7 @@ The client is responsible for providing accurate text, images, logos, business d
 </div>
 </div></section>
 <section class="section" id="process"><div class="wrap"><div class="section-head reveal"><h2>A simple path from idea<br>to <span class="gradient">launch.</span></h2><p>Good websites start with a clear plan. Here's how a typical project can move forward.</p></div>
-<ol class="process-list"><li class="process-item reveal"><h3>Tell us your idea</h3><p>Share what your website is for, who it should reach and what you want it to do.</p></li><li class="process-item reveal"><h3>Plan & design</h3><p>We agree on the pages, visual direction, content and project scope before building.</p></li><li class="process-item reveal"><h3>Build & launch</h3><p>We develop the website, review it together and prepare it for publishing.</p></li></ol></div></section>
+<ol class="process-list"><li class="process-item reveal"><h3>Tell us your idea</h3><p>Share what your website is for, who it should reach and what you want it to do.</p></li><li class="process-item reveal"><h3>Plan &amp; design</h3><p>We agree on the pages, visual direction, content and project scope before building.</p></li><li class="process-item reveal"><h3>Build &amp; launch</h3><p>We develop the website, review it together and prepare it for publishing.</p></li></ol></div></section>
 <section class="section" id="contact"><div class="wrap"><div class="cta-box reveal"><div class="contact-row"><div><h2>Let's make your idea<br><span class="gradient">real on the web.</span></h2><p class="muted">Tell us what you're imagining. Let's start with a conversation.</p></div><div class="actions"><a class="btn secondary" href="https://www.facebook.com/profile.php?id=61597832348002&amp;sk=directory_contact_info" target="_blank" rel="noopener noreferrer">Facebook ↗</a></div></div><div class="contact-note">Project details, pricing and timelines are discussed before any work begins.</div></div></div></section>
 </main>
 <footer><div class="wrap foot"><span>© <span id="year"></span> GenXultra Web Studio. Built with purpose.</span><span>Design · Develop · Deliver · <a href="/admin-dashboard" aria-label="Admin login">Admin</a></span></div></footer>
