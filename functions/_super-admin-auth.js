@@ -90,18 +90,20 @@ export async function checkLoginRateLimit(request, env, email) {
   const retryAfter = Math.max(remaining(ipRow, ipDelay), remaining(accountRow, accountDelay));
   return { blocked: retryAfter > 0, retryAfter, ipKey, accountKey, ipRow, accountRow, now };
 }
-async function recordAttempt(env, scope, keyHash, row, now) {
-  const stillInWindow = row && Number(row.window_started_at) > now - RATE_WINDOW_SECONDS;
-  const attempts = stillInWindow ? Number(row.attempts) + 1 : 1;
-  const windowStarted = stillInWindow ? Number(row.window_started_at) : now;
+async function recordAttempt(env, scope, keyHash, now) {
+  // Increment inside SQLite so concurrent failures cannot overwrite a stale read.
   await env.SUPER_ADMIN_DB.prepare(
-    "INSERT INTO super_admin_login_throttles (scope,key_hash,attempts,window_started_at,last_attempt_at) VALUES (?,?,?,?,?) ON CONFLICT(scope,key_hash) DO UPDATE SET attempts=excluded.attempts,window_started_at=excluded.window_started_at,last_attempt_at=excluded.last_attempt_at"
-  ).bind(scope, keyHash, attempts, windowStarted, now).run();
+    "INSERT INTO super_admin_login_throttles (scope,key_hash,attempts,window_started_at,last_attempt_at) VALUES (?,?,1,?,?) " +
+    "ON CONFLICT(scope,key_hash) DO UPDATE SET " +
+    "attempts=CASE WHEN super_admin_login_throttles.window_started_at > ? THEN super_admin_login_throttles.attempts+1 ELSE 1 END, " +
+    "window_started_at=CASE WHEN super_admin_login_throttles.window_started_at > ? THEN super_admin_login_throttles.window_started_at ELSE excluded.window_started_at END, " +
+    "last_attempt_at=excluded.last_attempt_at"
+  ).bind(scope,keyHash,now,now,now-RATE_WINDOW_SECONDS,now-RATE_WINDOW_SECONDS).run();
 }
 export async function recordLoginFailure(env, state) {
   await Promise.all([
-    recordAttempt(env, "ip", state.ipKey, state.ipRow, state.now),
-    recordAttempt(env, "account", state.accountKey, state.accountRow, state.now)
+    recordAttempt(env, "ip", state.ipKey, state.now),
+    recordAttempt(env, "account", state.accountKey, state.now)
   ]);
 }
 export async function clearLoginFailures(env, state) {
@@ -156,9 +158,22 @@ async function totpAt(secret, timeStep) {
   const binary=((mac[offset]&127)<<24)|(mac[offset+1]<<16)|(mac[offset+2]<<8)|mac[offset+3];
   return String(binary%1000000).padStart(6,"0");
 }
-export async function verifyTotp(secret, code) {
-  if(typeof code!=="string" || !/^\d{6}$/.test(code)) return false;
+export async function verifyTotpStep(secret, code) {
+  if(typeof code!=="string" || !/^\d{6}$/.test(code)) return null;
   const step=Math.floor(Date.now()/30000);
-  for(let drift=-1;drift<=1;drift++) if(await totpAt(secret,step+drift)===code) return true;
-  return false;
+  for(let drift=-1;drift<=1;drift++) {
+    const matchedStep=step+drift;
+    if(matchedStep>=0 && await totpAt(secret,matchedStep)===code) return matchedStep;
+  }
+  return null;
+}
+export async function verifyTotp(secret, code) {
+  return (await verifyTotpStep(secret,code)) !== null;
+}
+export async function consumeTotpStep(db, adminId, matchedStep) {
+  if(!Number.isSafeInteger(matchedStep) || matchedStep<0) return false;
+  const result=await db.prepare(
+    "UPDATE super_admins SET last_totp_step=? WHERE id=? AND (last_totp_step IS NULL OR last_totp_step < ?)"
+  ).bind(matchedStep,adminId,matchedStep).run();
+  return Number(result.meta?.changes||0)===1;
 }
