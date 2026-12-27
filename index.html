@@ -276,6 +276,33 @@ html[data-theme="night"] .pricing-card.featured:hover{
   border-color:#8ecbff;
 }
 
+/* Subtle depth for the three pricing plans */
+.pricing-card{
+  box-shadow:0 8px 22px rgba(20,24,32,.08),0 2px 5px rgba(20,24,32,.04);
+  transition:border-color .18s,box-shadow .22s ease;
+}
+.pricing-card:hover{
+  box-shadow:0 16px 32px rgba(20,24,32,.14),0 4px 10px rgba(20,24,32,.06);
+}
+.pricing-card.featured{
+  box-shadow:0 10px 26px rgba(20,24,32,.10),0 3px 8px rgba(20,24,32,.05),0 0 0 1px rgba(142,203,255,.12);
+}
+.pricing-card.featured:hover{
+  box-shadow:0 17px 34px rgba(20,24,32,.15),0 5px 12px rgba(20,24,32,.07),0 0 0 1px rgba(142,203,255,.2);
+}
+html[data-theme="night"] .pricing-card{
+  box-shadow:0 10px 26px rgba(0,0,0,.28),0 3px 8px rgba(0,0,0,.18);
+}
+html[data-theme="night"] .pricing-card:hover{
+  box-shadow:0 17px 34px rgba(0,0,0,.4),0 5px 12px rgba(0,0,0,.24);
+}
+html[data-theme="night"] .pricing-card.featured{
+  box-shadow:0 11px 28px rgba(0,0,0,.32),0 3px 9px rgba(0,0,0,.2),0 0 0 1px rgba(142,203,255,.16);
+}
+html[data-theme="night"] .pricing-card.featured:hover{
+  box-shadow:0 18px 36px rgba(0,0,0,.44),0 5px 13px rgba(0,0,0,.26),0 0 0 1px rgba(142,203,255,.24);
+}
+
 </style>
 </head>
 <body>
