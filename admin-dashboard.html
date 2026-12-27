@@ -68,14 +68,7 @@
     </tbody></table></div>
   </section>
 
-  <section class="view" id="websites"><div class="card" style="margin-bottom:18px"><h2 style="margin-top:0">Build and customize websites</h2><p class="muted">Create website projects, edit their content and colors, and preview your changes in the visual builder.</p><a class="btn primary" href="/website-builder.html">Open Website Builder</a><div class="notice">Website projects save to your private workspace. Export creates a standalone HTML file; automatic hosting deployment is not connected yet.</div></div>
-    <div class="section-head"><h2>Websites</h2><button class="btn primary" onclick="addWebsite()">＋ Add Website</button></div>
-    <div class="table-wrap"><table><thead><tr><th>Project</th><th>Client</th><th>Platform</th><th>Status</th><th>Actions</th></tr></thead><tbody>
-    <tr><td><b>Cafe Demo</b><div class="muted">cafe-demo.pages.dev</div></td><td>Cafe Demo</td><td>Cloudflare Pages</td><td><span class="pill">Live</span></td><td class="actions"><button class="btn small" onclick="alert('Connect your website designer/repository in the next phase.')">Edit Design</button><button class="btn small" onclick="alert('Publishing integration will be connected in the next phase.')">Publish</button></td></tr>
-    <tr><td><b>Style Store</b><div class="muted">style-store.pages.dev</div></td><td>Style Store</td><td>Cloudflare Pages</td><td><span class="pill">Live</span></td><td class="actions"><button class="btn small" onclick="alert('Connect your website designer/repository in the next phase.')">Edit Design</button><button class="btn small" onclick="alert('Publishing integration will be connected in the next phase.')">Publish</button></td></tr>
-    <tr><td><b>Portfolio Client</b><div class="muted">Not published</div></td><td>Portfolio Client</td><td>Cloudflare Pages</td><td><span class="pill pending">Draft</span></td><td class="actions"><button class="btn small" onclick="alert('Connect your website designer/repository in the next phase.')">Edit Design</button><button class="btn small" onclick="alert('Publishing integration will be connected in the next phase.')">Publish</button></td></tr>
-    </tbody></table></div>
-  </section>
+  <section class="view" id="websites"><div class="card"><h2 style="margin-top:0">Your website projects</h2><p class="muted">Create a website, customize its content and colors, add or remove page sections, and preview desktop, tablet and mobile layouts.</p><a class="btn primary" href="/website-builder.html">＋ Open Website Builder</a><div class="notice">Your website projects are stored in your private workspace. Export downloads a standalone HTML file; direct hosting deployment is not connected yet.</div></div></section>
 
   <section class="view" id="requests">
     <div class="section-head"><h2>Client Requests</h2><span class="muted">Sample requests</span></div>
@@ -121,7 +114,7 @@ document.getElementById('logoutBtn').addEventListener('click',async()=>{
   }
 });
 function addClient(){const name=prompt('Client or business name?');if(!name)return;const type=prompt('Business type?','Business')||'Business';const row=document.createElement('tr');row.innerHTML='<td><div class="client"><span class="mini"></span></div></td><td></td><td>Not connected</td><td><span class="pill pending">New</span></td><td><button class="btn small">Manage</button></td>';row.querySelector('.client').append(document.createTextNode(name));row.querySelectorAll('td')[1].textContent=type;document.getElementById('clientRows').append(row);document.getElementById('clientCount').textContent=Number(document.getElementById('clientCount').textContent)+1;}
-function addWebsite(){const name=prompt('Website/project name?');if(!name)return;alert(name+' noted for this demo. Persistent website records will be added after database setup.');}
+function addWebsite(){location.href="/website-builder.html";}
 
 function renderDomainPrices(prices){
   const rows=document.getElementById('domainPriceRows');
