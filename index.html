@@ -303,6 +303,22 @@ html[data-theme="night"] .pricing-card.featured:hover{
   box-shadow:0 18px 36px rgba(0,0,0,.44),0 5px 13px rgba(0,0,0,.26),0 0 0 1px rgba(142,203,255,.24);
 }
 
+
+/* Pricing resource links: grouped actions directly beneath the plans */
+.pricing-resource-box{margin-top:28px;padding:25px 28px;border:1px solid var(--line);border-radius:14px;background:var(--panel);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px 28px;box-shadow:0 8px 24px rgba(0,0,0,.055)}
+.pricing-resource-copy h3{margin:0 0 5px;font-size:19px;letter-spacing:-.025em}
+.pricing-resource-copy p{margin:0;max-width:62ch;color:var(--muted);font-size:13px}
+.pricing-resource-actions{display:flex;flex-wrap:wrap;gap:10px}
+.pricing-resource-actions .btn{white-space:nowrap;min-height:42px}
+.pricing-resource-actions .resource-primary{background:#287bff;border-color:#287bff;color:#fff}
+.pricing-resource-actions .resource-primary:hover{background:#1768e8;border-color:#1768e8}
+.pricing-resource-extra{grid-column:1/-1;justify-self:start;color:var(--muted);font-size:12px;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+.pricing-resource-extra:hover{color:var(--text)}
+html[data-theme="night"] .pricing-resource-box{background:var(--panel);border-color:var(--line);box-shadow:0 10px 28px rgba(0,0,0,.22)}
+html[data-theme="night"] .pricing-resource-actions .resource-primary{background:#287bff;border-color:#287bff;color:#fff}
+html[data-theme="night"] .pricing-resource-actions .resource-secondary{background:transparent;color:#f2f2f2;border-color:#888}
+@media(max-width:760px){.pricing-resource-box{grid-template-columns:1fr;padding:22px}.pricing-resource-actions{display:grid;grid-template-columns:1fr}.pricing-resource-actions .btn{width:100%}.pricing-resource-extra{grid-column:1}}
+
 </style>
 </head>
 <body>
@@ -354,7 +370,17 @@ html[data-theme="night"] .pricing-card.featured:hover{
 <article class="pricing-card featured reveal"><span class="plan-badge">MOST POPULAR</span><h3>Business</h3><div class="plan-for">For growing businesses and brands</div><div class="price">৳2,500 <small>/ starting</small></div><ul class="pricing-features"><li>Premium UI design</li><li>Fully responsive layout</li><li>Unlimited color customization</li><li>Smooth animations</li><li>Contact form</li><li>Social media integration</li><li>SEO Support</li><li>Full support</li><li><strong>2 months free service</strong> after launch</li></ul><a class="example-btn" href="https://genxultra-business-example.pages.dev/" target="_blank" rel="noopener noreferrer">View Example ↗</a><a class="btn" href="#contact">Get Started ↗</a></article>
 <article class="pricing-card reveal"><h3>Premium</h3><div class="plan-for">For professional websites and advanced needs</div><div class="price">৳5,000 <small>/ starting</small></div><ul class="pricing-features"><li>Premium UI/UX design</li><li>Advanced animations</li><li>Unlimited color customization</li><li>Fully responsive layout</li><li>Advanced features</li><li>Contact form</li><li>Social media integration</li><li>SEO Support</li><li>Priority support</li><li><strong>4 months free service</strong> after launch</li></ul><a class="example-btn" href="https://genxultra-premium-example.pages.dev/" target="_blank" rel="noopener noreferrer">View Example ↗</a><a class="btn secondary" href="#contact">Get Started ↗</a></article>
 </div>
-<div class="pricing-utility-links"><a href="domain-plans.html">Explore domain options</a><a href="full-control.html">Read about full ownership</a><a href="#hosting-options">Compare hosting options</a></div><section class="section" id="hosting-options"><div class="wrap"><div class="section-head reveal"><h2>Choose your <span class="gradient">hosting option.</span></h2><p>Choose who owns and manages the hosting account for your website. We will explain the setup and any provider charges before launch.</p></div>
+<div class="pricing-resource-box reveal">
+  <div class="pricing-resource-copy">
+    <h3>Need a little more information?</h3>
+    <p>Explore domain choices and understand what full website ownership includes before choosing your plan.</p>
+  </div>
+  <div class="pricing-resource-actions">
+    <a class="btn resource-primary" href="domain-plans.html">Explore domain options <span aria-hidden="true">↗</span></a>
+    <a class="btn secondary resource-secondary" href="full-control.html">Read about full ownership <span aria-hidden="true">↗</span></a>
+  </div>
+  <a class="pricing-resource-extra" href="#hosting-options">Compare hosting options</a>
+</div><section class="section" id="hosting-options"><div class="wrap"><div class="section-head reveal"><h2>Choose your <span class="gradient">hosting option.</span></h2><p>Choose who owns and manages the hosting account for your website. We will explain the setup and any provider charges before launch.</p></div>
 <div class="addon-grid">
 <article class="addon-card reveal"><h3>Option 1 — Customer-Owned Hosting</h3><p class="addon-subtitle">Your account. Your control.</p><ul class="addon-list">
 <li><span class="addon-name">Hosting account</span><span class="addon-price">Customer-owned</span><span class="addon-detail">The customer creates and owns their Cloudflare or other hosting account.</span></li>
