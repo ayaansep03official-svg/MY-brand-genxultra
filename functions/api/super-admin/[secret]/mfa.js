@@ -1,4 +1,4 @@
-import { validPathSecret, json, sameOrigin, requireAdmin, generateTotpSecret, encryptTotpSecret, decryptTotpSecret, verifyTotp, verifyPassword, hashSessionToken } from "../../../_super-admin-auth.js";
+import { validPathSecret, json, sameOrigin, requireAdmin, generateTotpSecret, encryptTotpSecret, decryptTotpSecret, verifyTotpStep, consumeTotpStep, verifyPassword, hashSessionToken } from "../../../_super-admin-auth.js";
 
 function makeRecoveryCodes() {
   return Array.from({length:10}, () => {
@@ -37,7 +37,8 @@ export async function onRequestPost({request,env,params}) {
     const admin=await env.SUPER_ADMIN_DB.prepare("SELECT totp_secret_ciphertext,totp_enabled FROM super_admins WHERE id=?").bind(auth.session.admin_id).first();
     if(!admin?.totp_secret_ciphertext || admin.totp_enabled) return json({error:"Start MFA setup first."},409);
     let secret; try{secret=await decryptTotpSecret(admin.totp_secret_ciphertext,env)}catch{return json({error:"Unable to decrypt MFA setup. Check the configured encryption key."},503);}
-    if(!await verifyTotp(secret,body.code)) return json({error:"Invalid authenticator code. Try the current 6-digit code."},400);
+    const matchedStep=await verifyTotpStep(secret,body.code);
+    if(matchedStep===null || !await consumeTotpStep(env.SUPER_ADMIN_DB,auth.session.admin_id,matchedStep)) return json({error:"Invalid or already-used authenticator code. Wait for a new code and try again."},400);
     const codes=makeRecoveryCodes();
     const statements=[
       env.SUPER_ADMIN_DB.prepare("UPDATE super_admins SET totp_enabled=1 WHERE id=?").bind(auth.session.admin_id),
@@ -53,7 +54,8 @@ export async function onRequestPost({request,env,params}) {
     if(!admin?.totp_enabled) return json({error:"Enable two-factor authentication first."},409);
     if(typeof body.password!=="string" || body.password.length>1024 || !await verifyPassword(body.password,admin.password_salt,admin.password_hash)) return json({error:"Current password is incorrect."},401);
     let secret; try{secret=await decryptTotpSecret(admin.totp_secret_ciphertext,env)}catch{return json({error:"MFA verification is unavailable. Check the encryption configuration."},503);}
-    if(!await verifyTotp(secret,body.code)) return json({error:"Enter a valid current authenticator code."},401);
+    const matchedStep=await verifyTotpStep(secret,body.code);
+    if(matchedStep===null || !await consumeTotpStep(env.SUPER_ADMIN_DB,auth.session.admin_id,matchedStep)) return json({error:"Enter a new, unused authenticator code."},401);
     const codes=makeRecoveryCodes();
     await saveRecoveryCodes(env,auth.session.admin_id,codes);
     await logSecurityEvent(env,auth.session.admin_id,"security.mfa_recovery_codes_regenerated");
