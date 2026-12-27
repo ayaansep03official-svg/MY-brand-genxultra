@@ -390,6 +390,79 @@ html[data-theme="night"] .addon-list li{border-color:var(--line)}
  .addon-detail{grid-column:1}
 }
 
+
+/* Consistent page-wide spacing and responsive content rhythm */
+:root{
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;
+  --space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;
+}
+.wrap{width:min(var(--max),calc(100% - 40px));}
+.section{padding:clamp(56px,6.8vw,82px) 0}
+.section-head{margin-bottom:clamp(24px,3vw,36px)}
+.section-head h2{margin:0 0 12px}
+.section-head p{margin:0;line-height:1.7}
+.about-grid{gap:clamp(28px,5vw,64px)}
+.work-list{gap:0}
+.work-item{padding:clamp(18px,2.3vw,24px) 0}
+.pricing-grid{gap:16px}
+.pricing-card{min-width:0;padding:24px}
+.pricing-card h3{margin:0 0 7px}
+.pricing-card .plan-for{min-height:0;line-height:1.5}
+.pricing-card .price{margin:16px 0 18px;line-height:1.12}
+.pricing-features{gap:10px;margin-bottom:22px}
+.pricing-resource-box{margin-top:22px;gap:16px 24px}
+.addon-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+#hosting-options .addon-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#add-ons .addon-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.addon-card{display:flex;flex-direction:column;min-width:0;padding:22px}
+.addon-card h3{margin:0 0 6px;line-height:1.3;font-size:18px}
+.addon-subtitle{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.addon-list{margin-top:15px;width:100%}
+.addon-list li{grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:5px;padding:14px 0}
+.addon-name{line-height:1.45}
+.addon-price{max-width:180px;text-align:right;overflow-wrap:anywhere}
+.addon-detail{line-height:1.6}
+.pricing-note{margin-top:18px;padding:17px 0 0;line-height:1.7}
+.pricing-note ul{margin:10px 0 10px 20px;display:grid;gap:7px}
+.process-list{gap:14px}
+.process-item{padding:20px}
+.process-item:before{margin-bottom:12px}
+.process-item h3{margin-bottom:6px;line-height:1.35}
+.process-item p{line-height:1.65}
+#contact .cta-box{padding:clamp(26px,4.5vw,48px)}
+.contact-row{gap:22px}
+.contact-note{margin-top:16px;line-height:1.65}
+footer{padding:26px 0}
+@media(max-width:1020px){
+  #add-ons .addon-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+  .pricing-grid{grid-template-columns:1fr;max-width:600px}
+  .pricing-card{padding:24px}
+}
+@media(max-width:760px){
+  .wrap{width:calc(100% - 36px)}
+  .section{padding:56px 0}
+  .section-head{margin-bottom:24px}
+  #hosting-options .addon-grid,#add-ons .addon-grid,.addon-grid{grid-template-columns:1fr;max-width:620px}
+  .addon-card{padding:20px}
+  .addon-list{margin-top:12px}
+  .addon-list li{grid-template-columns:minmax(0,1fr) auto;row-gap:5px;padding:13px 0}
+  .addon-price{max-width:46%;font-size:12px}
+  .addon-detail{grid-column:1/-1}
+  .pricing-note{margin-top:16px;padding-top:15px}
+  .process-list{gap:10px}
+  .process-item{padding:18px}
+  #contact .cta-box{padding:26px 20px}
+}
+@media(max-width:520px){
+  .wrap{width:calc(100% - 32px)}
+  .addon-list li{grid-template-columns:1fr;row-gap:4px;padding:13px 0}
+  .addon-price{text-align:left;max-width:none}
+  .addon-detail{grid-column:1}
+  .pricing-resource-box{padding:20px}
+}
+
 </style>
 </head>
 <body>
@@ -451,7 +524,7 @@ html[data-theme="night"] .addon-list li{border-color:var(--line)}
     <a class="btn secondary resource-secondary" href="full-control.html">Read about full ownership <span aria-hidden="true">↗</span></a>
   </div>
   <a class="pricing-resource-extra" href="#hosting-options">Compare hosting options</a>
-</div><section class="section" id="hosting-options"><div class="wrap"><div class="section-head reveal"><h2>Choose your <span class="gradient">hosting option.</span></h2><p>Choose who owns and manages the hosting account for your website. We will explain the setup and any provider charges before launch.</p></div>
+</div></div></section><section class="section" id="hosting-options"><div class="wrap"><div class="section-head reveal"><h2>Choose your <span class="gradient">hosting option.</span></h2><p>Choose who owns and manages the hosting account for your website. We will explain the setup and any provider charges before launch.</p></div>
 <div class="addon-grid">
 <article class="addon-card reveal"><h3>Option 1 — Customer-Owned Hosting</h3><p class="addon-subtitle">Your account. Your control.</p><ul class="addon-list">
 <li><span class="addon-name">Hosting account</span><span class="addon-price">Customer-owned</span><span class="addon-detail">The customer creates and owns their Cloudflare or other hosting account.</span></li>
@@ -491,7 +564,6 @@ html[data-theme="night"] .addon-list li{border-color:var(--line)}
 </ul></article>
 </div>
 <div class="pricing-note reveal"><strong>Add-on Notes:</strong> Add-on prices are starting prices where indicated. Extra Page pricing covers page setup only; design, content entry and additional functionality are charged separately. We will confirm the exact scope and any additional costs with you before starting. Features already included in your selected package will not be charged again as add-ons. Third-party paid services, if required, are billed separately with your approval.</div>
-</div></section>
 <div class="pricing-note reveal"><strong>Important Package Information:</strong> Regular Starter, Business and Premium packages include 1, 2 and 4 months of free post-launch service respectively. After that period, choose a Hosting &amp; Maintenance option below. Monthly fees depend on the selected hosting arrangement; new features or major changes may cost extra. <strong>Full Ownership is optional:</strong> If you choose the Full Ownership handover after selecting your website package and add-ons, the regular free-service period and ৳300/month service arrangement will not apply. Full Ownership includes no ongoing free maintenance or support. A limited 15-day bug warranty for issues caused by GenXultra's original work within the agreed scope will apply; further support is available for additional charges. <strong>Domain &amp; Hosting:</strong> Customers can choose Customer-Owned Hosting or GenXultra Managed Hosting from the Hosting Options section. Custom domain registration and renewal are charged separately at the provider's actual price. Any paid hosting or usage upgrade is quoted separately and requires customer approval.</div>
 <div class="pricing-note reveal"><strong>Hosting &amp; Usage Policy:</strong> Website hosting, bandwidth, requests and other resource usage are subject to the limits and policies of the selected hosting provider and plan. If a website exceeds included limits or requires additional resources, a paid upgrade or extra charges may be necessary. We will inform the client and obtain approval before making any paid upgrade or incurring additional hosting costs. Actual limits and charges depend on the provider and the selected plan.</div>
 
