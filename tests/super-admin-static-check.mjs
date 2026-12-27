@@ -102,8 +102,15 @@ async function currentTotp(secret) {
 }
 const totpSecret = auth.generateTotpSecret();
 assert.match(totpSecret, /^[A-Z2-7]{32}$/);
-assert.equal(await auth.verifyTotp(totpSecret, await currentTotp(totpSecret)), true);
+const validCode=await currentTotp(totpSecret);
+assert.equal(await auth.verifyTotp(totpSecret, validCode), true);
 assert.equal(await auth.verifyTotp(totpSecret, "not-a-code"), false);
+const matchedStep=await auth.verifyTotpStep(totpSecret, validCode);
+assert.equal(Number.isSafeInteger(matchedStep), true);
+let storedStep=null;
+const fakeDb={prepare(sql){return {bind(step,id,guard){return {async run(){if(storedStep===null||storedStep<guard){storedStep=step;return {meta:{changes:1}};}return {meta:{changes:0}};}};}};}};
+assert.equal(await auth.consumeTotpStep(fakeDb,"admin-test",matchedStep),true);
+assert.equal(await auth.consumeTotpStep(fakeDb,"admin-test",matchedStep),false,"A TOTP step must not be accepted twice");
 const encryptionEnv = { SUPER_ADMIN_TOTP_ENCRYPTION_KEY: "test-only-encryption-key-that-is-long-enough" };
 const encryptedTotp = await auth.encryptTotpSecret(totpSecret, encryptionEnv);
 assert.equal(await auth.decryptTotpSecret(encryptedTotp, encryptionEnv), totpSecret);
