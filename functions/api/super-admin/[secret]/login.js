@@ -1,4 +1,4 @@
-import { validPathSecret, json, sameOrigin, hashPassword, verifyPassword, createAdminSession, checkLoginRateLimit, recordLoginFailure, clearLoginFailures, decryptTotpSecret, verifyTotp, hashSessionToken } from "../../../_super-admin-auth.js";
+import { validPathSecret, json, sameOrigin, hashPassword, verifyPassword, createAdminSession, checkLoginRateLimit, recordLoginFailure, clearLoginFailures, decryptTotpSecret, verifyTotpStep, consumeTotpStep, hashSessionToken } from "../../../_super-admin-auth.js";
 
 export async function onRequestPost({ request, env, params }) {
   if (!validPathSecret(params, env)) return json({ error: "Not found." }, 404);
@@ -49,7 +49,11 @@ export async function onRequestPost({ request, env, params }) {
     try { secret = await decryptTotpSecret(admin.totp_secret_ciphertext, env); }
     catch { return json({ error: "MFA verification is unavailable. Check the encryption configuration." }, 503); }
     const submittedCode=typeof body.totp_code==="string"?body.totp_code.trim():"";
-    let secondFactorValid=await verifyTotp(secret,submittedCode);
+    const matchedTotpStep=await verifyTotpStep(secret,submittedCode);
+    let secondFactorValid=false;
+    if(matchedTotpStep!==null) {
+      secondFactorValid=await consumeTotpStep(env.SUPER_ADMIN_DB,admin.id,matchedTotpStep);
+    }
     let usedRecoveryCode=false;
     if(!secondFactorValid && /^[A-Fa-f0-9]{8}(?:-[A-Fa-f0-9]{8}){3}$/.test(submittedCode)){
       const normalized=submittedCode.replaceAll("-","").toUpperCase();
