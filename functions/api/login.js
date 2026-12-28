@@ -31,9 +31,11 @@ export async function onRequestPost({ request, env }) {
 
   const attemptState = await getLoginAttemptState(request, env);
   if (attemptState.locked) {
+    const headers = { "Retry-After": "900" };
+    if (attemptState.deviceCookie) headers["Set-Cookie"] = attemptState.deviceCookie;
     return jsonResponse({
       error: "Too many incorrect attempts. Login is temporarily locked. Please try again in 15 minutes."
-    }, 429, { "Retry-After": "900" });
+    }, 429, headers);
   }
 
   let body;
@@ -47,13 +49,19 @@ export async function onRequestPost({ request, env }) {
   if (!valid) {
     const failure = await recordFailedLoginAttempt(request, env, attemptState);
     const remaining = Math.max(0, (failure.serverSide ? 5 : 3) - failure.count);
-    const headers = failure.cookie ? { "Set-Cookie": failure.cookie } : {};
+    const headers = {};
+    if (failure.cookie) headers["Set-Cookie"] = failure.cookie;
+    if (failure.deviceCookie) headers["Set-Cookie"] = headers["Set-Cookie"]
+      ? [headers["Set-Cookie"], failure.deviceCookie]
+      : failure.deviceCookie;
+    if (failure.locked) headers["Retry-After"] = "900";
+
     return jsonResponse({
       error: failure.locked
         ? "Too many incorrect attempts. Login is temporarily locked for 15 minutes."
         : `Incorrect password. ${remaining} attempt(s) remaining.`,
       attemptsRemaining: remaining
-    }, failure.locked ? 429 : 401, failure.locked ? { ...headers, "Retry-After": "900" } : headers);
+    }, failure.locked ? 429 : 401, headers);
   }
 
   const headers = new Headers({
@@ -63,6 +71,7 @@ export async function onRequestPost({ request, env }) {
   headers.append("Set-Cookie", await createSessionCookie(env));
   const clearedCookie = await clearLoginAttemptState(request, env, attemptState);
   if (clearedCookie) headers.append("Set-Cookie", clearedCookie);
+  if (attemptState.deviceCookie) headers.append("Set-Cookie", attemptState.deviceCookie);
   return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
 }
 
