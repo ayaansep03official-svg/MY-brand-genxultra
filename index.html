@@ -445,6 +445,11 @@ html[data-theme="night"] .addon-list li{border-color:var(--line)}
  .addon-list li{grid-template-columns:1fr;row-gap:4px;padding:14px 0}
  .addon-price{text-align:left;max-width:none;color:var(--text)}
  .addon-detail{grid-column:1}
+ /* Prevent large headings from being clipped on narrow mobile screens. */
+ h1,h2,h3{max-width:100%;overflow-wrap:break-word}
+ .hero-copy h1,.hero h1{font-size:clamp(38px,10vw,52px);line-height:1.04;letter-spacing:-.045em}
+ .hero-copy,.hero-layout,.section-head{min-width:0;max-width:100%}
+ .hero-visual{max-width:100%;overflow:hidden}
 }
 
 
