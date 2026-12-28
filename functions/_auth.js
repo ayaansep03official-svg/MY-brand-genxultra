@@ -2,7 +2,8 @@ const COOKIE_NAME = "__Host-gxws_admin";
 const ATTEMPT_COOKIE_NAME = "__Host-gxws_attempts";
 const SESSION_SECONDS = 8 * 60 * 60;
 const ATTEMPT_WINDOW_SECONDS = 15 * 60;
-const MAX_LOGIN_ATTEMPTS = 3;
+const MAX_LOGIN_ATTEMPTS = 5;
+const COOKIE_FALLBACK_ATTEMPTS = 3;
 
 function bytesToBase64Url(bytes) {
   let binary = "";
@@ -47,7 +48,7 @@ export async function hasValidSession(request, env) {
 
   const expiresText = value.slice(0, separator);
   const suppliedSignature = value.slice(separator + 1);
-  if (!/^\d+$/.test(expiresText) || !suppliedSignature) return false;
+  if (!/^\\d+$/.test(expiresText) || !suppliedSignature) return false;
 
   const expires = Number(expiresText);
   const now = Math.floor(Date.now() / 1000);
@@ -69,31 +70,76 @@ function readCookie(request, name) {
   return item ? item.slice(name.length + 1) : "";
 }
 
+async function getRateLimitKey(request) {
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip));
+  const hash = bytesToBase64Url(new Uint8Array(digest));
+  return `admin-login:${hash}`;
+}
+
 export async function getLoginAttemptState(request, env) {
+  // Preferred: server-side per-IP counter in Cloudflare KV.
+  if (env.LOGIN_RATE_LIMITS) {
+    const key = await getRateLimitKey(request);
+    const record = await env.LOGIN_RATE_LIMITS.get(key, "json");
+    const count = Number(record?.count) || 0;
+    const until = Number(record?.until) || 0;
+    const now = Math.floor(Date.now() / 1000);
+    if (until <= now) return { count: 0, locked: false, serverSide: true, key };
+    return { count, locked: count >= MAX_LOGIN_ATTEMPTS, until, serverSide: true, key };
+  }
+
+  // Temporary compatibility fallback until the KV binding is configured.
   const value = readCookie(request, ATTEMPT_COOKIE_NAME);
-  if (!value || !env.WEBSTUDIO_ADMIN_PASSWORD) return { count: 0, locked: false };
+  if (!value || !env.WEBSTUDIO_ADMIN_PASSWORD) return { count: 0, locked: false, serverSide: false };
   const parts = value.split(".");
-  if (parts.length !== 3) return { count: 0, locked: false };
+  if (parts.length !== 3) return { count: 0, locked: false, serverSide: false };
   const [countText, untilText, suppliedSignature] = parts;
   const count = Number(countText);
   const until = Number(untilText);
   const now = Math.floor(Date.now() / 1000);
-  if (!Number.isInteger(count) || count < 1 || count > MAX_LOGIN_ATTEMPTS || !Number.isSafeInteger(until) || !suppliedSignature) {
-    return { count: 0, locked: false };
+  if (!Number.isInteger(count) || count < 1 || count > COOKIE_FALLBACK_ATTEMPTS || !Number.isSafeInteger(until) || !suppliedSignature) {
+    return { count: 0, locked: false, serverSide: false };
   }
-  if (until <= now) return { count: 0, locked: false };
+  if (until <= now) return { count: 0, locked: false, serverSide: false };
   const payload = `login-attempts:${count}:${until}`;
   try {
     const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.WEBSTUDIO_ADMIN_PASSWORD), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
     const valid = await crypto.subtle.verify("HMAC", key, base64UrlToBytes(suppliedSignature), new TextEncoder().encode(payload));
-    return valid ? { count, locked: count >= MAX_LOGIN_ATTEMPTS, until } : { count: 0, locked: false };
+    return valid ? { count, locked: count >= COOKIE_FALLBACK_ATTEMPTS, until, serverSide: false } : { count: 0, locked: false, serverSide: false };
   } catch {
-    return { count: 0, locked: false };
+    return { count: 0, locked: false, serverSide: false };
   }
 }
 
+export async function recordFailedLoginAttempt(request, env, attemptState) {
+  if (attemptState.serverSide && env.LOGIN_RATE_LIMITS) {
+    const count = attemptState.count + 1;
+    const until = Math.floor(Date.now() / 1000) + ATTEMPT_WINDOW_SECONDS;
+    await env.LOGIN_RATE_LIMITS.put(attemptState.key, JSON.stringify({ count, until }), {
+      expirationTtl: ATTEMPT_WINDOW_SECONDS
+    });
+    return { count, locked: count >= MAX_LOGIN_ATTEMPTS, serverSide: true };
+  }
+  const count = Math.min(COOKIE_FALLBACK_ATTEMPTS, attemptState.count + 1);
+  return {
+    count,
+    locked: count >= COOKIE_FALLBACK_ATTEMPTS,
+    serverSide: false,
+    cookie: await createFailedAttemptCookie(env, attemptState.count)
+  };
+}
+
+export async function clearLoginAttemptState(request, env, attemptState) {
+  if (attemptState.serverSide && env.LOGIN_RATE_LIMITS) {
+    await env.LOGIN_RATE_LIMITS.delete(attemptState.key);
+    return null;
+  }
+  return clearLoginAttemptCookie();
+}
+
 export async function createFailedAttemptCookie(env, previousCount) {
-  const count = Math.min(MAX_LOGIN_ATTEMPTS, previousCount + 1);
+  const count = Math.min(COOKIE_FALLBACK_ATTEMPTS, previousCount + 1);
   const until = Math.floor(Date.now() / 1000) + ATTEMPT_WINDOW_SECONDS;
   const payload = `login-attempts:${count}:${until}`;
   const signed = await signature(env.WEBSTUDIO_ADMIN_PASSWORD, payload);
