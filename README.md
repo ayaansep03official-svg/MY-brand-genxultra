@@ -1,6 +1,6 @@
-# GenXultra Web Studio
+# GenXovise Web Studio
 
-A responsive, single-page website for the GenXultra Web Studio brand.
+A responsive, single-page website for the GenXovise Web Studio brand.
 
 ## Features
 - Dark charcoal and neon-red visual identity
