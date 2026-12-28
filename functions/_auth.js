@@ -5,6 +5,7 @@ const SESSION_SECONDS = 8 * 60 * 60;
 const ATTEMPT_WINDOW_SECONDS = 15 * 60;
 const DEVICE_COOKIE_SECONDS = 365 * 24 * 60 * 60;
 const MAX_LOGIN_ATTEMPTS = 5;
+const FAILED_ATTEMPT_DELAY_SECONDS = 7;
 const COOKIE_FALLBACK_ATTEMPTS = 3;
 
 function bytesToBase64Url(bytes) {
@@ -123,11 +124,14 @@ export async function getLoginAttemptState(request, env) {
     const record = await env.LOGIN_RATE_LIMITS.get(key, "json");
     const count = Number(record?.count) || 0;
     const until = Number(record?.until) || 0;
+    const nextAttemptAt = Number(record?.nextAttemptAt) || 0;
     const now = Math.floor(Date.now() / 1000);
+    const active = until > now;
     return {
-      count: until > now ? count : 0,
-      locked: until > now && count >= MAX_LOGIN_ATTEMPTS,
+      count: active ? count : 0,
+      locked: active && count >= MAX_LOGIN_ATTEMPTS,
       until,
+      cooldownSeconds: active && count < MAX_LOGIN_ATTEMPTS && nextAttemptAt > now ? nextAttemptAt - now : 0,
       serverSide: true,
       key,
       deviceCookie: device.setCookie
@@ -156,11 +160,14 @@ export async function getLoginAttemptState(request, env) {
 export async function recordFailedLoginAttempt(request, env, attemptState) {
   if (attemptState.serverSide && env.LOGIN_RATE_LIMITS) {
     const count = attemptState.count + 1;
-    const until = Math.floor(Date.now() / 1000) + ATTEMPT_WINDOW_SECONDS;
-    await env.LOGIN_RATE_LIMITS.put(attemptState.key, JSON.stringify({ count, until }), {
+    const now = Math.floor(Date.now() / 1000);
+    const locked = count >= MAX_LOGIN_ATTEMPTS;
+    const until = now + ATTEMPT_WINDOW_SECONDS;
+    const nextAttemptAt = locked ? 0 : now + FAILED_ATTEMPT_DELAY_SECONDS;
+    await env.LOGIN_RATE_LIMITS.put(attemptState.key, JSON.stringify({ count, until, nextAttemptAt }), {
       expirationTtl: ATTEMPT_WINDOW_SECONDS
     });
-    return { count, locked: count >= MAX_LOGIN_ATTEMPTS, serverSide: true, deviceCookie: attemptState.deviceCookie };
+    return { count, locked, cooldownSeconds: locked ? 0 : FAILED_ATTEMPT_DELAY_SECONDS, serverSide: true, deviceCookie: attemptState.deviceCookie };
   }
 
   const count = Math.min(COOKIE_FALLBACK_ATTEMPTS, attemptState.count + 1);
