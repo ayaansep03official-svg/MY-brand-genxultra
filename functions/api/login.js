@@ -31,11 +31,14 @@ export async function onRequestPost({ request, env }) {
   }
 
   const attemptState = await getLoginAttemptState(request, env);
-  if (attemptState.locked) {
-    const headers = { "Retry-After": "900" };
+  if (attemptState.locked || attemptState.cooldownSeconds > 0) {
+    const retryAfter = attemptState.locked ? 900 : attemptState.cooldownSeconds;
+    const headers = { "Retry-After": String(retryAfter) };
     if (attemptState.deviceCookie) headers["Set-Cookie"] = attemptState.deviceCookie;
     return jsonResponse({
-      error: "Too many incorrect attempts. Login is temporarily locked. Please try again in 15 minutes."
+      error: attemptState.locked
+        ? "Too many incorrect attempts. Login is temporarily locked. Please try again in 15 minutes."
+        : "Please wait " + retryAfter + " seconds before trying again."
     }, 429, headers);
   }
 
@@ -60,8 +63,9 @@ export async function onRequestPost({ request, env }) {
     return jsonResponse({
       error: failure.locked
         ? "Too many incorrect attempts. Login is temporarily locked for 15 minutes."
-        : `Incorrect password. ${remaining} attempt(s) remaining.`,
-      attemptsRemaining: remaining
+        : "Incorrect password. " + remaining + " attempt(s) remaining. Please wait 7 seconds before trying again.",
+      attemptsRemaining: remaining,
+      retryAfter: failure.locked ? 900 : 7
     }, failure.locked ? 429 : 401, headers);
   }
 
