@@ -7,14 +7,15 @@ import {
 } from "../_auth.js";
 
 function jsonResponse(data, status, extraHeaders = {}) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: {
-      "Content-Type": "application/json",
-      "Cache-Control": "no-store",
-      ...extraHeaders
-    }
+  const headers = new Headers({
+    "Content-Type": "application/json",
+    "Cache-Control": "no-store"
   });
+  for (const [name, value] of Object.entries(extraHeaders)) {
+    if (Array.isArray(value)) value.forEach(item => headers.append(name, item));
+    else headers.set(name, value);
+  }
+  return new Response(JSON.stringify(data), { status, headers });
 }
 
 export async function onRequestPost({ request, env }) {
