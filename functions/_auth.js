@@ -1,7 +1,9 @@
 const COOKIE_NAME = "__Host-gxws_admin";
 const ATTEMPT_COOKIE_NAME = "__Host-gxws_attempts";
+const DEVICE_COOKIE_NAME = "__Host-gxws_device";
 const SESSION_SECONDS = 8 * 60 * 60;
 const ATTEMPT_WINDOW_SECONDS = 15 * 60;
+const DEVICE_COOKIE_SECONDS = 365 * 24 * 60 * 60;
 const MAX_LOGIN_ATTEMPTS = 5;
 const COOKIE_FALLBACK_ATTEMPTS = 3;
 
@@ -30,6 +32,21 @@ async function signature(secret, message) {
   return bytesToBase64Url(new Uint8Array(signed));
 }
 
+async function verifySignature(secret, message, supplied) {
+  try {
+    const key = await crypto.subtle.importKey(
+      "raw",
+      new TextEncoder().encode(secret),
+      { name: "HMAC", hash: "SHA-256" },
+      false,
+      ["verify"]
+    );
+    return await crypto.subtle.verify("HMAC", key, base64UrlToBytes(supplied), new TextEncoder().encode(message));
+  } catch {
+    return false;
+  }
+}
+
 export async function createSessionCookie(env) {
   const expires = Math.floor(Date.now() / 1000) + SESSION_SECONDS;
   const payload = `genxultra-web-studio-admin:${expires}`;
@@ -48,20 +65,17 @@ export async function hasValidSession(request, env) {
 
   const expiresText = value.slice(0, separator);
   const suppliedSignature = value.slice(separator + 1);
-  if (!/^\\d+$/.test(expiresText) || !suppliedSignature) return false;
+  if (!/^\d+$/.test(expiresText) || !suppliedSignature) return false;
 
   const expires = Number(expiresText);
   const now = Math.floor(Date.now() / 1000);
   if (!Number.isSafeInteger(expires) || expires <= now || expires > now + SESSION_SECONDS + 60) return false;
 
-  const payload = `genxultra-web-studio-admin:${expires}`;
-  try {
-    const supplied = base64UrlToBytes(suppliedSignature);
-    const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.WEBSTUDIO_ADMIN_PASSWORD), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
-    return await crypto.subtle.verify("HMAC", key, supplied, new TextEncoder().encode(payload));
-  } catch {
-    return false;
-  }
+  return verifySignature(
+    env.WEBSTUDIO_ADMIN_PASSWORD,
+    `genxultra-web-studio-admin:${expires}`,
+    suppliedSignature
+  );
 }
 
 function readCookie(request, name) {
@@ -70,46 +84,73 @@ function readCookie(request, name) {
   return item ? item.slice(name.length + 1) : "";
 }
 
-async function getRateLimitKey(request) {
+async function getDeviceIdentity(request, env) {
+  const value = readCookie(request, DEVICE_COOKIE_NAME);
+  if (value && env.WEBSTUDIO_ADMIN_PASSWORD) {
+    const [token, suppliedSignature] = value.split(".");
+    if (token && suppliedSignature && await verifySignature(
+      env.WEBSTUDIO_ADMIN_PASSWORD,
+      `admin-device:${token}`,
+      suppliedSignature
+    )) {
+      return { token, setCookie: null };
+    }
+  }
+
+  const bytes = crypto.getRandomValues(new Uint8Array(24));
+  const token = bytesToBase64Url(bytes);
+  const signed = await signature(env.WEBSTUDIO_ADMIN_PASSWORD, `admin-device:${token}`);
+  return {
+    token,
+    setCookie: `${DEVICE_COOKIE_NAME}=${token}.${signed}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${DEVICE_COOKIE_SECONDS}`
+  };
+}
+
+async function getRateLimitKey(request, deviceToken) {
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip));
-  const hash = bytesToBase64Url(new Uint8Array(digest));
-  return `admin-login:${hash}`;
+  const digest = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(`${ip}|device:${deviceToken}`)
+  );
+  return `admin-login:${bytesToBase64Url(new Uint8Array(digest))}`;
 }
 
 export async function getLoginAttemptState(request, env) {
-  // Preferred: server-side per-IP counter in Cloudflare KV.
+  const device = await getDeviceIdentity(request, env);
+
   if (env.LOGIN_RATE_LIMITS) {
-    const key = await getRateLimitKey(request);
+    const key = await getRateLimitKey(request, device.token);
     const record = await env.LOGIN_RATE_LIMITS.get(key, "json");
     const count = Number(record?.count) || 0;
     const until = Number(record?.until) || 0;
     const now = Math.floor(Date.now() / 1000);
-    if (until <= now) return { count: 0, locked: false, serverSide: true, key };
-    return { count, locked: count >= MAX_LOGIN_ATTEMPTS, until, serverSide: true, key };
+    return {
+      count: until > now ? count : 0,
+      locked: until > now && count >= MAX_LOGIN_ATTEMPTS,
+      until,
+      serverSide: true,
+      key,
+      deviceCookie: device.setCookie
+    };
   }
 
-  // Temporary compatibility fallback until the KV binding is configured.
   const value = readCookie(request, ATTEMPT_COOKIE_NAME);
-  if (!value || !env.WEBSTUDIO_ADMIN_PASSWORD) return { count: 0, locked: false, serverSide: false };
+  if (!value || !env.WEBSTUDIO_ADMIN_PASSWORD) {
+    return { count: 0, locked: false, serverSide: false, deviceCookie: device.setCookie };
+  }
   const parts = value.split(".");
-  if (parts.length !== 3) return { count: 0, locked: false, serverSide: false };
+  if (parts.length !== 3) return { count: 0, locked: false, serverSide: false, deviceCookie: device.setCookie };
   const [countText, untilText, suppliedSignature] = parts;
   const count = Number(countText);
   const until = Number(untilText);
   const now = Math.floor(Date.now() / 1000);
-  if (!Number.isInteger(count) || count < 1 || count > COOKIE_FALLBACK_ATTEMPTS || !Number.isSafeInteger(until) || !suppliedSignature) {
-    return { count: 0, locked: false, serverSide: false };
+  if (!Number.isInteger(count) || count < 1 || count > COOKIE_FALLBACK_ATTEMPTS || !Number.isSafeInteger(until) || !suppliedSignature || until <= now) {
+    return { count: 0, locked: false, serverSide: false, deviceCookie: device.setCookie };
   }
-  if (until <= now) return { count: 0, locked: false, serverSide: false };
-  const payload = `login-attempts:${count}:${until}`;
-  try {
-    const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.WEBSTUDIO_ADMIN_PASSWORD), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
-    const valid = await crypto.subtle.verify("HMAC", key, base64UrlToBytes(suppliedSignature), new TextEncoder().encode(payload));
-    return valid ? { count, locked: count >= COOKIE_FALLBACK_ATTEMPTS, until, serverSide: false } : { count: 0, locked: false, serverSide: false };
-  } catch {
-    return { count: 0, locked: false, serverSide: false };
-  }
+  const valid = await verifySignature(env.WEBSTUDIO_ADMIN_PASSWORD, `login-attempts:${count}:${until}`, suppliedSignature);
+  return valid
+    ? { count, locked: count >= COOKIE_FALLBACK_ATTEMPTS, until, serverSide: false, deviceCookie: device.setCookie }
+    : { count: 0, locked: false, serverSide: false, deviceCookie: device.setCookie };
 }
 
 export async function recordFailedLoginAttempt(request, env, attemptState) {
@@ -119,14 +160,16 @@ export async function recordFailedLoginAttempt(request, env, attemptState) {
     await env.LOGIN_RATE_LIMITS.put(attemptState.key, JSON.stringify({ count, until }), {
       expirationTtl: ATTEMPT_WINDOW_SECONDS
     });
-    return { count, locked: count >= MAX_LOGIN_ATTEMPTS, serverSide: true };
+    return { count, locked: count >= MAX_LOGIN_ATTEMPTS, serverSide: true, deviceCookie: attemptState.deviceCookie };
   }
+
   const count = Math.min(COOKIE_FALLBACK_ATTEMPTS, attemptState.count + 1);
   return {
     count,
     locked: count >= COOKIE_FALLBACK_ATTEMPTS,
     serverSide: false,
-    cookie: await createFailedAttemptCookie(env, attemptState.count)
+    cookie: await createFailedAttemptCookie(env, attemptState.count),
+    deviceCookie: attemptState.deviceCookie
   };
 }
 
@@ -138,11 +181,10 @@ export async function clearLoginAttemptState(request, env, attemptState) {
   return clearLoginAttemptCookie();
 }
 
-export async function createFailedAttemptCookie(env, previousCount) {
+async function createFailedAttemptCookie(env, previousCount) {
   const count = Math.min(COOKIE_FALLBACK_ATTEMPTS, previousCount + 1);
   const until = Math.floor(Date.now() / 1000) + ATTEMPT_WINDOW_SECONDS;
-  const payload = `login-attempts:${count}:${until}`;
-  const signed = await signature(env.WEBSTUDIO_ADMIN_PASSWORD, payload);
+  const signed = await signature(env.WEBSTUDIO_ADMIN_PASSWORD, `login-attempts:${count}:${until}`);
   return `${ATTEMPT_COOKIE_NAME}=${count}.${until}.${signed}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${ATTEMPT_WINDOW_SECONDS}`;
 }
 
