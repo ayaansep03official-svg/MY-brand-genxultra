@@ -2,8 +2,8 @@ import {
   createSessionCookie,
   passwordMatches,
   getLoginAttemptState,
-  createFailedAttemptCookie,
-  clearLoginAttemptCookie
+  recordFailedLoginAttempt,
+  clearLoginAttemptState
 } from "../_auth.js";
 
 function jsonResponse(data, status, extraHeaders = {}) {
@@ -32,8 +32,8 @@ export async function onRequestPost({ request, env }) {
   const attemptState = await getLoginAttemptState(request, env);
   if (attemptState.locked) {
     return jsonResponse({
-      error: "Too many incorrect attempts. Login is locked for 15 minutes."
-    }, 429);
+      error: "Too many incorrect attempts. Login is temporarily locked. Please try again in 15 minutes."
+    }, 429, { "Retry-After": "900" });
   }
 
   let body;
@@ -45,16 +45,15 @@ export async function onRequestPost({ request, env }) {
 
   const valid = await passwordMatches(body?.password, env.WEBSTUDIO_ADMIN_PASSWORD);
   if (!valid) {
-    const count = attemptState.count + 1;
-    const locked = count >= 3;
+    const failure = await recordFailedLoginAttempt(request, env, attemptState);
+    const remaining = Math.max(0, (failure.serverSide ? 5 : 3) - failure.count);
+    const headers = failure.cookie ? { "Set-Cookie": failure.cookie } : {};
     return jsonResponse({
-      error: locked
-        ? "Three incorrect attempts. Login is locked for 15 minutes."
-        : `Incorrect password. ${3 - count} attempt(s) remaining.`,
-      attemptsRemaining: Math.max(0, 3 - count)
-    }, locked ? 429 : 401, {
-      "Set-Cookie": await createFailedAttemptCookie(env, attemptState.count)
-    });
+      error: failure.locked
+        ? "Too many incorrect attempts. Login is temporarily locked for 15 minutes."
+        : `Incorrect password. ${remaining} attempt(s) remaining.`,
+      attemptsRemaining: remaining
+    }, failure.locked ? 429 : 401, failure.locked ? { ...headers, "Retry-After": "900" } : headers);
   }
 
   const headers = new Headers({
@@ -62,7 +61,8 @@ export async function onRequestPost({ request, env }) {
     "Cache-Control": "no-store"
   });
   headers.append("Set-Cookie", await createSessionCookie(env));
-  headers.append("Set-Cookie", clearLoginAttemptCookie());
+  const clearedCookie = await clearLoginAttemptState(request, env, attemptState);
+  if (clearedCookie) headers.append("Set-Cookie", clearedCookie);
   return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
 }
 
