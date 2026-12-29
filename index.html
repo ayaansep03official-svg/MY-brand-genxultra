@@ -805,7 +805,7 @@ html[data-theme="night"] .pricing-selector-actions button{background:#303030;col
 
 
 /* Desktop-only hero parallax: the preview artwork drifts at a different rate from the page. */
-@media(min-width:1025px) and (prefers-reduced-motion:no-preference){
+@media(min-width:761px) and (prefers-reduced-motion:no-preference){
   .hero-visual .browser-card{
     translate:0 var(--gx-parallax-card,0px);
   }
@@ -816,7 +816,7 @@ html[data-theme="night"] .pricing-selector-actions button{background:#303030;col
     translate:0 calc(var(--gx-parallax-orbit,0px) * -.72);
   }
   .hero-visual .float-chip{
-    transform:translate3d(0,var(--gx-parallax-chip,0px),0);
+    translate:0 var(--gx-parallax-chip,0px);
   }
   .hero-visual .visual-spark{
     translate:0 calc(var(--gx-parallax-chip,0px) * -.65);
@@ -2919,14 +2919,16 @@ updateActiveNavFromScroll();
 /* Desktop hero parallax: move artwork layers at restrained, different scroll rates. */
 (()=>{
   const visual=document.querySelector('.hero-visual');
-  if(!visual||!window.matchMedia('(min-width: 1025px) and (prefers-reduced-motion: no-preference)').matches)return;
+  if(!visual||!window.matchMedia('(min-width: 761px) and (prefers-reduced-motion: no-preference)').matches)return;
   let frame=0;
   let lastY=-1;
   const update=()=>{
     frame=0;
     const rect=visual.getBoundingClientRect();
     if(rect.bottom<0||rect.top>window.innerHeight){return;}
-    const travel=Math.max(-72,Math.min(72,(window.scrollY)*.11));
+    const viewportCenter=window.innerHeight*.52;
+    const visualCenter=rect.top+rect.height*.5;
+    const travel=Math.max(-72,Math.min(72,(viewportCenter-visualCenter)*.16));
     if(Math.abs(travel-lastY)<.15)return;
     lastY=travel;
     visual.style.setProperty('--gx-parallax-card',(travel*.72).toFixed(2)+'px');
