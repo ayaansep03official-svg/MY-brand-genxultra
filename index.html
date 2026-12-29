@@ -1806,6 +1806,31 @@ html[data-theme="night"] .whatsapp-btn{
 
 /* Keep the GenXovise site header square on every screen size and theme. */
 .topbar{border-radius:0!important}
+
+/* Edge-to-edge GenXovise header: flush to viewport with a consistent height. */
+.topbar{
+  position:fixed!important;
+  top:0!important;
+  left:0!important;
+  right:0!important;
+  transform:none!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  min-height:68px;
+  box-sizing:border-box;
+  border-radius:0!important;
+  padding:12px clamp(16px,3vw,40px)!important;
+}
+@media(max-width:760px){
+  .topbar{
+    top:0!important;
+    width:100%!important;
+    min-height:60px;
+    padding:8px 14px!important;
+    border-radius:0!important;
+  }
+}
 </style>
 
 <style>
