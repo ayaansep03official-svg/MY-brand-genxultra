@@ -13,6 +13,9 @@
 <meta name="twitter:description" content="Modern, responsive and affordable website design and development for businesses, brands, creators and individuals.">
 <meta name="google-site-verification" content="EYTlU76_6Ua8y5_p0WdjxdmpgAqZjiJC-SX4zIWZhmA" />
 <title>GenXovise Web Studio | Professional Website Design &amp; Development</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#d6d6d6;--panel:#e7e7e7;--panel2:#d0d0d0;--text:#111;--muted:#555;--accent:#171717;--line:#c3c3c3;--max:1160px}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}
@@ -885,6 +888,60 @@ html[data-theme="night"] .pricing-selector-actions button{background:#303030;col
     box-shadow:0 12px 30px rgba(0,0,0,.07)!important;
   }
 }
+
+/* GenXovise typography refinement: clear roles, consistent rhythm, responsive reading. */
+:root{
+  --font-body:"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-display:"Space Grotesk","DM Sans",ui-sans-serif,system-ui,sans-serif;
+}
+body{font-family:var(--font-body);font-size:16px;line-height:1.65;font-weight:400;letter-spacing:-.008em}
+.brand,.hero h1,.section h2,.feature-panel .big,.card h3,.work-item h3,
+.pricing-card h3,.domain-cta h3,.ownership-cta h3,.process-item h3{
+  font-family:var(--font-display);
+  font-optical-sizing:auto;
+}
+.brand{font-size:17px;font-weight:700;letter-spacing:-.045em}
+.nav{font-size:13px;font-weight:600;letter-spacing:-.01em}
+.hero-copy h1,.hero h1{
+  font-size:clamp(3.35rem,7.8vw,6.35rem);
+  line-height:.99;
+  letter-spacing:-.072em;
+  font-weight:700;
+  text-wrap:balance;
+}
+.hero p{font-size:clamp(1rem,1.35vw,1.125rem);line-height:1.72;letter-spacing:-.012em;max-width:65ch}
+.hero-meta{font-size:12px;line-height:1.45;letter-spacing:.015em}
+.hero-meta strong{font-family:var(--font-display);font-size:18px;font-weight:600;letter-spacing:-.035em}
+.section h2{font-size:clamp(2.1rem,4.5vw,3.35rem);line-height:1.08;letter-spacing:-.06em;font-weight:700;text-wrap:balance}
+.section-head p,.muted{font-size:16px;line-height:1.72;max-width:68ch;text-wrap:pretty}
+.kicker,.project-tag,.pricing-card .plan-badge,.mini-package-grid .mini-package-label{
+  font-size:11px;line-height:1.35;letter-spacing:.075em;font-weight:700
+}
+.card h3,.work-item h3,.process-item h3{font-size:20px;line-height:1.25;letter-spacing:-.035em;font-weight:650}
+.card p,.work-item p,.process-item p{font-size:14px;line-height:1.7;letter-spacing:0}
+.feature-panel .big{font-size:clamp(2.6rem,5vw,3.5rem);line-height:1.04;letter-spacing:-.07em;font-weight:700}
+.pricing-card h3{font-size:21px;line-height:1.2;letter-spacing:-.04em;font-weight:650}
+.pricing-card .plan-for{font-size:13px;line-height:1.55}
+.pricing-card .price{font-family:var(--font-display);font-size:clamp(2.25rem,3.3vw,2.65rem);line-height:1.08;letter-spacing:-.065em;font-weight:700;font-variant-numeric:tabular-nums}
+.pricing-features{font-size:13px;line-height:1.55}
+.btn,.nav-cta,.theme-toggle{font-family:var(--font-body);font-size:13px;font-weight:700;letter-spacing:-.01em}
+.domain-cta h3,.ownership-cta h3{font-size:clamp(1.35rem,2.4vw,1.8rem);line-height:1.2;letter-spacing:-.045em}
+.domain-cta p,.ownership-cta p,.contact-note{font-size:14px;line-height:1.7}
+footer{font-size:12px;line-height:1.6;letter-spacing:.01em}
+html[data-theme="night"] body{font-family:var(--font-body)}
+@media(max-width:760px){
+  body{font-size:15.5px;line-height:1.65}
+  .brand{font-size:15px}
+  .hero-copy h1,.hero h1{font-size:clamp(3rem,11.8vw,4.65rem);line-height:1.02;letter-spacing:-.065em}
+  .hero p{font-size:16px;line-height:1.68}
+  .section h2{font-size:clamp(2rem,8.4vw,2.75rem);line-height:1.1;letter-spacing:-.055em}
+  .section-head p,.muted{font-size:15px;line-height:1.7}
+  .pricing-card .price{font-size:2.45rem}
+}
+@media(max-width:380px){
+  .hero-copy h1,.hero h1{font-size:clamp(2.75rem,11.5vw,3.2rem)}
+}
+
 </style>
 </head>
 <body>
