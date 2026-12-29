@@ -1449,7 +1449,9 @@ html[data-theme="night"] .feature-list span:after{border-color:#c6d6ed}
   html[data-theme="night"] .gx-liquid-card:hover{border-color:rgba(157,181,218,.42)}
 }
 @media(hover:none){
-  .gx-liquid-card:after{display:none}
+  /* Touch devices get a brief liquid-light response when a card is tapped. */
+  .gx-liquid-card:after{display:block;opacity:0;transition:opacity .16s ease}
+  .gx-liquid-card.gx-touch-active:after{opacity:1}
 }
 
 /* Theme transitions: keep the existing glass roller and its synchronized labels/icons intact. */
@@ -1756,6 +1758,31 @@ html[data-theme="night"] .whatsapp-btn{
 }
 
 </style>
+
+<style>
+/* Keep the full hero headline inside narrow mobile screens. */
+@media(max-width:760px){
+  .hero-copy .headline-reveal,
+  .hero .headline-reveal{
+    display:block;
+    width:100%;
+    max-width:100%;
+    box-sizing:border-box;
+    margin-left:0;
+  }
+  .hero-copy h1,
+  .hero h1{
+    width:100%;
+    max-width:100%;
+    font-size:clamp(2.1rem,8.8vw,3.25rem);
+    line-height:1.06;
+    letter-spacing:-.055em;
+    overflow-wrap:normal;
+    word-break:normal;
+  }
+}
+</style>
+
 </head>
 <body>
 
@@ -2260,6 +2287,17 @@ updateActiveNavFromScroll();
       const rect=card.getBoundingClientRect();
       card.style.setProperty('--gx-spot-x',(event.clientX-rect.left)+'px');
       card.style.setProperty('--gx-spot-y',(event.clientY-rect.top)+'px');
+    },{passive:true});
+    card.addEventListener('pointerdown',event=>{
+      if(event.pointerType==='mouse')return;
+      const rect=card.getBoundingClientRect();
+      card.style.setProperty('--gx-spot-x',(event.clientX-rect.left)+'px');
+      card.style.setProperty('--gx-spot-y',(event.clientY-rect.top)+'px');
+      card.classList.remove('gx-touch-active');
+      void card.offsetWidth;
+      card.classList.add('gx-touch-active');
+      window.clearTimeout(card._gxTouchTimer);
+      card._gxTouchTimer=window.setTimeout(()=>card.classList.remove('gx-touch-active'),720);
     },{passive:true});
   });
 })();
