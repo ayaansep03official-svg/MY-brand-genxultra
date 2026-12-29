@@ -2157,13 +2157,22 @@ html[data-theme="night"] .managed-hosting-chevron{background:var(--panel-2);colo
 html[data-theme="night"] .managed-hosting-important{background:rgba(255,255,255,.045);color:var(--muted)}
 
 
-/* Dark-mode hero artwork: reveal the user's moonlit landscape only in night mode. */
-.hero-night-art{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;border-radius:24px;box-shadow:0 28px 70px rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.12)}
-.hero-night-art::selection{background:transparent}
-html[data-theme="night"] .hero-night-art{display:block}
-html[data-theme="night"] .hero-visual::after{content:"";position:absolute;inset:0;z-index:1;border-radius:24px;background:linear-gradient(90deg,rgba(8,10,16,.16),transparent 48%,rgba(8,10,16,.12)),linear-gradient(0deg,rgba(8,10,16,.22),transparent 35%);pointer-events:none}
-html[data-theme="night"] .hero-visual .browser-card,html[data-theme="night"] .hero-visual .orbit,html[data-theme="night"] .hero-visual .float-chip,html[data-theme="night"] .hero-visual .visual-spark{display:none}
-@media(max-width:760px){.hero-night-art{border-radius:18px;object-position:center 48%}html[data-theme="night"] .hero-visual::after{border-radius:18px}}
+/* Dark-mode hero background artwork: keep the existing animated preview layered above it. */
+html[data-theme="night"] .hero-visual{
+  background-image:linear-gradient(180deg,rgba(5,8,14,.12),rgba(5,8,14,.28)),url("/6bc15a70d27c6d80baa0d00e3d308908.jpg");
+  background-size:cover;
+  background-position:center 48%;
+  background-repeat:no-repeat;
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:24px;
+  box-shadow:0 28px 70px rgba(0,0,0,.32);
+}
+html[data-theme="night"] .hero-visual .browser-card{z-index:2}
+html[data-theme="night"] .hero-visual .orbit{z-index:1;border-color:rgba(255,255,255,.32)}
+html[data-theme="night"] .hero-visual .float-chip{z-index:3}
+@media(max-width:760px){
+  html[data-theme="night"] .hero-visual{border-radius:18px;background-position:center 48%}
+}
 </style>
 
 </head>
@@ -2184,7 +2193,6 @@ html[data-theme="night"] .hero-visual .browser-card,html[data-theme="night"] .he
 <div class="hero-meta reveal"><div><strong>Mobile-ready</strong>Layouts for every screen</div><div><strong>Clear scope</strong>Agreed before work begins</div><div><strong>Ongoing care</strong>Support options after launch</div></div>
 </div>
 <div class="hero-visual" aria-label="Hero visual: a moonlit mountain landscape in dark mode and an animated website preview in light mode">
-<img class="hero-night-art" src="/6bc15a70d27c6d80baa0d00e3d308908.jpg" alt="A full moon illuminating a dramatic mountain valley and reflective river at night" loading="eager" fetchpriority="high">
 <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
 <div class="float-chip chip-top">Creative design</div>
 <div class="browser-card">
