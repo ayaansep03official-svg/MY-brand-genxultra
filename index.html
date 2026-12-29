@@ -56,21 +56,18 @@ a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--m
 /* Two focused, entry-level website options. */
 .mini-package-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:30px 0 26px}
 
-.bundle-selector-controls{margin-top:34px}
-.bundle-book-grid{grid-template-columns:repeat(3,minmax(0,1fr));perspective:1500px;align-items:stretch;isolation:isolate;position:relative;min-height:520px}
-.bundle-book-grid .pricing-card{grid-row:1;grid-column:auto;width:100%;min-width:0;justify-self:stretch;transform-style:preserve-3d;backface-visibility:hidden;will-change:transform,opacity;transition:transform .48s cubic-bezier(.22,1,.36,1),opacity .35s ease,filter .35s ease,box-shadow .48s ease,border-color .5s ease;cursor:pointer}
-.bundle-book-grid .pricing-card.is-selected{z-index:3;transform:translate3d(0,-13px,0) scale(1.025);opacity:1;filter:none;box-shadow:0 25px 58px rgba(0,0,0,.17)}
-.bundle-book-grid .pricing-card.is-book-left,.bundle-book-grid .pricing-card.is-book-right{z-index:1;transform:translate3d(0,0,0) scale(.985);opacity:.9;filter:saturate(.9)}
-.bundle-book-grid .pricing-card.is-selected:hover{transform:translate3d(0,-17px,0) scale(1.035)}
-.bundle-book-grid .pricing-card.is-book-left:hover,.bundle-book-grid .pricing-card.is-book-right:hover{transform:translate3d(0,-3px,0) scale(1)}
+.bundle-selector-controls{display:none;margin-top:24px}
+.bundle-book-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch;min-height:0;position:relative}
+.bundle-book-grid .pricing-card{width:100%;min-width:0;justify-self:stretch;grid-row:auto;grid-column:auto;opacity:1;visibility:visible;pointer-events:auto;transform:none!important;filter:none;animation:none!important;transition:none!important;cursor:default}
+.bundle-book-grid .pricing-card:hover,.bundle-book-grid .pricing-card.is-selected:hover{transform:none!important;filter:none;box-shadow:0 12px 30px rgba(0,0,0,.07)}
+.bundle-book-grid .pricing-card.is-selected,.bundle-book-grid .pricing-card.is-book-left,.bundle-book-grid .pricing-card.is-book-right{z-index:auto;transform:none!important;opacity:1;filter:none;box-shadow:0 12px 30px rgba(0,0,0,.07)}
 .bundle-book-grid .bundle-featured{border:2px solid #287bff;background:linear-gradient(150deg,rgba(235,243,255,.95),rgba(215,229,250,.88))}
 html[data-theme="night"] .bundle-book-grid .bundle-featured{background:linear-gradient(150deg,#303d52,#252d3a);border-color:#5795ef}
 @media(max-width:760px){
-.bundle-book-grid{grid-template-columns:1fr;max-width:560px;margin-inline:auto;perspective:none;min-height:0}
-.bundle-book-grid .pricing-card{grid-column:1!important;grid-row:1;width:100%;justify-self:stretch;opacity:0;visibility:hidden;pointer-events:none;transform:translate3d(0,12px,0) scale(.99)!important;transition:opacity .28s ease,transform .42s cubic-bezier(.16,1,.3,1),visibility 0s linear .42s;will-change:auto}
-.bundle-book-grid .pricing-card.is-selected{display:flex;opacity:1;visibility:visible;pointer-events:auto;transform:translate3d(0,-4px,0) scale(1)!important;transition:opacity .34s ease,transform .46s cubic-bezier(.16,1,.3,1),visibility 0s}
-.bundle-book-grid .pricing-card.is-selected:hover{transform:translate3d(0,-6px,0) scale(1)!important}
-.bundle-selector-controls{max-width:560px;margin-inline:auto;margin-bottom:14px}
+.bundle-selector-controls{display:flex;max-width:560px;margin:24px auto 14px;align-items:center;justify-content:space-between}
+.bundle-book-grid{grid-template-columns:1fr;max-width:560px;margin-inline:auto;min-height:0}
+.bundle-book-grid .pricing-card{grid-column:1!important;grid-row:1;width:100%;justify-self:stretch;display:none}
+.bundle-book-grid .pricing-card.is-selected{display:flex}
 }
 
 .mini-package-grid .pricing-card{min-width:0}
@@ -907,7 +904,7 @@ html[data-theme="night"] .pricing-selector-actions button{background:#303030;col
 <div class="pricing-selector-actions"><button type="button" id="bundlePrev" aria-label="Previous entry-level package">‹</button><button type="button" id="bundleNext" aria-label="Next entry-level package">›</button></div>
 </div>
 <div class="pricing-grid bundle-book-grid" aria-label="Portfolio, landing and bundle packages">
-<article class="pricing-card mini-package-card reveal" tabindex="-1">
+<article class="pricing-card mini-package-card" tabindex="-1">
 <span class="mini-package-label">Portfolio website</span><h3>Portfolio Starter</h3>
 <div class="plan-for">A simple online showcase for your skills and selected work.</div>
 <div class="price">৳300 <small>/ starting</small></div>
@@ -921,7 +918,7 @@ html[data-theme="night"] .pricing-selector-actions button{background:#303030;col
 <ul class="pricing-features"><li>One-page landing website</li><li>Hero section with a clear call to action</li><li>About or service overview</li><li>Key features or benefits section</li><li>Contact information and social links</li><li>Mobile-responsive layout</li><li>Basic visual styling and animations</li></ul>
 <p class="mini-package-note">Best for a small business, service or new project.</p><a class="btn secondary" href="#contact">Get Started ↗</a>
 </article>
-<article class="pricing-card mini-package-card bundle-featured reveal" tabindex="-1">
+<article class="pricing-card mini-package-card bundle-featured" tabindex="-1">
 <span class="plan-badge">BUNDLE OFFER</span><span class="mini-package-label">Best combined value</span><h3>Landing + Portfolio</h3>
 <div class="plan-for">A combined one-page website with a landing introduction and portfolio showcase.</div>
 <div class="price">৳500 <small>/ starting</small></div>
@@ -1220,8 +1217,12 @@ updateActiveNavFromScroll();
   const prev=document.getElementById('bundlePrev');
   const next=document.getElementById('bundleNext');
   if(cards.length!==3||!status||!prev||!next)return;
+  // Keep the visual and mobile-navigation order consistent: Portfolio, Bundle, Landing.
+  const orderedCards=[cards[0],cards[2],cards[1]];
+  orderedCards.forEach(card=>grid.appendChild(card));
+  cards.splice(0,cards.length,...orderedCards);
   const names=cards.map(card=>card.querySelector('h3')?.textContent.trim()||'Website');
-  let selected=2;
+  let selected=1;
   function render(focusCard=false){
     cards.forEach((card,i)=>{
       card.classList.remove('is-selected','is-book-left','is-book-right');
