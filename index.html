@@ -2211,10 +2211,12 @@ html[data-theme="night"] .hero:before{display:none}
 @media(max-width:760px){
   html[data-theme="night"] .hero{background-size:100% auto;background-position:center top}
 }
-/* Keep “build websites” together as one headline line across screen sizes. */
+/* Keep “build websites” together without clipping the final letter during reveal. */
 .headline-first-line{display:inline-block;white-space:nowrap;font-size:clamp(36px,5.2vw,60px)}
+/* Give the animated clip a tiny safety margin so glyph edges never get sliced. */
+@keyframes headlineReveal{to{clip-path:inset(-.12em -.16em -.12em 0)}}
 @media(max-width:760px){
-  .headline-first-line{font-size:clamp(29px,8vw,50px)}
+  .headline-first-line{font-size:clamp(22px,7.2vw,50px)}
 }
 </style>
 
