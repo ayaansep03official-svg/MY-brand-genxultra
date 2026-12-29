@@ -52,6 +52,16 @@ a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--m
 .project-tag{font-size:11px;color:#777;text-transform:uppercase;letter-spacing:1.5px;font-weight:800}.work-item a{font-size:13px;color:#222;font-weight:700}
 .steps{counter-reset:step}.step{counter-increment:step}.step .icon:before{content:"0" counter(step);font-size:14px;font-weight:900}
 .pricing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+
+/* Two focused, entry-level website options. */
+.mini-package-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:30px 0 26px}
+.mini-package-grid .pricing-card{min-width:0}
+.mini-package-grid .mini-package-label{display:inline-flex;align-self:flex-start;margin-bottom:14px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}
+.mini-package-grid .price{margin-top:13px}
+.mini-package-grid .mini-package-note{margin:0 0 20px;color:var(--muted);font-size:12px}
+html[data-theme="night"] .mini-package-grid .pricing-card{background:linear-gradient(150deg,#353535,#252525);border-color:#484848}
+@media(max-width:760px){.mini-package-grid{grid-template-columns:1fr;max-width:560px;margin-inline:auto}}
+
 .pricing-card{position:relative;padding:30px 26px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(150deg,#ededed,#dedede);box-shadow:0 12px 30px rgba(0,0,0,.07);display:flex;flex-direction:column;transition:transform .25s,border-color .25s,box-shadow .25s}
 .pricing-card:hover{transform:translateY(-8px);border-color:#777;box-shadow:0 20px 45px rgba(0,0,0,.14)}
 .pricing-card.featured{border:2px solid #287bff;box-shadow:0 15px 38px rgba(40,123,255,.14)}
@@ -824,6 +834,43 @@ html[data-theme="night"] .pricing-selector-actions button{background:#303030;col
 </div>
 <div class="pricing-note reveal"><strong>Design Revision Policy:</strong> One revision means one consolidated list of design changes submitted together. New pages, new functionality, major redesigns and changes outside the agreed project scope are quoted separately.</div>
 <div class="pricing-note reveal"><strong>Our Support Commitment:</strong> Every client receives the same level of support, care and assistance, regardless of the selected package. We treat all clients with equal respect and attention.</div>
+<div class="mini-package-grid" aria-label="Portfolio and landing page packages">
+<article class="pricing-card mini-package-card reveal">
+<span class="mini-package-label">Portfolio website</span>
+<h3>Portfolio Starter</h3>
+<div class="plan-for">A simple online showcase for your skills and selected work.</div>
+<div class="price">৳300 <small>/ starting</small></div>
+<ul class="pricing-features">
+<li>One-page portfolio website</li>
+<li>Personal introduction section</li>
+<li>Skills and expertise section</li>
+<li>Showcase of up to 3 projects</li>
+<li>Contact information and social links</li>
+<li>Mobile-responsive layout</li>
+<li>Basic visual styling and animations</li>
+</ul>
+<p class="mini-package-note">Best for personal profiles, students and beginner creators.</p>
+<a class="btn secondary" href="#contact">Get Started ↗</a>
+</article>
+<article class="pricing-card mini-package-card reveal">
+<span class="mini-package-label">Landing website</span>
+<h3>Landing Premium</h3>
+<div class="plan-for">A focused one-page website to introduce a service, idea or small business.</div>
+<div class="price">৳300 <small>/ starting</small></div>
+<ul class="pricing-features">
+<li>One-page landing website</li>
+<li>Hero section with a clear call to action</li>
+<li>About or service overview</li>
+<li>Key features or benefits section</li>
+<li>Contact information and social links</li>
+<li>Mobile-responsive layout</li>
+<li>Basic visual styling and animations</li>
+</ul>
+<p class="mini-package-note">Best for a small business, service or new project.</p>
+<a class="btn" href="#contact">Get Started ↗</a>
+</article>
+</div>
+<div class="pricing-note reveal"><strong>Entry-Level Package Scope:</strong> Portfolio Starter and Landing Premium each cover one basic page with the listed sections. Domain registration, renewals, paid third-party services, extra pages and custom functionality are not included in the starting price and will be discussed separately before work begins.</div>
 <div class="pricing-resource-box reveal">
   <div class="pricing-resource-copy">
     <h3>Need a little more information?</h3>
