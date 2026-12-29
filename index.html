@@ -1079,6 +1079,120 @@ html[data-theme="night"] .night-label{opacity:1}
 }
 @media(prefers-reduced-motion:reduce){.theme-thumb,.theme-icon,.theme-label{transition:none!important}}
 
+
+/* GenXovise soft-neumorphic visual system — preserve existing layout and behavior. */
+:root{
+  --bg:#e8ebf1;--panel:#e8ebf1;--panel2:#e1e5ec;--text:#202633;--muted:#687181;
+  --accent:#34445f;--line:rgba(255,255,255,.72);
+  --neu-raised:9px 9px 20px rgba(163,174,192,.42),-9px -9px 20px rgba(255,255,255,.88);
+  --neu-inset:inset 5px 5px 11px rgba(163,174,192,.34),inset -5px -5px 11px rgba(255,255,255,.82);
+}
+body{background:var(--bg);color:var(--text)}
+.topbar{
+  background:rgba(232,235,241,.88);border:1px solid rgba(255,255,255,.82);
+  box-shadow:var(--neu-raised);backdrop-filter:blur(20px) saturate(125%);
+}
+.nav{color:var(--muted)}
+.nav a:hover,.nav a.is-active{color:var(--text)}
+.hero{background:radial-gradient(ellipse at 82% 22%,rgba(255,255,255,.55),transparent 42%)}
+.hero:before{display:none}
+.eyebrow,.mini-package-label{
+  background:var(--bg);border:0;color:var(--muted);box-shadow:var(--neu-inset);
+}
+.dot{background:#7186a8;box-shadow:0 0 0 4px rgba(113,134,168,.12)}
+.gradient{background:none;color:var(--text);-webkit-text-fill-color:currentColor}
+.headline-reveal::after{background:linear-gradient(90deg,#617797,#aebbd0)}
+.card,.pricing-card,.feature-panel,.project,.pricing-note,.domain-cta,.cta-box,.mini-package-grid .pricing-card{
+  background:var(--bg);border:1px solid rgba(255,255,255,.72);box-shadow:var(--neu-raised);
+}
+.card,.pricing-card,.feature-panel,.project,.pricing-note,.domain-cta,.cta-box{border-radius:22px}
+.card:hover,.pricing-card:hover{
+  transform:translateY(-3px);border-color:rgba(255,255,255,.9);
+  box-shadow:11px 11px 23px rgba(163,174,192,.38),-11px -11px 23px rgba(255,255,255,.9);
+}
+.icon{background:var(--bg);color:#52627c;box-shadow:var(--neu-inset);border-radius:15px}
+.feature-panel .big,.feature-list span:before,.work-item a{color:var(--text)}
+.project{background:var(--bg)}
+.nav-cta,.btn{
+  color:#f7f9fc;background:#536985;border:0;border-radius:13px;
+  box-shadow:5px 5px 12px rgba(163,174,192,.4),-4px -4px 10px rgba(255,255,255,.72);
+}
+.nav-cta:hover,.btn:hover{transform:translateY(-1px);background:#465b79;box-shadow:3px 3px 8px rgba(163,174,192,.4),-3px -3px 8px rgba(255,255,255,.75)}
+.nav-cta:active,.btn:active{transform:translateY(1px);box-shadow:var(--neu-inset)}
+.btn.secondary{background:var(--bg);color:var(--text);border:0;box-shadow:var(--neu-inset)}
+.btn.secondary:hover{background:var(--panel2);color:var(--text)}
+.pricing-card.featured,.bundle-book-grid .bundle-featured{
+  border:1px solid rgba(105,139,190,.55);
+  background:linear-gradient(145deg,#eaf0fa,#e3eaf5);
+  box-shadow:8px 8px 19px rgba(145,164,194,.32),-8px -8px 19px rgba(255,255,255,.88);
+}
+.pricing-card.featured .btn{background:#536985;border:0;box-shadow:5px 5px 12px rgba(163,174,192,.35),-4px -4px 10px rgba(255,255,255,.7)}
+.pricing-features li:before{color:#647eaa}
+.pricing-card .hosting-check-link{background:var(--bg);border:0;color:var(--text);box-shadow:var(--neu-inset)}
+.pricing-card .hosting-check-link:hover{transform:none;background:var(--panel2)}
+.pricing-card .example-btn{border:0}
+.domain-cta{color:var(--text)}
+.domain-cta .kicker,.domain-cta p{color:var(--muted)}
+.ownership-cta{
+  color:var(--text);background:var(--bg);border:1px solid rgba(255,255,255,.72);
+  box-shadow:var(--neu-raised);
+}
+.ownership-cta:before{display:none}
+.ownership-cta .kicker,.ownership-cta p{color:var(--muted)}
+.ownership-cta .ownership-link{background:#536985;color:#fff;border:0}
+.cta-box{background:var(--bg);border:1px solid rgba(255,255,255,.72)}
+input,textarea,select{
+  background:var(--bg);color:var(--text);border:0;border-radius:12px;
+  box-shadow:var(--neu-inset);outline-offset:3px;
+}
+input:focus,textarea:focus,select:focus{outline:2px solid #879bb9}
+footer{border-color:rgba(157,169,188,.35);color:var(--muted)}
+/* Dark-mode neumorphism uses restrained highlights and deeper inset shadows. */
+html[data-theme="night"]{
+  --bg:#252a34;--panel:#2b313d;--panel2:#303746;--text:#edf1f7;--muted:#aeb8c8;
+  --accent:#d9e3f3;--line:rgba(255,255,255,.07);
+  --neu-raised:8px 8px 18px rgba(10,13,19,.48),-7px -7px 17px rgba(65,74,91,.25);
+  --neu-inset:inset 5px 5px 10px rgba(10,13,19,.42),inset -4px -4px 9px rgba(65,74,91,.2);
+}
+html[data-theme="night"] body{background:var(--bg);color:var(--text)}
+html[data-theme="night"] .topbar{background:rgba(43,49,61,.9);border-color:rgba(255,255,255,.06);box-shadow:var(--neu-raised)}
+html[data-theme="night"] .nav,html[data-theme="night"] .brand b,html[data-theme="night"] .kicker,
+html[data-theme="night"] .hero-meta,html[data-theme="night"] footer,html[data-theme="night"] .project-tag{color:var(--muted)}
+html[data-theme="night"] .hero{background:radial-gradient(ellipse at 82% 22%,rgba(112,132,166,.13),transparent 42%)}
+html[data-theme="night"] .eyebrow,html[data-theme="night"] .mini-package-label{background:var(--bg);color:var(--muted);border:0;box-shadow:var(--neu-inset)}
+html[data-theme="night"] .card,html[data-theme="night"] .pricing-card,html[data-theme="night"] .feature-panel,
+html[data-theme="night"] .project,html[data-theme="night"] .pricing-note,html[data-theme="night"] .domain-cta,
+html[data-theme="night"] .cta-box,html[data-theme="night"] .ownership-cta{
+  background:var(--bg);border:1px solid rgba(255,255,255,.06);box-shadow:var(--neu-raised);color:var(--text)
+}
+html[data-theme="night"] .card:hover,html[data-theme="night"] .pricing-card:hover{box-shadow:10px 10px 22px rgba(10,13,19,.5),-8px -8px 18px rgba(65,74,91,.25)}
+html[data-theme="night"] .icon,html[data-theme="night"] .pricing-card .hosting-check-link,
+html[data-theme="night"] input,html[data-theme="night"] textarea,html[data-theme="night"] select{background:var(--bg);color:var(--text);box-shadow:var(--neu-inset);border:0}
+html[data-theme="night"] .feature-panel .big,html[data-theme="night"] .feature-list span:before,
+html[data-theme="night"] .work-item a,html[data-theme="night"] .domain-cta .kicker,
+html[data-theme="night"] .domain-cta p,html[data-theme="night"] .ownership-cta .kicker,
+html[data-theme="night"] .ownership-cta p{color:var(--text)}
+html[data-theme="night"] .pricing-card.featured,html[data-theme="night"] .bundle-book-grid .bundle-featured{
+  background:linear-gradient(145deg,#303b4e,#293342);border-color:rgba(127,160,210,.42);box-shadow:var(--neu-raised)
+}
+html[data-theme="night"] .nav-cta,html[data-theme="night"] .btn,
+html[data-theme="night"] .pricing-card.featured .btn,html[data-theme="night"] .ownership-cta .ownership-link{
+  background:#91a8ca;color:#182235;border:0;box-shadow:5px 5px 12px rgba(10,13,19,.38),-4px -4px 10px rgba(65,74,91,.2)
+}
+html[data-theme="night"] .btn.secondary{background:var(--bg);color:var(--text);box-shadow:var(--neu-inset)}
+html[data-theme="night"] .pricing-card .hosting-check-link{color:var(--text)}
+html[data-theme="night"] .theme-toggle{box-shadow:var(--neu-raised)}
+html[data-theme="night"] footer{border-color:rgba(255,255,255,.08)}
+@media(max-width:760px){
+  .topbar{background:rgba(232,235,241,.94)}
+  html[data-theme="night"] .topbar{background:rgba(43,49,61,.96)}
+  .nav{background:var(--bg);box-shadow:var(--neu-raised);border:1px solid rgba(255,255,255,.5)}
+  html[data-theme="night"] .nav{background:var(--bg);border-color:rgba(255,255,255,.06)}
+}
+@media(prefers-reduced-motion:reduce){
+  .card,.pricing-card,.btn,.nav-cta{transition:none!important}
+}
+
 </style>
 </head>
 <body>
