@@ -723,6 +723,50 @@ html[data-theme="night"] .pricing-selector-actions button{background:#303030;col
   .pricing-grid .pricing-card,.pricing-selector-actions button{transition:none!important}
 }
 
+
+
+/* Final hero-preview stability fix: keep the artwork in normal flow on every screen. */
+.hero-visual{
+  height:auto;
+  min-height:390px;
+  padding:34px 0 42px;
+  margin:0;
+  overflow:visible;
+  contain:layout;
+}
+.hero-visual .browser-card{
+  width:min(100%,420px);
+  max-width:100%;
+  transform:none;
+  animation:none!important;
+  will-change:auto;
+}
+.hero-visual .orbit,
+.hero-visual .float-chip,
+.hero-visual .visual-spark{
+  animation:none!important;
+}
+.hero-visual .orbit-one{width:min(390px,78vw);height:min(390px,78vw)}
+.hero-visual .orbit-two{width:min(470px,92vw);height:min(300px,58vw)}
+.hero-visual .chip-top{right:max(0px,calc(50% - 290px))}
+.hero-visual .chip-bottom{left:max(0px,calc(50% - 285px))}
+@media(max-width:760px){
+  .hero-layout{gap:12px}
+  .hero-visual{
+    width:100%;
+    min-height:0;
+    padding:22px 0 34px;
+    margin:0;
+    overflow:visible;
+  }
+  .hero-visual .browser-card{width:min(100%,390px)}
+  .hero-visual .orbit-one{width:min(270px,72vw);height:min(270px,72vw)}
+  .hero-visual .orbit-two{width:min(320px,86vw);height:min(220px,58vw)}
+  .hero-visual .chip-top{top:0;right:0}
+  .hero-visual .chip-bottom{bottom:0;left:0}
+  .hero-visual .float-chip{font-size:9px;padding:8px 10px}
+}
+
 </style>
 </head>
 <body>
