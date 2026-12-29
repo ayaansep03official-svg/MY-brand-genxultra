@@ -1386,6 +1386,25 @@ html[data-theme="night"] .gx-liquid-wave{
   .gx-liquid-button:active{filter:none}
 }
 
+
+/* Neumorphic gradient typography: keep accent words distinct from the grey surface. */
+.gradient{
+  background:linear-gradient(115deg,#34445f 0%,#61738f 48%,#8795aa 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.72)) drop-shadow(0 2px 2px rgba(91,108,135,.16));
+}
+html[data-theme="night"] .gradient{
+  background:linear-gradient(115deg,#edf2fa 0%,#bdcbe0 48%,#8fa2c0 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.10)) drop-shadow(0 2px 2px rgba(0,0,0,.34));
+}
+
 </style>
 </head>
 <body>
