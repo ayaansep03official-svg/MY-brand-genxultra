@@ -845,6 +845,45 @@ html[data-theme="night"] .pricing-selector-actions button{background:#303030;col
   .hero-visual .browser-card,.hero-visual .orbit,.hero-visual .float-chip,.hero-visual .visual-spark{animation:none!important}
 }
 
+
+/* Entry-level package layout: keep all three cards visible on desktop.
+   This override intentionally comes after the shared pricing-selector styles. */
+@media(min-width:761px){
+  .bundle-selector-controls{display:none!important}
+  .pricing-grid.bundle-book-grid{
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    align-items:stretch;
+    max-width:none;
+    width:100%;
+    perspective:none!important;
+  }
+  .pricing-grid.bundle-book-grid>.pricing-card,
+  .pricing-grid.bundle-book-grid>.pricing-card.is-selected,
+  .pricing-grid.bundle-book-grid>.pricing-card.is-book-left,
+  .pricing-grid.bundle-book-grid>.pricing-card.is-book-right{
+    display:flex!important;
+    grid-column:auto!important;
+    grid-row:auto!important;
+    width:100%!important;
+    min-width:0;
+    justify-self:stretch!important;
+    opacity:1!important;
+    visibility:visible!important;
+    pointer-events:auto!important;
+    transform:none!important;
+    filter:none!important;
+    animation:none!important;
+    transition:none!important;
+    will-change:auto!important;
+    cursor:default;
+  }
+  .pricing-grid.bundle-book-grid>.pricing-card:hover,
+  .pricing-grid.bundle-book-grid>.pricing-card.is-selected:hover{
+    transform:none!important;
+    box-shadow:0 12px 30px rgba(0,0,0,.07)!important;
+  }
+}
 </style>
 </head>
 <body>
