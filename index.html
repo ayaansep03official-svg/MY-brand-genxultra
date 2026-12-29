@@ -1757,6 +1757,48 @@ html[data-theme="night"] .whatsapp-btn{
   .contact-row .actions{width:100%;max-width:none}
 }
 
+
+/* Mobile performance: keep the visual identity while reducing costly paint work. */
+@media (max-width: 760px) {
+  html { scroll-behavior: auto; }
+  .topbar,
+  .nav,
+  html[data-theme="night"] .nav,
+  .eyebrow,
+  .pricing-note,
+  .domain-cta,
+  .btn.secondary,
+  .browser-card,
+  .float-chip {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .hero:before,
+  .ownership-cta:before {
+    filter: none !important;
+    opacity: .55;
+  }
+  .hero-visual .browser-card,
+  .hero-visual .orbit,
+  .hero-visual .float-chip,
+  .hero-visual .visual-spark,
+  .pricing-card.premium-pack::before {
+    animation: none !important;
+  }
+  .hero-visual .browser-card { transform: none !important; }
+  .hero-visual .orbit { rotate: none !important; }
+  .pricing-card { will-change: auto; }
+  .section:not(#home) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 850px;
+  }
+}
+@media (max-width: 420px) {
+  .wrap { width: min(var(--max), calc(100% - 28px)); }
+  .section { padding-block: 72px; }
+  .hero { padding-top: 112px; padding-bottom: 68px; min-height: auto; }
+  .hero-meta { margin-top: 38px; gap: 16px; }
+}
 </style>
 
 <style>
