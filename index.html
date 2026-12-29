@@ -2116,8 +2116,14 @@ html[data-theme="night"] .pricing-comparison-footnotes strong{color:#f0f2f5}
 }
 .managed-hosting-chevron svg{width:20px;height:20px;transition:transform .22s ease}
 .managed-hosting-disclosure[open] .managed-hosting-chevron svg{transform:rotate(180deg)}
-.managed-hosting-content{padding:0 22px 20px}
+.managed-hosting-content{padding:0 22px 20px;overflow:hidden;transform-origin:top}
 .managed-hosting-content .addon-list{margin-top:0}
+.managed-hosting-disclosure.is-animating .managed-hosting-content{will-change:height,opacity}
+.managed-hosting-trigger{user-select:none;-webkit-tap-highlight-color:transparent}
+.managed-hosting-trigger:active .managed-hosting-chevron{transform:scale(.94)}
+.managed-hosting-chevron{transition:background .22s ease,border-color .22s ease,transform .22s cubic-bezier(.2,.8,.2,1)}
+.managed-hosting-disclosure[open] .managed-hosting-trigger{background:var(--panel-2)}
+.managed-hosting-disclosure[open] .managed-hosting-chevron{background:var(--text);color:var(--bg);border-color:var(--text)}
 .managed-hosting-important{
   margin-top:15px;padding:15px 16px;border:1px solid var(--line);border-radius:13px;
   background:var(--panel-2);font-size:13px;line-height:1.7;color:var(--muted)
@@ -2282,14 +2288,14 @@ html[data-theme="night"] .managed-hosting-important{background:rgba(255,255,255,
 </div></div></section><section class="section" id="hosting-options"><div class="wrap"><div class="section-head reveal"><h2>GenXovise <span class="gradient">managed hosting.</span></h2><p>Every website is hosted and managed by GenXovise. We handle the hosting setup and routine website care, and explain any provider charges before they are incurred.</p></div>
 <div class="addon-grid">
 <details class="addon-card reveal managed-hosting-disclosure">
-  <summary class="managed-hosting-trigger">
+  <summary class="managed-hosting-trigger" aria-expanded="false" aria-controls="managedHostingContent">
     <span class="managed-hosting-trigger-copy">
       <strong>GenXovise Managed Hosting</strong>
       <span>Hosting setup and routine website care managed by our team.</span>
     </span>
     <span class="managed-hosting-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </summary>
-  <div class="managed-hosting-content">
+  <div class="managed-hosting-content" id="managedHostingContent">
     <ul class="addon-list">
 <li><span class="addon-name">Hosting account</span><span class="addon-price">Managed by GenXovise</span><span class="addon-detail">Your website is hosted in a GenXovise-managed account.</span></li>
 <li><span class="addon-name">Managed service</span><span class="addon-price">৳250–৳300/month</span><span class="addon-detail">After the package's included free-service period: hosting management, basic monitoring, support and minor content/design updates within the agreed scope.</span></li>
@@ -2401,6 +2407,58 @@ document.getElementById('year').textContent=new Date().getFullYear();
   });
 })();
 
+
+/* Smooth, interruptible managed-hosting disclosure motion. */
+(()=>{
+  const disclosure=document.querySelector('.managed-hosting-disclosure');
+  const trigger=disclosure?.querySelector('.managed-hosting-trigger');
+  const panel=disclosure?.querySelector('.managed-hosting-content');
+  if(!disclosure||!trigger||!panel)return;
+  let animation=null;
+  let sequence=0;
+  trigger.setAttribute('aria-expanded',String(disclosure.open));
+  trigger.addEventListener('click',event=>{
+    event.preventDefault();
+    const opening=!disclosure.open;
+    const current=++sequence;
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const currentHeight=panel.getBoundingClientRect().height;
+    if(animation){animation.cancel();animation=null;}
+    if(opening){
+      disclosure.open=true;
+      trigger.setAttribute('aria-expanded','true');
+      if(reduced){panel.style.height='';panel.style.opacity='';return;}
+      panel.style.height='0px';
+      panel.style.opacity='0';
+      const target=panel.scrollHeight;
+      disclosure.classList.add('is-animating');
+      animation=panel.animate([
+        {height:'0px',opacity:0,transform:'translateY(-7px)'},
+        {height:target+'px',opacity:1,transform:'translateY(0)'}
+      ],{duration:360,easing:'cubic-bezier(.16,1,.3,1)'});
+      animation.onfinish=()=>{
+        if(current!==sequence)return;
+        panel.style.height='';panel.style.opacity='';panel.style.transform='';
+        disclosure.classList.remove('is-animating');animation=null;
+      };
+    }else{
+      trigger.setAttribute('aria-expanded','false');
+      if(reduced){disclosure.open=false;panel.style.height='';panel.style.opacity='';return;}
+      const start=currentHeight||panel.scrollHeight;
+      disclosure.classList.add('is-animating');
+      animation=panel.animate([
+        {height:start+'px',opacity:1,transform:'translateY(0)'},
+        {height:'0px',opacity:0,transform:'translateY(-7px)'}
+      ],{duration:230,easing:'cubic-bezier(.4,0,1,1)'});
+      animation.onfinish=()=>{
+        if(current!==sequence)return;
+        disclosure.open=false;
+        panel.style.height='';panel.style.opacity='';panel.style.transform='';
+        disclosure.classList.remove('is-animating');animation=null;
+      };
+    }
+  });
+})();
 
 /* Persist the visitor's day/night choice */
 const themeToggle=document.getElementById('themeToggle');
