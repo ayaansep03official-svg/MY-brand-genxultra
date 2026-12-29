@@ -1241,6 +1241,89 @@ html[data-theme="night"] .btn.secondary{
   .topbar,.eyebrow,.pricing-note,.domain-cta,.btn.secondary{backdrop-filter:none;-webkit-backdrop-filter:none}
 }
 
+
+/* Content-fit pass: keep every text block inside its own card, panel and border. */
+main,main .wrap,main .section,main .section-head,
+main .grid,main .about-grid,main .pricing-grid,main .addon-grid,
+main .mini-package-grid,main .bundle-book-grid,main .process-list,
+main .card,main .pricing-card,main .addon-card,main .pricing-note,
+main .pricing-resource-box,main .feature-panel,main .domain-cta,
+main .ownership-cta,main .cta-box,main .process-item,
+main .work-item,main .work-item>div{
+  min-width:0;
+  max-width:100%;
+}
+main :is(.card,.pricing-card,.addon-card,.pricing-note,.pricing-resource-box,
+.feature-panel,.domain-cta,.ownership-cta,.cta-box,.process-item) *{
+  min-width:0;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+main :is(p,li,h1,h2,h3,h4,strong,span,a,label){
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+main :is(.pricing-card,.addon-card,.pricing-note,.pricing-resource-box,
+.domain-cta,.ownership-cta,.process-item){
+  box-sizing:border-box;
+}
+.pricing-card .plan-badge{
+  max-width:calc(100% - 34px);
+  white-space:normal;
+  text-align:center;
+}
+.pricing-card.featured h3{padding-right:0}
+.pricing-card.featured{padding-top:52px}
+.pricing-features li{
+  position:relative;
+  padding-left:19px;
+}
+.pricing-features li:before{
+  position:absolute;
+  left:1px;
+  top:.55em;
+  margin:0;
+}
+.pricing-note{
+  padding:18px 20px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--panel);
+  line-height:1.7;
+}
+.pricing-note ul{
+  max-width:100%;
+  padding-left:1.2rem!important;
+  margin-left:0!important;
+}
+.addon-card,.pricing-card,.process-item{
+  overflow-wrap:anywhere;
+}
+.domain-cta-copy,.ownership-cta-copy{
+  min-width:0;
+  flex:1 1 280px;
+}
+.domain-cta .domain-link,.ownership-cta .ownership-link{
+  white-space:normal;
+  text-align:center;
+  max-width:100%;
+}
+@media(max-width:900px){
+  .pricing-card.featured{padding-top:52px}
+}
+@media(max-width:760px){
+  main .wrap{width:min(var(--max),calc(100% - 32px))}
+  .pricing-note{padding:16px}
+  .pricing-card,.addon-card,.process-item{padding:22px 18px}
+  .pricing-card.featured{padding-top:50px}
+  .domain-cta,.ownership-cta{width:100%;padding:22px}
+  .domain-cta .domain-link,.ownership-cta .ownership-link{width:100%;white-space:normal}
+}
+@media(max-width:380px){
+  .pricing-card,.addon-card,.process-item{padding:19px 15px}
+  .pricing-note{padding:14px}
+}
+
 </style>
 </head>
 <body>
