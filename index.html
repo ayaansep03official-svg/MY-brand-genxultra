@@ -1679,6 +1679,55 @@ html[data-theme="night"] .important-note-panel .pricing-note{
   .important-note-toggle,.important-note-panel,.important-note-chevron{transition:none!important}
 }
 
+
+/* WhatsApp contact action, stacked directly beneath Facebook. */
+.contact-row .actions{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:10px;
+  width:min(100%,210px);
+}
+.contact-row .actions .btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-height:48px;
+  gap:9px;
+}
+.whatsapp-btn{
+  color:#fff!important;
+  background:#25D366!important;
+  border:1px solid #20bd5a!important;
+  box-shadow:0 8px 20px rgba(37,211,102,.2)!important;
+}
+.whatsapp-btn:hover{
+  color:#fff!important;
+  background:#1fbd5b!important;
+  border-color:#1fbd5b!important;
+  box-shadow:0 11px 25px rgba(37,211,102,.28)!important;
+}
+.whatsapp-btn svg{
+  display:block;
+  width:19px;
+  height:19px;
+  flex:0 0 19px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.55;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+html[data-theme="night"] .whatsapp-btn{
+  color:#fff!important;
+  background:#25D366!important;
+  border-color:#20bd5a!important;
+}
+@media(max-width:760px){
+  .contact-row .actions{width:100%;max-width:none}
+}
+
 </style>
 </head>
 <body>
@@ -1853,7 +1902,11 @@ The client is responsible for providing accurate text, images, logos, business d
 </div></section>
 <section class="section" id="process"><div class="wrap"><div class="section-head reveal"><h2>A simple path from idea<br>to <span class="gradient">launch.</span></h2><p>Good websites start with a clear plan. Here's how a typical project can move forward.</p></div>
 <ol class="process-list"><li class="process-item reveal"><h3>Tell us your idea</h3><p>Share what your website is for, who it should reach and what you want it to do.</p></li><li class="process-item reveal"><h3>Plan &amp; design</h3><p>We agree on the pages, visual direction, content and project scope before building.</p></li><li class="process-item reveal"><h3>Build &amp; launch</h3><p>We develop the website, review it together and prepare it for publishing.</p></li></ol></div></section>
-<section class="section" id="contact"><div class="wrap"><div class="cta-box reveal"><div class="contact-row"><div><h2>Let's make your idea<br><span class="gradient">real on the web.</span></h2><p class="muted">Tell us what you're imagining. Let's start with a conversation.</p></div><div class="actions"><a class="btn secondary" href="https://www.facebook.com/profile.php?id=61597832348002&amp;sk=directory_contact_info" target="_blank" rel="noopener noreferrer">Facebook ↗</a></div></div><div class="contact-note">Project details, pricing and timelines are discussed before any work begins.</div></div></div></section>
+<section class="section" id="contact"><div class="wrap"><div class="cta-box reveal"><div class="contact-row"><div><h2>Let's make your idea<br><span class="gradient">real on the web.</span></h2><p class="muted">Tell us what you're imagining. Let's start with a conversation.</p></div><div class="actions"><a class="btn secondary" href="https://www.facebook.com/profile.php?id=61597832348002&amp;sk=directory_contact_info" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+<a class="btn whatsapp-btn" href="https://wa.me/8801850553213" target="_blank" rel="noopener noreferrer" aria-label="Chat with GenXovise on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.1 11.9a8.1 8.1 0 0 1-12 7.1L4 20l1.1-4a8.1 8.1 0 1 1 15-4.1Z"/><path d="M9 8.4c.2-.4.4-.4.7-.4h.5c.2 0 .3.1.4.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.3 0 .5.5.9 1.2 1.6 2.1 2.1.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.2.1.3.2.3.4 0 .4-.2 1.1-.6 1.4-.4.4-1 .6-1.6.5-1-.1-2.2-.7-3.4-1.7-1.4-1.2-2.3-2.7-2.5-3.7-.2-.8 0-1.4.3-1.9Z"/></svg>
+  WhatsApp
+</a></div></div><div class="contact-note">Project details, pricing and timelines are discussed before any work begins.</div></div></div></section>
 </main>
 <footer><div class="wrap foot"><span>© <span id="year"></span> GenXovise Web Studio. Built with purpose.</span><span>Design · Develop · Deliver · <a href="/admin-dashboard" aria-label="Admin login">Admin</a></span></div></footer>
 <script>
