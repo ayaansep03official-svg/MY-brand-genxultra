@@ -1831,6 +1831,27 @@ html[data-theme="night"] .whatsapp-btn{
     border-radius:0!important;
   }
 }
+
+/* Center the hero copy, actions, and supporting points on desktop only. */
+@media (min-width:761px){
+  .hero-copy{
+    max-width:850px;
+    margin-inline:auto;
+    text-align:center;
+  }
+  .hero-copy h1,
+  .hero-copy .headline-reveal{
+    margin-inline:auto;
+  }
+  .hero-copy .actions{
+    justify-content:center;
+  }
+  .hero-copy .hero-meta{
+    justify-content:center;
+    text-align:center;
+  }
+}
+
 </style>
 
 <style>
