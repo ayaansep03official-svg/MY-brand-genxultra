@@ -1988,6 +1988,25 @@ html[data-theme="night"] .nav{background:transparent}
 @media(prefers-reduced-motion:reduce){
   .hero-visual .browser-card{animation:none!important;transform:none!important}
 }
+
+/* Final legibility, keyboard and touch refinements */
+:root{--focus-ring:#40556f}
+html[data-theme="night"]{--focus-ring:#c4d5eb}
+.topbar{backdrop-filter:blur(18px) saturate(155%);-webkit-backdrop-filter:blur(18px) saturate(155%)}
+.browser-card{backdrop-filter:blur(16px) saturate(145%);-webkit-backdrop-filter:blur(16px) saturate(145%)}
+.hero-copy h1,.hero h1{letter-spacing:-.04em;line-height:1.04}
+.section h2{letter-spacing:-.035em}
+.gradient{background:none;color:var(--muted);-webkit-text-fill-color:currentColor}
+.nav a{display:inline-flex;align-items:center;min-height:44px}
+.pricing-selector-actions button{min-width:44px;min-height:44px}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px}
+.theme-toggle:focus-visible,.pricing-selector-actions button:focus-visible,.pricing-card:focus-visible{outline-color:var(--focus-ring)}
+/* Entry-level package cards stay completely static, including hover. */
+.mini-package-grid .pricing-card{animation:none!important;transition:none!important;will-change:auto}
+.mini-package-grid .pricing-card:hover,.mini-package-grid .pricing-card:focus-visible{transform:none!important;filter:none;box-shadow:var(--shadow-card)}
+@media(max-width:760px){
+  .hero-copy h1,.hero h1{letter-spacing:-.04em;line-height:1.05}
+}
 </style>
 
 </head>
