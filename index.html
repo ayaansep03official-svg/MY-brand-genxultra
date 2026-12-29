@@ -2189,8 +2189,9 @@ html[data-theme="night"] .managed-hosting-important{background:rgba(255,255,255,
 .hero{padding-top:340px}
 @media(max-width:760px){.hero{padding-top:320px}}
 
-/* Lower the complete hero content by 55px without moving the section background photo. */
-.hero-layout{transform:translateY(-35px)}
+/* Move the entire hero section, including its background artwork, 55px lower. */
+.hero{margin-top:55px}
+.hero-layout{transform:translateY(-90px)}
 /* Dark-mode hero section background artwork; keep all hero content and animations above it. */
 html[data-theme="night"] .hero{
   position:relative;
