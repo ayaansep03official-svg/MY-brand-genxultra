@@ -945,6 +945,13 @@ html[data-theme="night"] body{font-family:var(--font-body)}
 
 /* Hero headline alignment: shift the complete headline 20px left. */
 .hero-copy .headline-reveal{margin-left:-20px}
+
+/* Hero copy: align every text group and action to the same left edge. */
+.hero-copy{text-align:left}
+.hero-copy .headline-reveal{margin-left:0}
+.hero-copy h1,.hero-copy p,.hero-copy .hero-meta,.hero-copy .hero-meta>div{text-align:left}
+.hero-copy .actions{justify-content:flex-start}
+.hero-copy .hero-meta{justify-items:start}
 </style>
 </head>
 <body>
