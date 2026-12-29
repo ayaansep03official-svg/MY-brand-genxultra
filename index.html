@@ -2098,6 +2098,17 @@ html[data-theme="night"] .pricing-comparison-footnotes strong{color:#f0f2f5}
   .pricing-comparison>summary,.pricing-comparison-toggle svg{transition:none}
 }
 
+/* Compact the hosting section now that its details live inside the disclosure button. */
+#hosting-options.section{padding:64px 0 68px}
+#hosting-options .section-head{margin-bottom:16px}
+#hosting-options .section-head h2{margin-bottom:7px}
+#hosting-options .section-head p{margin:0;max-width:620px}
+#hosting-options .addon-grid{margin-top:0;gap:0}
+@media(max-width:760px){
+  #hosting-options.section{padding:48px 0 54px}
+  #hosting-options .section-head{margin-bottom:12px}
+}
+
 /* Expandable managed-hosting card */
 .managed-hosting-disclosure{display:block;grid-column:1/-1;width:100%;max-width:760px;margin-inline:auto;padding:0;overflow:hidden}
 .managed-hosting-trigger{
