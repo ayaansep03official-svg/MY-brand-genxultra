@@ -2224,7 +2224,13 @@ html[data-theme="night"] .hero-visual{
 }
 html[data-theme="night"] .hero:before{display:none}
 @media(max-width:760px){
-  html[data-theme="night"] .hero{background-size:100% auto;background-position:center 55px}
+  /* Mobile night-mode wallpaper: keep the artwork attached to the hero section like Day Mode. */
+  html[data-theme="night"] .hero{
+    background-image:linear-gradient(180deg,rgba(5,8,14,.34),rgba(5,8,14,.52)),url("https://raw.githubusercontent.com/ayaansep03official-svg/MY-brand-genxultra/main/3aa94819b64ecf2ecf0c55fa159ed4fd.jpg");
+    background-size:100% 100%;
+    background-position:center 24px;
+    background-repeat:no-repeat;
+  }
 }
 /* Keep “build websites” together without clipping the final letter during reveal. */
 .headline-first-line{display:inline-block;white-space:nowrap;font-size:clamp(36px,5.2vw,60px)}
