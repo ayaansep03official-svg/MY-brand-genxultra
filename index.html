@@ -1758,6 +1758,31 @@ html[data-theme="night"] .whatsapp-btn{
 }
 
 </style>
+
+<style>
+/* Keep the full hero headline inside narrow mobile screens. */
+@media(max-width:760px){
+  .hero-copy .headline-reveal,
+  .hero .headline-reveal{
+    display:block;
+    width:100%;
+    max-width:100%;
+    box-sizing:border-box;
+    margin-left:0;
+  }
+  .hero-copy h1,
+  .hero h1{
+    width:100%;
+    max-width:100%;
+    font-size:clamp(2.1rem,8.8vw,3.25rem);
+    line-height:1.06;
+    letter-spacing:-.055em;
+    overflow-wrap:normal;
+    word-break:normal;
+  }
+}
+</style>
+
 </head>
 <body>
 
