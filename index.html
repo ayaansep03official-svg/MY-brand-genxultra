@@ -2192,6 +2192,20 @@ html[data-theme="night"] .managed-hosting-important{background:rgba(255,255,255,
 /* Move the entire hero section, including its background artwork, 55px lower. */
 .hero{margin-top:55px}
 .hero-layout{transform:translateY(-90px)}
+/* Day-mode hero landscape artwork; mirror the night-mode image treatment. */
+html:not([data-theme="night"]) .hero{
+  position:relative;
+  isolation:isolate;
+  background-image:linear-gradient(180deg,rgba(245,247,250,.18),rgba(245,247,250,.30)),url("https://raw.githubusercontent.com/ayaansep03official-svg/MY-brand-genxultra/main/wallpapersden.com_lo-fi-landscape-hd-colorful-sunrise_3840x2160.jpg");
+  background-size:100% 100%;
+  background-position:center 24px;
+  background-repeat:no-repeat;
+  background-color:#dce8ef;
+}
+html:not([data-theme="night"]) .hero:before{display:none}
+@media(max-width:760px){
+  html:not([data-theme="night"]) .hero{background-size:100% 100%;background-position:center 24px}
+}
 /* Dark-mode hero section background artwork; keep all hero content and animations above it. */
 html[data-theme="night"] .hero{
   position:relative;
