@@ -1324,6 +1324,25 @@ main :is(.pricing-card,.addon-card,.pricing-note,.pricing-resource-box,
   .pricing-note{padding:14px}
 }
 
+
+/* Rounded label chips for the three entry-level package cards. */
+.bundle-book-grid .mini-package-label{
+  display:inline-flex;
+  align-self:flex-start;
+  align-items:center;
+  max-width:100%;
+  padding:6px 12px;
+  margin:0 0 14px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  line-height:1.35;
+  white-space:normal;
+}
+html[data-theme="night"] .bundle-book-grid .mini-package-label{
+  border-color:var(--line);
+  border-radius:999px;
+}
+
 </style>
 </head>
 <body>
