@@ -2007,6 +2007,96 @@ html[data-theme="night"]{--focus-ring:#c4d5eb}
 @media(max-width:760px){
   .hero-copy h1,.hero h1{letter-spacing:-.04em;line-height:1.05}
 }
+
+/* Pricing comparison: native disclosure, readable matrix and a clear mobile scroll cue. */
+.pricing-comparison{
+  margin:28px 0 30px;border:1px solid var(--line);border-radius:18px;
+  background:var(--glass-strong,rgba(255,255,255,.84));overflow:hidden;
+}
+.pricing-comparison>summary{
+  min-height:76px;padding:17px 20px;display:flex;align-items:center;justify-content:space-between;
+  gap:18px;cursor:pointer;list-style:none;transition:background .18s ease;
+}
+.pricing-comparison>summary::-webkit-details-marker{display:none}
+.pricing-comparison>summary:hover{background:var(--panel-2)}
+.pricing-comparison>summary:focus-visible{outline:2px solid var(--focus-ring,#40556f);outline-offset:-3px}
+.pricing-comparison-copy{display:grid;gap:3px}
+.pricing-comparison-copy strong{font-family:"Space Grotesk","DM Sans",sans-serif;font-size:17px;letter-spacing:-.35px}
+.pricing-comparison-copy>span{font-size:13px;color:var(--muted)}
+.pricing-comparison-toggle{
+  width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;
+  border:1px solid var(--line);border-radius:12px;background:var(--panel);
+}
+.pricing-comparison-toggle svg{width:19px;height:19px;transition:transform .22s ease}
+.pricing-comparison[open] .pricing-comparison-toggle svg{transform:rotate(180deg)}
+.pricing-comparison-body{padding:0 20px 20px}
+.pricing-comparison-scroll-hint{display:none;margin:0 0 9px;color:var(--muted);font-size:12px}
+.pricing-comparison-table-wrap{
+  overflow-x:auto;overscroll-behavior-inline:contain;max-width:100%;
+  border:1px solid var(--line);border-radius:13px;
+}
+.pricing-comparison-table{
+  width:100%;min-width:760px;border-collapse:separate;border-spacing:0;
+  font-size:13px;line-height:1.55;font-variant-numeric:tabular-nums;
+}
+.pricing-comparison-table th,.pricing-comparison-table td{
+  padding:13px 14px;text-align:left;vertical-align:top;
+  border-bottom:1px solid var(--line);
+}
+.pricing-comparison-table thead th{
+  position:sticky;top:0;background:var(--panel-2);font-size:12px;font-weight:800;
+  color:var(--text);z-index:2;
+}
+.pricing-comparison-table tbody th{
+  width:205px;font-weight:700;color:var(--text);background:var(--panel);
+}
+.pricing-comparison-table tbody td{color:var(--muted);background:var(--panel)}
+.pricing-comparison-table .is-business{background:rgba(110,124,140,.12);color:var(--text)}
+.pricing-comparison-table thead .is-business{background:rgba(110,124,140,.2)}
+.pricing-comparison-table tbody tr:last-child th,
+.pricing-comparison-table tbody tr:last-child td{border-bottom:0}
+.comparison-best-value{
+  display:inline-block;margin-left:5px;padding:3px 7px;border-radius:99px;
+  background:#303943;color:#fff;font-size:9px;letter-spacing:.35px;text-transform:uppercase;white-space:nowrap;
+}
+.pricing-comparison-footnotes{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:15px
+}
+.pricing-comparison-footnotes p{
+  margin:0;padding:13px 14px;border:1px solid var(--line);border-radius:12px;
+  background:var(--panel);font-size:12px;line-height:1.6;color:var(--muted)
+}
+.pricing-comparison-footnotes strong{color:var(--text)}
+.entry-package-heading{margin:46px 0 16px}
+.entry-package-heading h3{margin:0 0 5px;font:600 clamp(22px,3vw,28px)/1.2 "Space Grotesk","DM Sans",sans-serif;letter-spacing:-.035em}
+.entry-package-heading p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+@media(max-width:760px){
+  .pricing-comparison{margin:23px 0 28px;border-radius:15px}
+  .pricing-comparison>summary{min-height:70px;padding:14px 15px}
+  .pricing-comparison-body{padding:0 14px 15px}
+  .pricing-comparison-scroll-hint{display:block}
+  .pricing-comparison-footnotes{grid-template-columns:1fr;gap:8px}
+  .pricing-comparison-footnotes p{padding:11px 12px}
+  .entry-package-heading{margin-top:38px}
+}
+@media(max-width:420px){
+  .pricing-comparison-copy strong{font-size:15px}
+  .pricing-comparison-copy>span{font-size:12px}
+}
+html[data-theme="night"] .pricing-comparison{background:rgba(31,37,44,.9);border-color:var(--line)}
+html[data-theme="night"] .pricing-comparison-toggle{background:var(--panel-2);color:var(--text)}
+html[data-theme="night"] .pricing-comparison-table thead th{background:#303943}
+html[data-theme="night"] .pricing-comparison-table tbody th,
+html[data-theme="night"] .pricing-comparison-table tbody td{background:#20262d;color:#c2cad3}
+html[data-theme="night"] .pricing-comparison-table tbody th{color:#f0f2f5}
+html[data-theme="night"] .pricing-comparison-table .is-business{background:rgba(139,157,180,.16);color:#f2f4f6}
+html[data-theme="night"] .pricing-comparison-table thead .is-business{background:rgba(139,157,180,.25)}
+html[data-theme="night"] .comparison-best-value{background:#dfe5ec;color:#222831}
+html[data-theme="night"] .pricing-comparison-footnotes p{background:#20262d;color:#c2cad3}
+html[data-theme="night"] .pricing-comparison-footnotes strong{color:#f0f2f5}
+@media(prefers-reduced-motion:reduce){
+  .pricing-comparison>summary,.pricing-comparison-toggle svg{transition:none}
+}
 </style>
 
 </head>
@@ -2060,8 +2150,60 @@ html[data-theme="night"]{--focus-ring:#c4d5eb}
 <article class="pricing-card featured reveal"><span class="plan-badge">BEST VALUE</span><h3>Business</h3><div class="plan-for">For growing businesses and brands</div><div class="price">৳2,500 <small>/ starting</small></div><ul class="pricing-features"><li>Premium UI design</li><li>Fully responsive layout</li><li>Unlimited color customization</li><li>Smooth animations</li><li><strong>3 free design revisions</strong></li><li>Enhanced Image Optimization</li><li><strong>10% Off Custom Domain Registration</strong></li><li>Contact form</li><li>Social media integration</li><li>SEO Support</li><li>Equal support for every client</li><li><strong>2 months free service</strong> after launch</li></ul><a class="example-btn" href="https://genxultra-business-example.pages.dev/" target="_blank" rel="noopener noreferrer">View Example ↗</a><a class="btn" href="#contact">Get Started ↗</a></article>
 <article class="pricing-card reveal premium-pack"><h3>Premium</h3><div class="plan-for">For professional websites and advanced needs</div><div class="price">৳5,000 <small>/ starting</small></div><ul class="pricing-features"><li>Premium UI/UX design</li><li>Advanced animations</li><li><strong>5 free design revisions</strong></li><li>Unlimited color customization</li><li>Fully responsive layout</li><li>Advanced features</li><li>Advanced Image Optimization</li><li><strong>20% Off Custom Domain Registration</strong></li><li>Contact form</li><li>Social media integration</li><li>SEO Support</li><li>Equal support for every client</li><li><strong>4 months free service</strong> after launch</li></ul><a class="example-btn" href="https://genxultra-premium-example.pages.dev/" target="_blank" rel="noopener noreferrer">View Example ↗</a><a class="btn secondary" href="#contact">Get Started ↗</a></article>
 </div>
+
+<details class="pricing-comparison">
+  <summary>
+    <span class="pricing-comparison-copy">
+      <strong>Compare all three plans</strong>
+      <span>See the key differences side by side before choosing.</span>
+    </span>
+    <span class="pricing-comparison-toggle" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+  </summary>
+  <div class="pricing-comparison-body">
+    <p class="pricing-comparison-scroll-hint">Swipe horizontally to compare all plans.</p>
+    <div class="pricing-comparison-table-wrap" role="region" aria-label="Starter, Business and Premium plan comparison" tabindex="0">
+      <table class="pricing-comparison-table">
+        <caption class="sr-only">A side-by-side comparison of the Starter, Business and Premium website packages.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Plan details</th>
+            <th scope="col">Starter</th>
+            <th scope="col" class="is-business">Business <span class="comparison-best-value">Best value</span></th>
+            <th scope="col">Premium</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Starting price</th><td>৳1,000</td><td class="is-business">৳2,500</td><td>৳5,000</td></tr>
+          <tr><th scope="row">Best suited for</th><td>Personal projects and small businesses</td><td class="is-business">Growing businesses and brands</td><td>Professional websites and advanced needs</td></tr>
+          <tr><th scope="row">Design approach</th><td>Modern website design</td><td class="is-business">Premium UI design</td><td>Premium UI/UX design</td></tr>
+          <tr><th scope="row">Design revisions</th><td>1 included</td><td class="is-business">3 included</td><td>5 included</td></tr>
+          <tr><th scope="row">Responsive layout</th><td>Mobile-responsive</td><td class="is-business">Fully responsive</td><td>Fully responsive</td></tr>
+          <tr><th scope="row">Animation level</th><td>Basic</td><td class="is-business">Smooth</td><td>Advanced</td></tr>
+          <tr><th scope="row">Contact option</th><td>Contact information</td><td class="is-business">Contact form</td><td>Contact form</td></tr>
+          <tr><th scope="row">Social media integration</th><td>—</td><td class="is-business">Included</td><td>Included</td></tr>
+          <tr><th scope="row">SEO support</th><td>Included</td><td class="is-business">Included</td><td>Included</td></tr>
+          <tr><th scope="row">Custom domain registration discount</th><td>—</td><td class="is-business">10% off</td><td>20% off</td></tr>
+          <tr><th scope="row">Free service after launch</th><td>1 month</td><td class="is-business">2 months</td><td>4 months</td></tr>
+          <tr><th scope="row">Client support</th><td>Equal support</td><td class="is-business">Equal support</td><td>Equal support</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pricing-comparison-footnotes">
+      <p><strong>Domain discounts:</strong> Apply to custom domain registration only, not renewals.</p>
+      <p><strong>Managed service:</strong> After the included free-service period, the managed service fee is ৳250–৳300/month. See the managed hosting details below.</p>
+      <p><strong>Pricing:</strong> Listed amounts are starting prices. Final pages, features and project scope are agreed before work begins.</p>
+    </div>
+  </div>
+</details>
+
 <div class="pricing-note reveal"><strong>Design Revision Policy:</strong> One revision means one consolidated list of design changes submitted together. New pages, new functionality, major redesigns and changes outside the agreed project scope are quoted separately.</div>
 <div class="pricing-note reveal support-commitment-note"><strong>Our Support Commitment:</strong> Every client receives the same level of support, care and assistance, regardless of the selected package. We treat all clients with equal respect and attention.</div>
+<div class="entry-package-heading">
+  <h3>Fixed-price, one-page packages</h3>
+  <p>Simple website options with a clearly defined scope and no monthly maintenance fee.</p>
+</div>
 <div class="pricing-selector-controls bundle-selector-controls" aria-label="Choose an entry-level website package">
 <span class="pricing-selector-status" id="bundlePlanStatus" aria-live="polite">Selected: Bundle Package</span>
 <div class="pricing-selector-actions"><button type="button" id="bundlePrev" aria-label="Previous entry-level package">‹</button><button type="button" id="bundleNext" aria-label="Next entry-level package">›</button></div>
@@ -2090,7 +2232,7 @@ html[data-theme="night"]{--focus-ring:#c4d5eb}
 </article>
 </div>
 <div class="pricing-note reveal"><strong>Entry-Level Package Scope:</strong> Portfolio Standard and Landing Standard each cover one basic page with the listed sections. The ৳550 bundle combines landing and portfolio sections into one website. These are fixed package prices for the listed scope. Domain registration, renewals, paid third-party services, extra pages and custom functionality are not included and will be quoted separately before work begins.</div>
-<div class="pricing-note reveal"><strong>Entry-Level Package Scope:</strong> Portfolio Standard and Landing Standard each cover one basic page with the listed sections. These are fixed package prices for the listed scope. Domain registration, renewals, paid third-party services, extra pages and custom functionality are not included and will be quoted separately before work begins.</div>
+
 <div class="pricing-resource-box reveal">
   <div class="pricing-resource-copy">
     <h3>Need a little more information?</h3>
