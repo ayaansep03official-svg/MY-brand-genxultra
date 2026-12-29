@@ -2157,21 +2157,24 @@ html[data-theme="night"] .managed-hosting-chevron{background:var(--panel-2);colo
 html[data-theme="night"] .managed-hosting-important{background:rgba(255,255,255,.045);color:var(--muted)}
 
 
-/* Dark-mode hero background artwork: keep the existing animated preview layered above it. */
-html[data-theme="night"] .hero-visual{
-  background-image:linear-gradient(180deg,rgba(5,8,14,.12),rgba(5,8,14,.28)),url("/6bc15a70d27c6d80baa0d00e3d308908.jpg");
+/* Dark-mode hero section background artwork; keep all hero content and animations above it. */
+html[data-theme="night"] .hero{
+  position:relative;
+  isolation:isolate;
+  background-image:linear-gradient(180deg,rgba(5,8,14,.42),rgba(5,8,14,.58)),url("/6bc15a70d27c6d80baa0d00e3d308908.jpg");
   background-size:cover;
   background-position:center 48%;
   background-repeat:no-repeat;
-  border:1px solid rgba(255,255,255,.14);
-  border-radius:24px;
-  box-shadow:0 28px 70px rgba(0,0,0,.32);
 }
-html[data-theme="night"] .hero-visual .browser-card{z-index:2}
-html[data-theme="night"] .hero-visual .orbit{z-index:1;border-color:rgba(255,255,255,.32)}
-html[data-theme="night"] .hero-visual .float-chip{z-index:3}
+html[data-theme="night"] .hero-visual{
+  background-image:none;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+}
+html[data-theme="night"] .hero:before{display:none}
 @media(max-width:760px){
-  html[data-theme="night"] .hero-visual{border-radius:18px;background-position:center 48%}
+  html[data-theme="night"] .hero{background-position:center 48%}
 }
 </style>
 
