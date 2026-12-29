@@ -1803,6 +1803,34 @@ html[data-theme="night"] .whatsapp-btn{
   .hero { padding-top: 112px; padding-bottom: 68px; min-height: auto; }
   .hero-meta { margin-top: 38px; gap: 16px; }
 }
+
+/* Keep the GenXovise site header square on every screen size and theme. */
+.topbar{border-radius:0!important}
+
+/* Edge-to-edge GenXovise header: flush to viewport with a consistent height. */
+.topbar{
+  position:fixed!important;
+  top:0!important;
+  left:0!important;
+  right:0!important;
+  transform:none!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  min-height:68px;
+  box-sizing:border-box;
+  border-radius:0!important;
+  padding:12px clamp(16px,3vw,40px)!important;
+}
+@media(max-width:760px){
+  .topbar{
+    top:0!important;
+    width:100%!important;
+    min-height:60px;
+    padding:8px 14px!important;
+    border-radius:0!important;
+  }
+}
 </style>
 
 <style>
@@ -2155,6 +2183,34 @@ html[data-theme="night"] .pricing-comparison-footnotes strong{color:#f0f2f5}
 }
 html[data-theme="night"] .managed-hosting-chevron{background:var(--panel-2);color:var(--text)}
 html[data-theme="night"] .managed-hosting-important{background:rgba(255,255,255,.045);color:var(--muted)}
+
+
+/* Move the complete hero composition another 15px down while keeping the hero background attached to the section. */
+.hero{padding-top:340px}
+@media(max-width:760px){.hero{padding-top:320px}}
+
+/* Lift the hero content and animated elements 50px without moving the section background photo. */
+.hero-layout{transform:translateY(-90px)}
+/* Dark-mode hero section background artwork; keep all hero content and animations above it. */
+html[data-theme="night"] .hero{
+  position:relative;
+  isolation:isolate;
+  background-image:linear-gradient(180deg,rgba(5,8,14,.42),rgba(5,8,14,.58)),url("https://raw.githubusercontent.com/ayaansep03official-svg/MY-brand-genxultra/preview/dark-mode-hero-moon-art/6bc15a70d27c6d80baa0d00e3d308908.jpg");
+  background-size:100% auto;
+  background-position:center top;
+  background-repeat:no-repeat;
+  background-color:#05080e;
+}
+html[data-theme="night"] .hero-visual{
+  background-image:none;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+}
+html[data-theme="night"] .hero:before{display:none}
+@media(max-width:760px){
+  html[data-theme="night"] .hero{background-size:100% auto;background-position:center top}
+}
 </style>
 
 </head>
@@ -2174,7 +2230,7 @@ html[data-theme="night"] .managed-hosting-important{background:rgba(255,255,255,
 <div class="actions"><a class="btn" href="#pricing">View Website Plans ↗</a><a class="btn secondary" href="#work">Explore our work ↓</a></div>
 <div class="hero-meta reveal"><div><strong>Mobile-ready</strong>Layouts for every screen</div><div><strong>Clear scope</strong>Agreed before work begins</div><div><strong>Ongoing care</strong>Support options after launch</div></div>
 </div>
-<div class="hero-visual" aria-label="Animated preview of a modern website design">
+<div class="hero-visual" aria-label="Hero visual: a moonlit mountain landscape in dark mode and an animated website preview in light mode">
 <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
 <div class="float-chip chip-top">Creative design</div>
 <div class="browser-card">
