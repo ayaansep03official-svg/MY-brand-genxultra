@@ -2211,6 +2211,11 @@ html[data-theme="night"] .hero:before{display:none}
 @media(max-width:760px){
   html[data-theme="night"] .hero{background-size:100% auto;background-position:center top}
 }
+/* Keep “build websites” together as one headline line across screen sizes. */
+.headline-first-line{display:inline-block;white-space:nowrap;font-size:clamp(36px,5.2vw,60px)}
+@media(max-width:760px){
+  .headline-first-line{font-size:clamp(29px,8vw,50px)}
+}
 </style>
 
 </head>
@@ -2225,7 +2230,7 @@ html[data-theme="night"] .hero:before{display:none}
 <section class="hero" id="home"><div class="wrap hero-layout">
 <div class="hero-copy">
 
-<h1 class="headline-reveal">We build websites<br>that make<br><span class="gradient">an impact</span></h1>
+<h1 class="headline-reveal"><span class="headline-first-line">We build websites</span><br>that make<br><span class="gradient">an impact</span></h1>
 
 <div class="actions"><a class="btn" href="#pricing">View Website Plans ↗</a><a class="btn secondary" href="#work">Explore our work ↓</a></div>
 <div class="hero-meta reveal"><div><strong>Mobile-ready</strong>Layouts for every screen</div><div><strong>Clear scope</strong>Agreed before work begins</div><div><strong>Ongoing care</strong>Support options after launch</div></div>
