@@ -1343,6 +1343,49 @@ html[data-theme="night"] .bundle-book-grid .mini-package-label{
   border-radius:999px;
 }
 
+
+
+/* Consistent liquid ripple feedback for every button and button-style link. */
+.gx-liquid-button{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+.gx-liquid-button > *{
+  position:relative;
+  z-index:1;
+}
+.gx-liquid-wave{
+  position:absolute!important;
+  z-index:0!important;
+  display:block;
+  width:var(--gx-wave-size);
+  height:var(--gx-wave-size);
+  left:var(--gx-wave-x);
+  top:var(--gx-wave-y);
+  border-radius:50%;
+  pointer-events:none;
+  background:radial-gradient(circle,rgba(255,255,255,.58) 0%,rgba(255,255,255,.28) 38%,rgba(255,255,255,0) 72%);
+  transform:translate(-50%,-50%) scale(.04);
+  opacity:0;
+  animation:gxLiquidRipple .72s cubic-bezier(.16,.72,.25,1) forwards;
+}
+html[data-theme="night"] .gx-liquid-wave{
+  background:radial-gradient(circle,rgba(120,175,255,.42) 0%,rgba(120,175,255,.2) 40%,rgba(120,175,255,0) 74%);
+}
+.gx-liquid-button:active{filter:brightness(1.07)}
+@keyframes gxLiquidRipple{
+  0%{transform:translate(-50%,-50%) scale(.04);opacity:0}
+  12%{opacity:.82}
+  100%{transform:translate(-50%,-50%) scale(1.18);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .gx-liquid-wave{display:none!important;animation:none!important}
+  .gx-liquid-button:active{filter:none}
+}
+
 </style>
 </head>
 <body>
@@ -1745,6 +1788,43 @@ updateActiveNavFromScroll();
     });
   });
   render();
+})();
+
+
+
+/* Lightweight, delegated liquid ripple interaction. Supports mouse, touch and keyboard. */
+(()=>{
+  const selector='button,a.btn,a.nav-cta,a.example-btn,a.hosting-check-link,a.domain-link,a.ownership-link';
+  document.querySelectorAll(selector).forEach(el=>el.classList.add('gx-liquid-button'));
+
+  function ripple(el,x,y){
+    if(!el||!el.isConnected||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const rect=el.getBoundingClientRect();
+    const size=Math.ceil(Math.hypot(rect.width,rect.height)*2.15);
+    const wave=document.createElement('span');
+    wave.className='gx-liquid-wave';
+    wave.setAttribute('aria-hidden','true');
+    wave.style.setProperty('--gx-wave-size',size+'px');
+    wave.style.setProperty('--gx-wave-x',(x-rect.left)+'px');
+    wave.style.setProperty('--gx-wave-y',(y-rect.top)+'px');
+    el.appendChild(wave);
+    wave.addEventListener('animationend',()=>wave.remove(),{once:true});
+  }
+
+  document.addEventListener('pointerdown',event=>{
+    const el=event.target.closest(selector);
+    if(!el||el.disabled||el.getAttribute('aria-disabled')==='true')return;
+    el.classList.add('gx-liquid-button');
+    ripple(el,event.clientX,event.clientY);
+  },{passive:true});
+
+  document.addEventListener('click',event=>{
+    if(event.detail!==0)return;
+    const el=event.target.closest(selector);
+    if(!el||el.disabled||el.getAttribute('aria-disabled')==='true')return;
+    const rect=el.getBoundingClientRect();
+    ripple(el,rect.left+rect.width/2,rect.top+rect.height/2);
+  });
 })();
 
 </script>
