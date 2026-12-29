@@ -1543,6 +1543,142 @@ html[data-theme="night"] .theme-toggle:hover .theme-track{background:linear-grad
   .gx-liquid-card:after{transition:none!important}
 }
 
+
+/* Important Note disclosure: a compact control that opens the complete policy details. */
+.important-note{
+  margin-top:24px;
+  padding:12px;
+  border:1px solid rgba(255,255,255,.76);
+  border-radius:20px;
+  background:var(--bg);
+  box-shadow:var(--neu-raised);
+}
+.important-note-toggle{
+  position:relative;
+  display:flex;
+  align-items:center;
+  width:100%;
+  min-height:66px;
+  gap:14px;
+  padding:10px 14px;
+  border:1px solid rgba(255,255,255,.72);
+  border-radius:15px;
+  background:linear-gradient(135deg,rgba(255,255,255,.58),rgba(255,255,255,.18));
+  color:var(--text);
+  text-align:left;
+  cursor:pointer;
+  box-shadow:inset 1px 1px 2px rgba(255,255,255,.8),0 3px 10px rgba(94,112,143,.08);
+  transition:background .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.important-note-toggle:hover{
+  border-color:rgba(126,151,190,.55);
+  background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(218,229,245,.34));
+  box-shadow:inset 1px 1px 2px rgba(255,255,255,.92),0 6px 16px rgba(94,112,143,.12);
+}
+.important-note-symbol{
+  display:grid;
+  place-items:center;
+  flex:0 0 42px;
+  width:42px;
+  height:42px;
+  border:1px solid rgba(255,255,255,.8);
+  border-radius:13px;
+  background:var(--bg);
+  color:#526985;
+  box-shadow:var(--neu-inset);
+}
+.important-note-symbol svg,.important-note-chevron svg{
+  display:block;
+  width:21px;
+  height:21px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.important-note-label{display:grid;gap:2px;min-width:0;flex:1}
+.important-note-label strong{font-size:15px;line-height:1.35;font-weight:800}
+.important-note-label small{font-size:12px;line-height:1.45;color:var(--muted);font-weight:500}
+.important-note-chevron{
+  display:grid;
+  place-items:center;
+  flex:0 0 36px;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  color:var(--muted);
+  background:rgba(255,255,255,.3);
+  transition:transform .42s cubic-bezier(.16,1,.3,1),background .25s ease,color .25s ease;
+}
+.important-note-toggle[aria-expanded="true"] .important-note-chevron{
+  transform:rotate(180deg);
+  color:var(--text);
+  background:rgba(255,255,255,.58);
+}
+.important-note-panel{
+  display:grid;
+  grid-template-rows:0fr;
+  margin-top:0;
+  opacity:0;
+  transition:grid-template-rows .52s cubic-bezier(.16,1,.3,1),margin-top .42s cubic-bezier(.16,1,.3,1),opacity .28s ease;
+}
+.important-note-panel.is-open{
+  grid-template-rows:1fr;
+  margin-top:14px;
+  opacity:1;
+}
+.important-note-panel-inner{
+  display:grid;
+  gap:12px;
+  min-height:0;
+  overflow:hidden;
+}
+.important-note-panel .pricing-note{
+  margin:0;
+  padding:18px 20px;
+  border:1px solid rgba(255,255,255,.68);
+  border-radius:15px;
+  background:linear-gradient(135deg,rgba(255,255,255,.42),rgba(255,255,255,.16));
+  box-shadow:var(--neu-inset);
+}
+html[data-theme="night"] .important-note{
+  border-color:rgba(255,255,255,.08);
+}
+html[data-theme="night"] .important-note-toggle{
+  color:var(--text);
+  border-color:rgba(255,255,255,.08);
+  background:linear-gradient(135deg,rgba(90,106,130,.3),rgba(40,48,63,.45));
+  box-shadow:var(--neu-inset);
+}
+html[data-theme="night"] .important-note-toggle:hover{
+  border-color:rgba(164,188,224,.3);
+  background:linear-gradient(135deg,rgba(100,119,148,.36),rgba(43,52,69,.58));
+}
+html[data-theme="night"] .important-note-symbol{
+  color:#c6d6ed;
+  border-color:rgba(255,255,255,.08);
+}
+html[data-theme="night"] .important-note-chevron{background:rgba(255,255,255,.05)}
+html[data-theme="night"] .important-note-toggle[aria-expanded="true"] .important-note-chevron{background:rgba(255,255,255,.1)}
+html[data-theme="night"] .important-note-panel .pricing-note{
+  background:linear-gradient(135deg,rgba(68,82,105,.3),rgba(38,46,60,.42));
+  border-color:rgba(255,255,255,.07);
+}
+@media(max-width:760px){
+  .important-note{margin-top:20px;padding:9px;border-radius:17px}
+  .important-note-toggle{min-height:64px;gap:11px;padding:9px 10px;border-radius:13px}
+  .important-note-symbol{flex-basis:38px;width:38px;height:38px;border-radius:11px}
+  .important-note-label strong{font-size:14px}
+  .important-note-label small{font-size:11px}
+  .important-note-chevron{flex-basis:34px;width:34px;height:34px}
+  .important-note-panel.is-open{margin-top:10px}
+  .important-note-panel .pricing-note{padding:15px 14px;border-radius:13px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .important-note-toggle,.important-note-panel,.important-note-chevron{transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -1677,11 +1813,28 @@ html[data-theme="night"] .theme-toggle:hover .theme-track{background:linear-grad
 
 </ul></article>
 </div>
-<div class="pricing-note reveal"><strong>Add-on Notes:</strong> Add-on prices are starting prices where indicated. Extra Page pricing covers page setup only; design, content entry and additional functionality are charged separately. We will confirm the exact scope and any additional costs with you before starting. Features already included in your selected package will not be charged again as add-ons. Third-party paid services, if required, are billed separately with your approval.</div>
 
-<div class="pricing-note reveal"><strong>Hosting &amp; Usage Policy:</strong> Website hosting, bandwidth, requests and other resource usage are subject to the limits and policies of the selected hosting provider and plan. If a website exceeds included limits or requires additional resources, a paid upgrade or extra charges may be necessary. We will inform the client and obtain approval before making any paid upgrade or incurring additional hosting costs. Actual limits and charges depend on the provider and the selected plan.</div>
+<div class="important-note">
+  <button class="important-note-toggle" id="importantNoteToggle" type="button"
+    aria-expanded="false" aria-controls="importantNotePanel">
+    <span class="important-note-symbol" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10.8v5.1m0-8h.01"/></svg>
+    </span>
+    <span class="important-note-label">
+      <strong>Important Note</strong>
+      <small>Pricing, hosting and additional service details</small>
+    </span>
+    <span class="important-note-chevron" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+    </span>
+  </button>
+  <div class="important-note-panel" id="importantNotePanel" aria-hidden="true" inert>
+    <div class="important-note-panel-inner">
+<div class="pricing-note important-note-item"><strong>Add-on Notes:</strong> Add-on prices are starting prices where indicated. Extra Page pricing covers page setup only; design, content entry and additional functionality are charged separately. We will confirm the exact scope and any additional costs with you before starting. Features already included in your selected package will not be charged again as add-ons. Third-party paid services, if required, are billed separately with your approval.</div>
 
-<div class="pricing-note reveal"><strong>Additional Charges &amp; Client Responsibilities:</strong>
+<div class="pricing-note important-note-item"><strong>Hosting &amp; Usage Policy:</strong> Website hosting, bandwidth, requests and other resource usage are subject to the limits and policies of the selected hosting provider and plan. If a website exceeds included limits or requires additional resources, a paid upgrade or extra charges may be necessary. We will inform the client and obtain approval before making any paid upgrade or incurring additional hosting costs. Actual limits and charges depend on the provider and the selected plan.</div>
+
+<div class="pricing-note important-note-item"><strong>Additional Charges &amp; Client Responsibilities:</strong>
 Some requests or situations are outside the included package and may require an additional fee, including:
 <ul style="margin:10px 0 10px 20px;padding:0;display:grid;gap:6px">
 <li>Domain purchase, renewal, DNS or email services, and paid hosting plans.</li>
@@ -1694,6 +1847,9 @@ Some requests or situations are outside the included package and may require an 
 </ul>
 The client is responsible for providing accurate text, images, logos, business details and any required account access, and for paying third-party provider charges associated with their website. We will explain any additional work or cost and get the client's approval before starting paid work or making a paid upgrade. No extra charge will be made without approval. Bugs or errors caused by our own work within the agreed project scope will be corrected without an additional development fee.
 </div>
+    </div>
+  </div>
+</div>
 </div></section>
 <section class="section" id="process"><div class="wrap"><div class="section-head reveal"><h2>A simple path from idea<br>to <span class="gradient">launch.</span></h2><p>Good websites start with a clear plan. Here's how a typical project can move forward.</p></div>
 <ol class="process-list"><li class="process-item reveal"><h3>Tell us your idea</h3><p>Share what your website is for, who it should reach and what you want it to do.</p></li><li class="process-item reveal"><h3>Plan &amp; design</h3><p>We agree on the pages, visual direction, content and project scope before building.</p></li><li class="process-item reveal"><h3>Build &amp; launch</h3><p>We develop the website, review it together and prepare it for publishing.</p></li></ol></div></section>
@@ -1705,6 +1861,21 @@ const menu=document.getElementById('menu'),nav=document.getElementById('nav');
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
 document.getElementById('year').textContent=new Date().getFullYear();
+/* Accessible Important Note disclosure with a single coordinated open/close state. */
+(()=>{
+  const toggle=document.getElementById('importantNoteToggle');
+  const panel=document.getElementById('importantNotePanel');
+  if(!toggle||!panel)return;
+  toggle.addEventListener('click',()=>{
+    const open=toggle.getAttribute('aria-expanded')!=='true';
+    toggle.setAttribute('aria-expanded',String(open));
+    panel.setAttribute('aria-hidden',String(!open));
+    panel.classList.toggle('is-open',open);
+    if(open)panel.removeAttribute('inert');
+    else panel.setAttribute('inert','');
+  });
+})();
+
 
 /* Persist the visitor's day/night choice */
 const themeToggle=document.getElementById('themeToggle');
@@ -1856,6 +2027,7 @@ updateActiveNavFromScroll();
     '.process-item','.cta-box'
   ];
   document.querySelectorAll(autoRevealSelectors.join(',')).forEach(item=>{
+    if(item.closest('.important-note-panel'))return;
     item.classList.add('reveal');
   });
   const revealItems=[...document.querySelectorAll('.reveal')];
