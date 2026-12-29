@@ -2097,6 +2097,42 @@ html[data-theme="night"] .pricing-comparison-footnotes strong{color:#f0f2f5}
 @media(prefers-reduced-motion:reduce){
   .pricing-comparison>summary,.pricing-comparison-toggle svg{transition:none}
 }
+
+/* Expandable managed-hosting card */
+.managed-hosting-disclosure{display:block;grid-column:1/-1;width:100%;max-width:760px;margin-inline:auto;padding:0;overflow:hidden}
+.managed-hosting-trigger{
+  min-height:88px;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px;
+  cursor:pointer;list-style:none;border-radius:inherit;transition:background .2s ease;
+}
+.managed-hosting-trigger::-webkit-details-marker{display:none}
+.managed-hosting-trigger:hover{background:var(--panel-2)}
+.managed-hosting-trigger:focus-visible{outline:2px solid var(--focus-ring,#40556f);outline-offset:-3px}
+.managed-hosting-trigger-copy{display:grid;gap:5px;min-width:0}
+.managed-hosting-trigger-copy strong{font:700 17px/1.35 "Space Grotesk","DM Sans",sans-serif;color:var(--text)}
+.managed-hosting-trigger-copy>span{font-size:13px;line-height:1.55;color:var(--muted)}
+.managed-hosting-chevron{
+  flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;
+  border:1px solid var(--line);border-radius:13px;background:var(--panel);
+}
+.managed-hosting-chevron svg{width:20px;height:20px;transition:transform .22s ease}
+.managed-hosting-disclosure[open] .managed-hosting-chevron svg{transform:rotate(180deg)}
+.managed-hosting-content{padding:0 22px 20px}
+.managed-hosting-content .addon-list{margin-top:0}
+.managed-hosting-important{
+  margin-top:15px;padding:15px 16px;border:1px solid var(--line);border-radius:13px;
+  background:var(--panel-2);font-size:13px;line-height:1.7;color:var(--muted)
+}
+.managed-hosting-important strong{color:var(--text)}
+@media(max-width:760px){
+  .managed-hosting-trigger{min-height:82px;padding:17px 16px}
+  .managed-hosting-content{padding:0 16px 16px}
+  .managed-hosting-important{padding:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  .managed-hosting-trigger,.managed-hosting-chevron svg{transition:none}
+}
+html[data-theme="night"] .managed-hosting-chevron{background:var(--panel-2);color:var(--text)}
+html[data-theme="night"] .managed-hosting-important{background:rgba(255,255,255,.045);color:var(--muted)}
 </style>
 
 </head>
@@ -2245,7 +2281,16 @@ html[data-theme="night"] .pricing-comparison-footnotes strong{color:#f0f2f5}
   <a class="pricing-resource-extra" href="#hosting-options">Compare hosting options</a>
 </div></div></section><section class="section" id="hosting-options"><div class="wrap"><div class="section-head reveal"><h2>GenXovise <span class="gradient">managed hosting.</span></h2><p>Every website is hosted and managed by GenXovise. We handle the hosting setup and routine website care, and explain any provider charges before they are incurred.</p></div>
 <div class="addon-grid">
-<article class="addon-card reveal"><h3>GenXovise Managed Hosting</h3><p class="addon-subtitle">Hosting setup and routine website care managed by our team.</p><ul class="addon-list">
+<details class="addon-card reveal managed-hosting-disclosure">
+  <summary class="managed-hosting-trigger">
+    <span class="managed-hosting-trigger-copy">
+      <strong>GenXovise Managed Hosting</strong>
+      <span>Hosting setup and routine website care managed by our team.</span>
+    </span>
+    <span class="managed-hosting-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </summary>
+  <div class="managed-hosting-content">
+    <ul class="addon-list">
 <li><span class="addon-name">Hosting account</span><span class="addon-price">Managed by GenXovise</span><span class="addon-detail">Your website is hosted in a GenXovise-managed account.</span></li>
 <li><span class="addon-name">Managed service</span><span class="addon-price">৳250–৳300/month</span><span class="addon-detail">After the package's included free-service period: hosting management, basic monitoring, support and minor content/design updates within the agreed scope.</span></li>
 <li><span class="addon-name">Website Monitoring</span><span class="addon-price">Included</span><span class="addon-detail">Routine checks to help confirm the website is working as expected.</span></li>
@@ -2255,9 +2300,11 @@ html[data-theme="night"] .pricing-comparison-footnotes strong{color:#f0f2f5}
 <li><span class="addon-name">Technical Support</span><span class="addon-price">Included</span><span class="addon-detail">Support for website and hosting issues within the agreed maintenance scope.</span></li>
 <li><span class="addon-name">Extra usage or paid hosting</span><span class="addon-price">If required, extra</span><span class="addon-detail">Provider upgrades, paid hosting, database or usage charges are not included in the monthly management fee. We will explain the cost and get approval first.</span></li>
 <li><span class="addon-name">Ownership &amp; transfer</span><span class="addon-price">Agreed in writing</span><span class="addon-detail">Website ownership, data access, backup arrangements and any future transfer terms will be clearly documented in the service agreement.</span></li>
-</ul></article>
+    </ul>
+    <div class="managed-hosting-important"><strong>Important:</strong> Hosting is managed by GenXovise for all regular website packages. The monthly fee is a GenXovise management and maintenance fee, not a promise of unlimited hosting or unlimited changes. New features, major redesigns, domain renewals and third-party/provider charges are separate unless specifically included in the written project agreement.</div>
+  </div>
+</details>
 </div>
-<div class="pricing-note reveal"><strong>Important:</strong> Hosting is managed by GenXovise for all regular website packages. The monthly fee is a GenXovise management and maintenance fee, not a promise of unlimited hosting or unlimited changes. New features, major redesigns, domain renewals and third-party/provider charges are separate unless specifically included in the written project agreement.</div>
 </div></section>
 
 <section class="section" id="add-ons"><div class="wrap">
