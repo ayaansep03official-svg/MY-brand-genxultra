@@ -1405,6 +1405,143 @@ html[data-theme="night"] .gradient{
   filter:drop-shadow(0 1px 0 rgba(255,255,255,.10)) drop-shadow(0 2px 2px rgba(0,0,0,.34));
 }
 
+
+/* GenXovise icon system: crisp inline SVGs and tactile feature markers. */
+.project-tag{display:inline-flex;align-items:center;gap:8px}
+.project-icon{width:17px;height:17px;flex:0 0 17px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.feature-list{gap:14px}
+.feature-list span{position:relative;display:block;padding-left:29px;min-height:20px}
+.feature-list span:before{
+  content:"";position:absolute;left:0;top:2px;width:17px;height:17px;border-radius:50%;
+  background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(205,216,232,.45));
+  border:1px solid rgba(128,148,177,.34);
+  box-shadow:inset 1px 1px 2px rgba(255,255,255,.9),0 2px 5px rgba(91,108,135,.12);
+}
+.feature-list span:after{
+  content:"";position:absolute;left:6px;top:7px;width:6px;height:3px;
+  border-left:1.6px solid #526985;border-bottom:1.6px solid #526985;
+  transform:rotate(-45deg);
+}
+html[data-theme="night"] .feature-list span:before{
+  background:linear-gradient(145deg,rgba(125,146,177,.28),rgba(35,42,54,.8));
+  border-color:rgba(174,194,224,.18);
+  box-shadow:inset 1px 1px 2px rgba(255,255,255,.08),0 2px 5px rgba(0,0,0,.22);
+}
+html[data-theme="night"] .feature-list span:after{border-color:#c6d6ed}
+.gx-inline-icon{display:inline-flex;width:1em;height:1em;align-items:center;justify-content:center;vertical-align:-.14em;margin-left:3px}
+.gx-inline-icon svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Pointer-following liquid light: a soft reflection, not a card-lift animation. */
+.gx-liquid-card{position:relative;isolation:isolate}
+.gx-liquid-card:after{
+  content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;opacity:0;
+  background:radial-gradient(280px circle at var(--gx-spot-x,50%) var(--gx-spot-y,50%),rgba(255,255,255,.62),rgba(208,222,244,.24) 38%,transparent 72%);
+  transition:opacity .28s ease;
+}
+.gx-liquid-card>*{position:relative;z-index:2}
+.gx-liquid-card>.plan-badge{position:absolute;z-index:3}
+@media(hover:hover) and (pointer:fine){
+  .gx-liquid-card:hover:after,.gx-liquid-card:focus-within:after{opacity:1}
+  .gx-liquid-card:hover{border-color:rgba(130,153,190,.58)}
+  html[data-theme="night"] .gx-liquid-card:after{
+    background:radial-gradient(280px circle at var(--gx-spot-x,50%) var(--gx-spot-y,50%),rgba(171,197,235,.24),rgba(111,143,190,.12) 38%,transparent 72%);
+  }
+  html[data-theme="night"] .gx-liquid-card:hover{border-color:rgba(157,181,218,.42)}
+}
+@media(hover:none){
+  .gx-liquid-card:after{display:none}
+}
+
+/* Theme transitions: keep the existing glass roller and its synchronized labels/icons intact. */
+.gx-theme-animating body,
+.gx-theme-animating .topbar,
+.gx-theme-animating .hero,
+.gx-theme-animating .nav,
+.gx-theme-animating .card,
+.gx-theme-animating .pricing-card,
+.gx-theme-animating .feature-panel,
+.gx-theme-animating .project,
+.gx-theme-animating .pricing-note,
+.gx-theme-animating .domain-cta,
+.gx-theme-animating .ownership-cta,
+.gx-theme-animating .cta-box,
+.gx-theme-animating .addon-card,
+.gx-theme-animating .process-item,
+.gx-theme-animating .theme-toggle,
+.gx-theme-animating .feature-list span:before{
+  transition:background .48s cubic-bezier(.22,1,.36,1),background-color .48s cubic-bezier(.22,1,.36,1),
+    color .48s cubic-bezier(.22,1,.36,1),border-color .48s cubic-bezier(.22,1,.36,1),
+    box-shadow .48s cubic-bezier(.22,1,.36,1)!important;
+}
+.gx-theme-wash{
+  position:fixed;inset:0;z-index:9999;pointer-events:none;
+  background:linear-gradient(125deg,rgba(255,255,255,.2),rgba(126,151,190,.16),rgba(255,255,255,.08));
+  clip-path:circle(0 at var(--gx-theme-x,50%) var(--gx-theme-y,50%));
+  animation:gxThemeWash .58s cubic-bezier(.16,1,.3,1) forwards;
+}
+@keyframes gxThemeWash{
+  0%{clip-path:circle(0 at var(--gx-theme-x,50%) var(--gx-theme-y,50%));opacity:0}
+  18%{opacity:.72}
+  72%{opacity:.48}
+  100%{clip-path:circle(150vmax at var(--gx-theme-x,50%) var(--gx-theme-y,50%));opacity:0}
+}
+.theme-icon{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* Larger invisible switch hit-area, while keeping the capsule and glass roller compact. */
+.theme-toggle{
+  display:grid;place-items:center;width:88px;height:44px;min-width:88px;padding:0;
+  border:0;background:transparent;box-shadow:none;overflow:visible;
+}
+.theme-toggle:hover{transform:none;background:transparent;box-shadow:none}
+.theme-track{
+  width:88px;height:30px;border:1px solid rgba(255,255,255,.58);border-radius:999px;
+  background:linear-gradient(145deg,rgba(226,226,229,.88),rgba(166,167,174,.72));
+  box-shadow:inset 2px 2px 6px rgba(255,255,255,.78),inset -3px -4px 9px rgba(83,85,96,.22),0 8px 20px rgba(35,36,45,.16);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.theme-toggle:hover .theme-track{background:linear-gradient(145deg,rgba(232,232,235,.92),rgba(171,172,180,.78));box-shadow:inset 2px 2px 6px rgba(255,255,255,.8),inset -3px -4px 9px rgba(83,85,96,.22),0 10px 24px rgba(35,36,45,.2)}
+html[data-theme="night"] .theme-toggle{background:transparent;border:0;box-shadow:none}
+html[data-theme="night"] .theme-track{
+  background:linear-gradient(145deg,rgba(83,88,101,.92),rgba(43,48,61,.88));
+  border-color:rgba(255,255,255,.24);
+  box-shadow:inset 2px 2px 7px rgba(255,255,255,.18),inset -3px -4px 10px rgba(0,0,0,.28),0 8px 20px rgba(0,0,0,.28);
+}
+html[data-theme="night"] .theme-toggle:hover .theme-track{background:linear-gradient(145deg,rgba(91,97,112,.95),rgba(48,53,67,.92))}
+@media(max-width:760px){
+  .theme-toggle{width:84px;height:44px;min-width:84px;padding:0}
+  .theme-track{width:80px;height:28px}
+  html[data-theme="night"] .theme-thumb{transform:translate(42px,-50%)}
+  .menu{width:44px;height:44px;flex:0 0 44px}
+  .topbar{min-height:60px;padding:8px 12px;gap:8px}
+  .nav,.nav.open{
+    top:calc(100% + 10px);left:0;right:0;width:100%;padding:10px;
+    border:1px solid rgba(255,255,255,.68);border-radius:18px;
+    box-shadow:0 16px 36px rgba(55,68,91,.16),inset 0 1px 0 rgba(255,255,255,.8);
+  }
+  .nav a{min-height:48px;padding:12px 12px;border:0;border-radius:11px}
+  .nav a:last-child{border-bottom:0}
+  .nav a.is-active{background:rgba(255,255,255,.42);color:var(--text)}
+  .actions{gap:10px}
+  .actions .btn,.contact-row .btn,.nav-cta{min-height:48px}
+  .pricing-selector-actions button,.bundle-selector-controls button{min-width:44px;min-height:44px}
+  .section{scroll-margin-top:92px}
+  .hero-visual{max-width:100%;overflow:clip}
+  .work-item a{display:inline-flex;align-items:center;min-height:44px}
+  .pricing-card .btn,.pricing-card .example-btn,.pricing-card .hosting-check-link{min-height:46px}
+  .foot a{display:inline-flex;align-items:center;min-height:40px}
+}
+@media(max-width:380px){
+  .topbar{width:calc(100% - 14px);padding-inline:9px;gap:6px}
+  .brand{font-size:13px;letter-spacing:-.35px}
+  .theme-toggle{width:82px;min-width:82px}
+  .theme-track{width:78px}
+  .theme-label{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .gx-theme-wash{display:none!important;animation:none!important}
+  .gx-liquid-card:after{transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -1444,9 +1581,9 @@ html[data-theme="night"] .gradient{
 </div></section>
 <section class="section" id="work"><div class="wrap"><div class="section-head reveal"><h2>Selected <span class="gradient">projects.</span></h2><p>Projects built across the GenXovise ecosystem. These are in-house examples, not client case studies.</p></div>
 <div class="work-list">
-<article class="work-item reveal"><div><div class="project-tag">Gaming · Interactive</div><h3>GenXovise Gaming Pro</h3><p>A dark gaming-inspired experience with browser mini-games and animated details.</p></div><a href="https://genxultra-gaming-pro.pages.dev/" target="_blank" rel="noopener noreferrer">View live website ↗</a></article>
-<article class="work-item reveal"><div><div class="project-tag">Coding · Creator</div><h3>GenXovise Coding Zone</h3><p>A home for coding tutorials, projects and technology learning.</p></div><a href="https://genxultra-coding-zone.pages.dev/" target="_blank" rel="noopener noreferrer">View live website ↗</a></article>
-<article class="work-item reveal"><div><div class="project-tag">Ecommerce · Online Store</div><h3>GenXovise Ecommerce</h3><p>A modern online storefront with product browsing and Daraz affiliate shopping.</p></div><a href="https://genxultra-ecommerce.pages.dev/" target="_blank" rel="noopener noreferrer">View live website ↗</a></article>
+<article class="work-item reveal"><div><div class="project-tag"><svg class="project-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 8h9.6a3.1 3.1 0 0 1 3 2.4l1 4a2.1 2.1 0 0 1-3.5 2L14.8 14H9.2l-2.5 2.4a2.1 2.1 0 0 1-3.5-2l1-4A3.1 3.1 0 0 1 7.2 8Z"/><path d="M8.2 10.2v3.6m-1.8-1.8H10m4.9-.9h.01m2.1 2h.01"/></svg>Gaming · Interactive</div><h3>GenXovise Gaming Pro</h3><p>A dark gaming-inspired experience with browser mini-games and animated details.</p></div><a href="https://genxultra-gaming-pro.pages.dev/" target="_blank" rel="noopener noreferrer">View live website ↗</a></article>
+<article class="work-item reveal"><div><div class="project-tag"><svg class="project-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8.5 7-5 5 5 5m7-10 5 5-5 5m-2.2-13-2.6 16"/></svg>Coding · Creator</div><h3>GenXovise Coding Zone</h3><p>A home for coding tutorials, projects and technology learning.</p></div><a href="https://genxultra-coding-zone.pages.dev/" target="_blank" rel="noopener noreferrer">View live website ↗</a></article>
+<article class="work-item reveal"><div><div class="project-tag"><svg class="project-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>Ecommerce · Online Store</div><h3>GenXovise Ecommerce</h3><p>A modern online storefront with product browsing and Daraz affiliate shopping.</p></div><a href="https://genxultra-ecommerce.pages.dev/" target="_blank" rel="noopener noreferrer">View live website ↗</a></article>
 
 </div></div></section>
 <section class="section" id="pricing"><div class="wrap">
@@ -1581,8 +1718,24 @@ function applyTheme(theme){
 }
 const savedTheme=localStorage.getItem('gx-web-studio-theme');
 applyTheme(savedTheme==='night'?'night':'day');
+function beginThemeTransition(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const rect=themeToggle.getBoundingClientRect();
+  document.documentElement.style.setProperty('--gx-theme-x',(rect.left+rect.width/2)+'px');
+  document.documentElement.style.setProperty('--gx-theme-y',(rect.top+rect.height/2)+'px');
+  document.documentElement.classList.remove('gx-theme-animating');
+  void document.documentElement.offsetWidth;
+  document.documentElement.classList.add('gx-theme-animating');
+  window.setTimeout(()=>document.documentElement.classList.remove('gx-theme-animating'),620);
+  const wash=document.createElement('span');
+  wash.className='gx-theme-wash';
+  wash.setAttribute('aria-hidden','true');
+  document.body.appendChild(wash);
+  wash.addEventListener('animationend',()=>wash.remove(),{once:true});
+}
 themeToggle.addEventListener('click',()=>{
   const next=document.documentElement.getAttribute('data-theme')==='night'?'day':'night';
+  beginThemeTransition();
   applyTheme(next);
   localStorage.setItem('gx-web-studio-theme',next);
 });
@@ -1811,6 +1964,49 @@ updateActiveNavFromScroll();
 
 
 
+/* Unified SVG arrow icons and pointer-following liquid card highlights. */
+(()=>{
+  const arrowSvg={
+    '↗':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>',
+    '↓':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg>',
+    '‹':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>',
+    '›':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>'
+  };
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  const textNodes=[];
+  while(walker.nextNode()){
+    const node=walker.currentNode;
+    if(node.parentElement?.closest('script,style,svg,[aria-hidden="true"]'))continue;
+    if(/[↗↓‹›]/.test(node.nodeValue||''))textNodes.push(node);
+  }
+  textNodes.forEach(node=>{
+    const parts=(node.nodeValue||'').split(/([↗↓‹›])/g);
+    const fragment=document.createDocumentFragment();
+    parts.forEach(part=>{
+      if(arrowSvg[part]){
+        const icon=document.createElement('span');
+        icon.className='gx-inline-icon';
+        icon.setAttribute('aria-hidden','true');
+        icon.innerHTML=arrowSvg[part];
+        fragment.appendChild(icon);
+      }else if(part){
+        fragment.appendChild(document.createTextNode(part));
+      }
+    });
+    node.parentNode?.replaceChild(fragment,node);
+  });
+
+  const cards=[...document.querySelectorAll('.card,.pricing-card')].filter(card=>!card.closest('.bundle-book-grid'));
+  cards.forEach(card=>{
+    card.classList.add('gx-liquid-card');
+    card.addEventListener('pointermove',event=>{
+      if(event.pointerType!=='mouse')return;
+      const rect=card.getBoundingClientRect();
+      card.style.setProperty('--gx-spot-x',(event.clientX-rect.left)+'px');
+      card.style.setProperty('--gx-spot-y',(event.clientY-rect.top)+'px');
+    },{passive:true});
+  });
+})();
 /* Lightweight, delegated liquid ripple interaction. Supports mouse, touch and keyboard. */
 (()=>{
   const selector='button:not(#themeToggle),a.btn,a.nav-cta,a.example-btn,a.hosting-check-link,a.domain-link,a.ownership-link';
