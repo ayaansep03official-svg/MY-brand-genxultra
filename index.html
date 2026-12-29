@@ -1794,7 +1794,7 @@ updateActiveNavFromScroll();
 
 /* Lightweight, delegated liquid ripple interaction. Supports mouse, touch and keyboard. */
 (()=>{
-  const selector='button,a.btn,a.nav-cta,a.example-btn,a.hosting-check-link,a.domain-link,a.ownership-link';
+  const selector='button:not(#themeToggle),a.btn,a.nav-cta,a.example-btn,a.hosting-check-link,a.domain-link,a.ownership-link';
   document.querySelectorAll(selector).forEach(el=>el.classList.add('gx-liquid-button'));
 
   function ripple(el,x,y){
