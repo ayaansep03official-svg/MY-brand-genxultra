@@ -2268,6 +2268,46 @@ html[data-theme="night"] .hero{background-image:none!important}
 html[data-theme="night"] .gx-hero-scene__day{opacity:.08;filter:saturate(.72) brightness(.72)}
 html[data-theme="night"] .gx-hero-scene__night{clip-path:ellipse(165% 155% at 50% 42%)}
 
+/* The moon is a separate moving slice of the same night artwork.
+   Mask its original still position, then lift the matched moon upward
+   from behind the mountain ridge so the real photographic texture is kept. */
+.gx-hero-scene{
+  --gx-moon-x:54.8%;
+  --gx-moon-y:26%;
+  --gx-moon-radius:58px;
+  --gx-moon-rise:160px;
+}
+.gx-hero-scene__night{
+  -webkit-mask-image:radial-gradient(circle at var(--gx-moon-x) var(--gx-moon-y),
+    transparent 0 calc(var(--gx-moon-radius) + 2px),
+    #000 calc(var(--gx-moon-radius) + 16px));
+  mask-image:radial-gradient(circle at var(--gx-moon-x) var(--gx-moon-y),
+    transparent 0 calc(var(--gx-moon-radius) + 2px),
+    #000 calc(var(--gx-moon-radius) + 16px));
+}
+.gx-hero-scene__moon-stage{
+  position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;
+  clip-path:polygon(0 0,100% 0,100% 40%,94% 39%,90% 35%,86% 41%,81% 37%,76% 43%,71% 39%,66% 44%,61% 38%,56% 42%,51% 35%,46% 41%,41% 37%,36% 44%,31% 37%,26% 42%,21% 35%,16% 43%,11% 38%,6% 43%,0 40%);
+}
+.gx-hero-scene__moon-sprite{
+  position:absolute;inset:0;
+  background-image:url("/13eb9f6e-192b-44b7-b8f2-fc2cba67ee8c.png");
+  background-repeat:no-repeat;background-size:cover;background-position:center center;
+  -webkit-mask-image:radial-gradient(circle at var(--gx-moon-x) var(--gx-moon-y),
+    #000 0 calc(var(--gx-moon-radius) - 2px),
+    transparent calc(var(--gx-moon-radius) + 8px));
+  mask-image:radial-gradient(circle at var(--gx-moon-x) var(--gx-moon-y),
+    #000 0 calc(var(--gx-moon-radius) - 2px),
+    transparent calc(var(--gx-moon-radius) + 8px));
+  transform:translate3d(0,var(--gx-moon-rise),0);
+  opacity:0;filter:brightness(1.02) drop-shadow(0 0 18px rgba(205,224,255,.2));
+  transition:transform 4.6s cubic-bezier(.16,1,.3,1),opacity 2.8s ease .25s;
+  will-change:transform,opacity;
+}
+html[data-theme="night"] .gx-hero-scene__moon-sprite{
+  transform:translate3d(0,0,0);opacity:1;
+}
+
 .gx-hero-scene__stars{
   position:absolute;inset:0;z-index:2;opacity:0;pointer-events:none;
   clip-path:polygon(0 0,100% 0,100% 40%,93% 38%,87% 42%,81% 37%,75% 43%,69% 39%,63% 44%,57% 39%,51% 42%,45% 36%,39% 43%,33% 37%,27% 42%,21% 36%,15% 43%,9% 38%,0 42%);
@@ -2323,6 +2363,7 @@ html[data-theme="night"] .gx-hero-scene__atmosphere{opacity:1}
 }
 @media(max-width:760px){
   .gx-hero-scene__day,.gx-hero-scene__night{background-size:cover;background-position:center center}
+  .gx-hero-scene{--gx-moon-x:66%;--gx-moon-y:26%;--gx-moon-radius:51px;--gx-moon-rise:142px}
   .gx-hero-scene__sun{left:48%;top:29%;width:62px}
   .gx-hero-scene__sun-stage{clip-path:polygon(0 0,100% 0,100% 41%,90% 38%,80% 43%,70% 39%,60% 44%,50% 39%,40% 44%,30% 39%,20% 44%,10% 39%,0 42%)}
   html[data-theme="night"] .gx-hero-scene__sun{transform:translate3d(-50%,142px,0) scale(.78)}
@@ -2332,7 +2373,8 @@ html[data-theme="night"] .gx-hero-scene__atmosphere{opacity:1}
 }
 @media(prefers-reduced-motion:reduce){
   .gx-hero-scene__day,.gx-hero-scene__night,.gx-hero-scene__stars,
-  .gx-hero-scene__sun,.gx-hero-scene__atmosphere{transition:none!important;animation:none!important}
+  .gx-hero-scene__sun,.gx-hero-scene__moon-sprite,.gx-hero-scene__atmosphere{transition:none!important;animation:none!important}
+  .gx-hero-scene__moon-sprite{transform:none!important;opacity:1!important}
 }
 
 </style>
@@ -2350,6 +2392,7 @@ html[data-theme="night"] .gx-hero-scene__atmosphere{opacity:1}
 <div class="gx-hero-scene" aria-hidden="true">
   <div class="gx-hero-scene__day"></div>
   <div class="gx-hero-scene__night"></div>
+  <div class="gx-hero-scene__moon-stage"><div class="gx-hero-scene__moon-sprite"></div></div>
   <div class="gx-hero-scene__stars"></div>
   <div class="gx-hero-scene__sun-stage"><span class="gx-hero-scene__sun"></span></div>
   <div class="gx-hero-scene__atmosphere"></div>
