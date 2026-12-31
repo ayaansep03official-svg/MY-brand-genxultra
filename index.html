@@ -2280,7 +2280,7 @@ html[data-theme="night"] .gx-hero-scene__night{clip-path:ellipse(165% 155% at 50
 .gx-hero-scene:not(.gx-moon-ready) .gx-hero-scene__night{opacity:0}
 .gx-hero-scene.gx-moon-ready .gx-hero-scene__night{opacity:1}
 .gx-hero-scene__moon-reveal{
-  position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;
+  position:absolute;inset:0;z-index:5;overflow:hidden;pointer-events:none;
   clip-path:ellipse(0% 0% at 50% 42%);
   transition:clip-path 3.8s cubic-bezier(.22,.72,.18,1);
 }
@@ -2318,7 +2318,8 @@ html:not([data-theme="night"]) .gx-hero-scene__moon-reveal{transition-delay:1.05
     #000 0 calc(var(--gx-moon-radius) - 2px),
     transparent calc(var(--gx-moon-radius) + 8px));
   transform:translate3d(0,var(--gx-moon-rise),0) scale(.98);
-  filter:brightness(1.04) drop-shadow(0 0 14px rgba(205,224,255,.16));
+  /* Preserve the photographed moon's warm ivory tone above the cool night haze. */
+  filter:brightness(1.075) saturate(1.08) contrast(1.015) drop-shadow(0 0 13px rgba(255,229,193,.20));
   transition:transform 4.8s cubic-bezier(.18,.72,.22,1);
   will-change:transform;
 }
@@ -2792,17 +2793,21 @@ document.getElementById('year').textContent=new Date().getFullYear();
       const height=moonArt.naturalHeight;
       const moonX=width*.5475;
       const moonY=height*.183;
-      /* Remove the moon and its halo with a soft local sky reconstruction.
-         Sampling the ring around the moon avoids cloning a visible circular patch
-         from a different cloud/star area of the photograph. */
-      const patchRadius=width*.066;
-      const featherStart=.70;
-      const rx=patchRadius*1.16;
-      const ry=patchRadius*1.16;
-      const left=Math.max(1,Math.floor(moonX-rx*1.08));
-      const right=Math.min(width-2,Math.ceil(moonX+rx*1.08));
-      const top=Math.max(1,Math.floor(moonY-ry*1.08));
-      const bottom=Math.min(height-2,Math.ceil(moonY+ry*1.08));
+      /* Remove the source moon with a nearby photographic sky clone.
+         The donor patch is colour-matched against the untouched target ring,
+         then feathered so the repair follows the actual night-sky texture. */
+      const patchRadius=width*.052;
+      const diameter=Math.max(8,Math.round(patchRadius*2));
+      const moonLeft=Math.round(moonX-patchRadius);
+      const moonTop=Math.round(moonY-patchRadius);
+      const donorCenterX=moonX+width*.12;
+      const donorLeft=Math.round(donorCenterX-patchRadius);
+      const donorTop=moonTop;
+      if(moonLeft<0||moonTop<0||donorLeft<0||
+         moonLeft+diameter>width||moonTop+diameter>height||
+         donorLeft+diameter>width||donorTop+diameter>height){
+        throw new Error('Moon sky patch is outside the source image');
+      }
 
       const canvas=document.createElement('canvas');
       canvas.width=width;
@@ -2813,57 +2818,59 @@ document.getElementById('year').textContent=new Date().getFullYear();
       context.imageSmoothingQuality='high';
       context.drawImage(moonArt,0,0);
 
-      const frameWidth=right-left+1;
-      const frameHeight=bottom-top+1;
-      const frame=context.getImageData(left,top,frameWidth,frameHeight);
-      const pixels=frame.data;
-      const original=new Uint8ClampedArray(pixels);
-      const xLeft=Math.max(0,Math.round(moonX-rx*1.08));
-      const xRight=Math.min(width-1,Math.round(moonX+rx*1.08));
-      const yTop=Math.max(0,Math.round(moonY-ry*1.08));
-      const yBottom=Math.min(height-1,Math.round(moonY+ry*1.08));
+      const targetData=context.getImageData(moonLeft,moonTop,diameter,diameter);
+      const donorData=context.getImageData(donorLeft,donorTop,diameter,diameter);
+      const targetPixels=targetData.data;
+      const donorPixels=donorData.data;
+      const center=patchRadius;
+      const innerRing=patchRadius*.78;
+      const outerRing=patchRadius*.98;
+      const targetMean=[0,0,0];
+      const donorMean=[0,0,0];
+      let ringSamples=0;
 
-      const sample=(x,y,channel)=>{
-        x=Math.max(0,Math.min(width-1,x));
-        y=Math.max(0,Math.min(height-1,y));
-        const px=context.getImageData(x,y,1,1).data;
-        return px[channel];
-      };
-      const corners={
-        tl:[0,1,2].map(c=>sample(xLeft,yTop,c)),
-        tr:[0,1,2].map(c=>sample(xRight,yTop,c)),
-        bl:[0,1,2].map(c=>sample(xLeft,yBottom,c)),
-        br:[0,1,2].map(c=>sample(xRight,yBottom,c))
-      };
-      const smoothstep=(a,b,value)=>{
-        const t=Math.max(0,Math.min(1,(value-a)/(b-a)));
-        return t*t*(3-2*t);
-      };
-
-      for(let py=0;py<frameHeight;py++){
-        const imageY=top+py;
-        const v=Math.max(0,Math.min(1,(imageY-yTop)/Math.max(1,yBottom-yTop)));
-        for(let px=0;px<frameWidth;px++){
-          const imageX=left+px;
-          const dx=(imageX-moonX)/rx;
-          const dy=(imageY-moonY)/ry;
-          const distance=Math.sqrt(dx*dx+dy*dy);
-          if(distance>=1)continue;
-
-          const blend=1-smoothstep(featherStart,1,distance);
-          if(blend<=0)continue;
-
-          const u=Math.max(0,Math.min(1,(imageX-xLeft)/Math.max(1,xRight-xLeft)));
-          const index=(py*frameWidth+px)*4;
+      for(let y=0;y<diameter;y++){
+        for(let x=0;x<diameter;x++){
+          const distance=Math.hypot(x-center,y-center);
+          if(distance<innerRing||distance>outerRing)continue;
+          const index=(y*diameter+x)*4;
           for(let channel=0;channel<3;channel++){
-            const upper=corners.tl[channel]*(1-u)+corners.tr[channel]*u;
-            const lower=corners.bl[channel]*(1-u)+corners.br[channel]*u;
-            const reconstructed=upper*(1-v)+lower*v;
-            pixels[index+channel]=original[index+channel]*(1-blend)+reconstructed*blend;
+            targetMean[channel]+=targetPixels[index+channel];
+            donorMean[channel]+=donorPixels[index+channel];
           }
+          ringSamples++;
         }
       }
-      context.putImageData(frame,left,top);
+      if(!ringSamples)throw new Error('Could not sample the surrounding sky');
+      const colourShift=targetMean.map((value,channel)=>
+        Math.max(-34,Math.min(34,(value-donorMean[channel])/ringSamples))
+      );
+
+      const patchCanvas=document.createElement('canvas');
+      patchCanvas.width=diameter;
+      patchCanvas.height=diameter;
+      const patchContext=patchCanvas.getContext('2d');
+      if(!patchContext)throw new Error('Sky patch canvas is unavailable');
+
+      for(let index=0;index<donorPixels.length;index+=4){
+        for(let channel=0;channel<3;channel++){
+          donorPixels[index+channel]=Math.max(0,Math.min(255,
+            donorPixels[index+channel]+colourShift[channel]));
+        }
+        donorPixels[index+3]=255;
+      }
+      patchContext.putImageData(donorData,0,0);
+
+      const feather=patchContext.createRadialGradient(
+        center,center,patchRadius*.76,center,center,patchRadius
+      );
+      feather.addColorStop(0,'rgba(0,0,0,1)');
+      feather.addColorStop(.78,'rgba(0,0,0,.98)');
+      feather.addColorStop(1,'rgba(0,0,0,0)');
+      patchContext.globalCompositeOperation='destination-in';
+      patchContext.fillStyle=feather;
+      patchContext.fillRect(0,0,diameter,diameter);
+      context.drawImage(patchCanvas,moonLeft,moonTop);
 
       const cleanedArtwork=canvas.toDataURL('image/webp',.96);
       nightLayer.style.backgroundImage=
