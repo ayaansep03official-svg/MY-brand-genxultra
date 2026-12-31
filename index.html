@@ -2284,17 +2284,33 @@ html[data-theme="night"] .gx-hero-scene__night{clip-path:ellipse(165% 155% at 50
   clip-path:ellipse(0% 0% at 50% 42%);
   transition:clip-path 3.8s cubic-bezier(.22,.72,.18,1);
 }
-html[data-theme="night"] .gx-hero-scene__moon-reveal{clip-path:ellipse(165% 155% at 50% 42%)}
+html[data-theme="night"] .gx-hero-scene__moon-reveal{
+  clip-path:ellipse(165% 155% at 50% 42%);
+  transition-delay:0s;
+}
+/* On the way back to day, let the photographed moon finish setting before the sky closes. */
+html:not([data-theme="night"]) .gx-hero-scene__moon-reveal{transition-delay:1.05s}
 .gx-hero-scene__moon-stage{
-  position:absolute;inset:0;overflow:hidden;pointer-events:none;
-  clip-path:polygon(0 0,100% 0,100% 40%,94% 39%,90% 35%,86% 41%,81% 37%,76% 43%,71% 39%,66% 44%,61% 38%,56% 42%,51% 35%,46% 41%,41% 37%,36% 44%,31% 37%,26% 42%,21% 35%,16% 43%,11% 38%,6% 43%,0 40%);
+  position:absolute;inset:auto;overflow:hidden;pointer-events:none;
+  /* This contour follows the actual photographed mountain skyline in image coordinates. */
+  clip-path:polygon(
+    0 0,100% 0,100% 39.5%,98% 39.2%,96% 39.5%,94% 38.7%,92% 37.7%,
+    90% 35.2%,88% 31.6%,86% 27%,84% 21.5%,82% 18.6%,80.5% 20.4%,
+    78.5% 26%,76.5% 32%,74.5% 36.4%,72% 38.2%,70% 37.6%,68% 35.2%,
+    66% 33.5%,64% 35.8%,62% 34.3%,60% 36.1%,58% 37.7%,56% 39.1%,
+    54.75% 39.4%,53% 38%,51% 35.2%,49% 34%,47% 35.5%,45% 34.2%,
+    43% 36.2%,41% 36%,39% 37.1%,37% 36.8%,35% 38.6%,33% 39.4%,
+    31% 38.9%,29% 38%,27% 37.5%,25% 35.2%,23% 31.8%,21% 28.1%,
+    19% 24%,17% 20.6%,15.5% 20%,14% 23%,12.5% 28.4%,11% 33%,
+    9% 36.3%,7% 38.1%,5% 39%,3% 39.8%,0 40%
+  );
 }
 .gx-hero-scene:not(.gx-moon-ready) .gx-hero-scene__moon-stage{visibility:hidden}
 .gx-hero-scene.gx-moon-source-fallback .gx-hero-scene__moon-reveal{display:none}
 .gx-hero-scene__moon-sprite{
   position:absolute;inset:0;
   background-image:url("/13eb9f6e-192b-44b7-b8f2-fc2cba67ee8c.png");
-  background-repeat:no-repeat;background-size:cover;background-position:center center;
+  background-repeat:no-repeat;background-size:100% 100%;background-position:left top;
   -webkit-mask-image:radial-gradient(circle at var(--gx-moon-x) var(--gx-moon-y),
     #000 0 calc(var(--gx-moon-radius) - 2px),
     transparent calc(var(--gx-moon-radius) + 8px));
@@ -2387,7 +2403,6 @@ html[data-theme="night"] .gx-hero-scene__atmosphere{opacity:1}
 }
 @media(max-width:760px){
   .gx-hero-scene__day,.gx-hero-scene__night{background-size:cover;background-position:center center}
-  .gx-hero-scene{--gx-moon-x:64.5%;--gx-moon-y:18.3%;--gx-moon-radius:42px;--gx-moon-rise:185px;--gx-moon-ridge-y:41.8%}
   .gx-hero-scene__sun{left:50%;top:17.2%;width:58px}
   .gx-hero-scene__sun-stage{clip-path:polygon(0 0,100% 0,100% 41%,90% 38%,80% 43%,70% 39%,60% 44%,50% 39%,40% 44%,30% 39%,20% 44%,10% 39%,0 42%)}
   html[data-theme="night"] .gx-hero-scene__sun{transform:translate3d(-50%,165px,0) scale(.74)}
@@ -2724,8 +2739,9 @@ document.getElementById('year').textContent=new Date().getFullYear();
   const scene=document.querySelector('.gx-hero-scene');
   if(!scene)return;
   const nightLayer=scene.querySelector('.gx-hero-scene__night');
+  const moonStage=scene.querySelector('.gx-hero-scene__moon-stage');
   const moonSprite=scene.querySelector('.gx-hero-scene__moon-sprite');
-  if(!nightLayer||!moonSprite)return;
+  if(!nightLayer||!moonStage||!moonSprite)return;
 
   const moonArt=new Image();
   moonArt.decoding='async';
@@ -2740,16 +2756,21 @@ document.getElementById('year').textContent=new Date().getFullYear();
     const offsetX=(rect.width-renderedWidth)/2;
     const offsetY=(rect.height-renderedHeight)/2;
 
-    /* These coordinates point to the real moon in the supplied  night image. */
-    const moonX=offsetX+moonArt.naturalWidth*.5475*scale;
-    const moonY=offsetY+moonArt.naturalHeight*.183*scale;
-    const moonRadius=moonArt.naturalWidth*.0355*scale;
-    const ridgePercent=parseFloat(getComputedStyle(scene).getPropertyValue('--gx-moon-ridge-y'))||40.3;
-    const ridgeY=rect.height*ridgePercent/100;
-    const rise=Math.max(0,ridgeY+moonRadius+8-moonY);
+    /* Size and place the moon matte over the exact same cover-cropped source image. */
+    moonStage.style.left=offsetX+'px';
+    moonStage.style.top=offsetY+'px';
+    moonStage.style.width=renderedWidth+'px';
+    moonStage.style.height=renderedHeight+'px';
 
-    scene.style.setProperty('--gx-moon-x',(moonX/rect.width*100)+'%');
-    scene.style.setProperty('--gx-moon-y',(moonY/rect.height*100)+'%');
+    /* The original moon sits at these source-image coordinates. */
+    const moonY=moonArt.naturalHeight*.183*scale;
+    const moonRadius=moonArt.naturalWidth*.0355*scale;
+    /* The moon's setting point is the small saddle between the central mountain shoulders. */
+    const ridgeY=moonArt.naturalHeight*.394*scale;
+    const rise=Math.max(0,ridgeY+moonRadius+5-moonY);
+
+    scene.style.setProperty('--gx-moon-x','54.75%');
+    scene.style.setProperty('--gx-moon-y','18.3%');
     scene.style.setProperty('--gx-moon-radius',moonRadius+'px');
     scene.style.setProperty('--gx-moon-rise',rise+'px');
   }
