@@ -2223,46 +2223,6 @@ html[data-theme="night"] .managed-hosting-important{background:rgba(255,255,255,
 /* Move the entire hero section, including its background artwork, 55px lower. */
 .hero{margin-top:55px}
 .hero-layout{transform:translateY(-140px)}
-/* Day-mode hero landscape artwork; mirror the night-mode image treatment. */
-html:not([data-theme="night"]) .hero{
-  position:relative;
-  isolation:isolate;
-  background-image:linear-gradient(180deg,rgba(245,247,250,.18),rgba(245,247,250,.30)),url("https://raw.githubusercontent.com/ayaansep03official-svg/MY-brand-genxultra/main/wallpapersden.com_lo-fi-landscape-hd-colorful-sunrise_3840x2160.jpg");
-  background-size:100% 100%;
-  background-position:center 24px;
-  background-repeat:no-repeat;
-  background-color:#dce8ef;
-}
-html:not([data-theme="night"]) .hero:before{display:none}
-@media(max-width:760px){
-  html:not([data-theme="night"]) .hero{background-size:100% 100%;background-position:center -26px}
-}
-/* Dark-mode hero section background artwork; keep all hero content and animations above it. */
-html[data-theme="night"] .hero{
-  position:relative;
-  isolation:isolate;
-  background-image:linear-gradient(180deg,rgba(5,8,14,.42),rgba(5,8,14,.58)),url("https://raw.githubusercontent.com/ayaansep03official-svg/MY-brand-genxultra/preview/dark-mode-hero-moon-art/6bc15a70d27c6d80baa0d00e3d308908.jpg");
-  background-size:100% auto;
-  background-position:center 55px;
-  background-repeat:no-repeat;
-  background-color:#05080e;
-}
-html[data-theme="night"] .hero-visual{
-  background-image:none;
-  border:0;
-  border-radius:0;
-  box-shadow:none;
-}
-html[data-theme="night"] .hero:before{display:none}
-@media(max-width:760px){
-  /* Mobile night-mode wallpaper: keep the artwork attached to the hero section like Day Mode. */
-  html[data-theme="night"] .hero{
-    background-image:linear-gradient(180deg,rgba(5,8,14,.34),rgba(5,8,14,.52)),url("https://raw.githubusercontent.com/ayaansep03official-svg/MY-brand-genxultra/main/3aa94819b64ecf2ecf0c55fa159ed4fd.jpg");
-    background-size:100% 100%;
-    background-position:center -26px;
-    background-repeat:no-repeat;
-  }
-}
 /* Keep “build websites” together without clipping the final letter during reveal. */
 .headline-first-line{display:inline-block;white-space:nowrap;font-size:clamp(36px,5.2vw,60px)}
 /* Give the animated clip a tiny safety margin so glyph edges never get sliced. */
@@ -2294,7 +2254,7 @@ html[data-theme="night"] .hero{background-image:none!important}
   z-index:0;opacity:1;
   background-image:
     linear-gradient(180deg,rgba(12,22,39,.06) 0%,rgba(246,208,157,.02) 48%,rgba(4,12,24,.22) 100%),
-    url("https://raw.githubusercontent.com/ayaansep03official-svg/MY-brand-genxultra/main/5505c1f6-88df-4080-b256-9ece635299c3.png");
+    url("/5505c1f6-88df-4080-b256-9ece635299c3.png");
   transition:opacity 3.8s cubic-bezier(.22,.72,.18,1),filter 3.8s cubic-bezier(.22,.72,.18,1);
 }
 .gx-hero-scene__night{
@@ -2302,7 +2262,7 @@ html[data-theme="night"] .hero{background-image:none!important}
   clip-path:ellipse(0% 0% at 50% 42%);
   background-image:
     linear-gradient(180deg,rgba(3,9,22,.18) 0%,rgba(4,12,27,.08) 46%,rgba(2,7,17,.34) 100%),
-    url("https://raw.githubusercontent.com/ayaansep03official-svg/MY-brand-genxultra/main/13eb9f6e-192b-44b7-b8f2-fc2cba67ee8c.png");
+    url("/13eb9f6e-192b-44b7-b8f2-fc2cba67ee8c.png");
   transition:clip-path 3.8s cubic-bezier(.22,.72,.18,1),filter 3.8s cubic-bezier(.22,.72,.18,1);
 }
 html[data-theme="night"] .gx-hero-scene__day{opacity:.08;filter:saturate(.72) brightness(.72)}
