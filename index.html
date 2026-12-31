@@ -2292,23 +2292,34 @@ html[data-theme="night"] .gx-hero-scene__moon-reveal{
 html:not([data-theme="night"]) .gx-hero-scene__moon-reveal{transition-delay:1.05s}
 .gx-hero-scene__moon-stage{
   position:absolute;inset:auto;overflow:hidden;pointer-events:none;
-  /* This contour follows the actual photographed mountain skyline in image coordinates. */
+  isolation:isolate;
+}
+/* Re-layer the exact photographed foreground over the moving moon.
+   The duplicated source artwork stays pixel-aligned with the night background,
+   so the moon is naturally occluded by the real mountain pixels. */
+.gx-hero-scene__moon-stage::after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background-image:var(--gx-moon-foreground-image);
+  background-repeat:no-repeat;background-size:100% 100%;background-position:left top;
+  /* Foreground matte: the lower landscape is restored above the moon. */
   clip-path:polygon(
-    0 0,100% 0,100% 39.5%,98% 39.2%,96% 39.5%,94% 38.7%,92% 37.7%,
-    90% 35.2%,88% 31.6%,86% 27%,84% 21.5%,82% 18.6%,80.5% 20.4%,
-    78.5% 26%,76.5% 32%,74.5% 36.4%,72% 38.2%,70% 37.6%,68% 35.2%,
-    66% 33.5%,64% 35.8%,62% 34.3%,60% 36.1%,58% 37.7%,56% 39.1%,
-    54.75% 39.4%,53% 38%,51% 35.2%,49% 34%,47% 35.5%,45% 34.2%,
-    43% 36.2%,41% 36%,39% 37.1%,37% 36.8%,35% 38.6%,33% 39.4%,
-    31% 38.9%,29% 38%,27% 37.5%,25% 35.2%,23% 31.8%,21% 28.1%,
-    19% 24%,17% 20.6%,15.5% 20%,14% 23%,12.5% 28.4%,11% 33%,
-    9% 36.3%,7% 38.1%,5% 39%,3% 39.8%,0 40%
+    0 38.6%,3% 38.4%,5% 37.6%,7% 36.7%,9% 34.9%,11% 31.6%,
+    12.5% 27%,14% 21.6%,15.5% 18.6%,17% 19.2%,19% 22.6%,
+    21% 26.7%,23% 30.4%,25% 33.8%,27% 36.1%,29% 36.6%,
+    31% 37.5%,33% 38%,35% 37.2%,37% 35.4%,39% 35.7%,
+    41% 34.6%,43% 34.8%,45% 32.8%,47% 34.1%,49% 32.6%,
+    51% 33.8%,53% 36.6%,54.75% 38%,56% 37.7%,58% 36.3%,
+    60% 34.7%,62% 32.9%,64% 34.4%,66% 32.1%,68% 33.8%,
+    70% 36.2%,72% 36.8%,74.5% 35%,76.5% 30.6%,78.5% 24.6%,
+    80.5% 19%,82% 17.2%,84% 20.1%,86% 25.6%,88% 30.2%,
+    90% 33.8%,92% 36.3%,94% 37.3%,96% 38.1%,98% 37.8%,
+    100% 38.1%,100% 100%,0 100%
   );
 }
 .gx-hero-scene:not(.gx-moon-ready) .gx-hero-scene__moon-stage{visibility:hidden}
 .gx-hero-scene.gx-moon-source-fallback .gx-hero-scene__moon-reveal{display:none}
 .gx-hero-scene__moon-sprite{
-  position:absolute;inset:0;
+  position:absolute;inset:0;z-index:1;
   background-image:url("/13eb9f6e-192b-44b7-b8f2-fc2cba67ee8c.png");
   background-repeat:no-repeat;background-size:100% 100%;background-position:left top;
   -webkit-mask-image:radial-gradient(circle at var(--gx-moon-x) var(--gx-moon-y),
@@ -2770,7 +2781,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
     const moonY=moonArt.naturalHeight*.183*scale;
     const moonRadius=moonArt.naturalWidth*.0355*scale;
     /* The moon's setting point is the small saddle between the central mountain shoulders. */
-    const ridgeY=moonArt.naturalHeight*.394*scale;
+    const ridgeY=moonArt.naturalHeight*.38*scale;
     const rise=Math.max(0,ridgeY+moonRadius+5-moonY);
 
     scene.style.setProperty('--gx-moon-x','54.75%');
@@ -2894,9 +2905,19 @@ document.getElementById('year').textContent=new Date().getFullYear();
       }
       context.putImageData(frame,left,top);
 
-            const cleanedArtwork=canvas.toDataURL('image/webp',.96);
-      nightLayer.style.backgroundImage=
-        'linear-gradient(180deg,rgba(3,9,22,.18) 0%,rgba(4,12,27,.08) 46%,rgba(2,7,17,.34) 100%),url("'+cleanedArtwork+'")';
+      /* Bake the night atmosphere into the cleaned artwork so the foreground
+         overlay and the background remain visually identical at every crop. */
+      const atmosphere=context.createLinearGradient(0,0,0,height);
+      atmosphere.addColorStop(0,'rgba(3,9,22,.18)');
+      atmosphere.addColorStop(.46,'rgba(4,12,27,.08)');
+      atmosphere.addColorStop(1,'rgba(2,7,17,.34)');
+      context.fillStyle=atmosphere;
+      context.fillRect(0,0,width,height);
+
+      const cleanedArtwork=canvas.toDataURL('image/webp',.96);
+      const nightImage='url("'+cleanedArtwork+'")';
+      nightLayer.style.backgroundImage=nightImage;
+      moonStage.style.setProperty('--gx-moon-foreground-image',nightImage);
       positionMoon();
       scene.classList.add('gx-moon-ready');
     }catch(error){
