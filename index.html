@@ -1862,104 +1862,6 @@ html[data-theme="night"] .whatsapp-btn{
 
 
 
-/* GenXovise cinematic hero scene: layered day/night reveal, sun descent, and stars. */
-.hero{
-  overflow:hidden;
-  isolation:isolate;
-  background-image:none!important;
-  background-color:#111722;
-}
-html:not([data-theme="night"]) .hero,
-html[data-theme="night"] .hero{background-image:none!important}
-.hero:before{display:none!important}
-.hero-layout{position:relative;z-index:4}
-.gx-hero-scene{
-  position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
-  isolation:isolate;contain:paint;
-}
-.gx-hero-scene__day,
-.gx-hero-scene__night{
-  position:absolute;inset:0;background-repeat:no-repeat;
-  will-change:opacity,clip-path;
-  transition:opacity 4.8s cubic-bezier(.22,.72,.18,1),clip-path 4.8s cubic-bezier(.22,.72,.18,1);
-}
-.gx-hero-scene__day{
-  opacity:1;
-  background-image:linear-gradient(180deg,rgba(245,247,250,.13),rgba(245,247,250,.24)),
-    url("https://raw.githubusercontent.com/ayaansep03official-svg/MY-brand-genxultra/main/wallpapersden.com_lo-fi-landscape-hd-colorful-sunrise_3840x2160.jpg");
-  background-size:100% 100%;background-position:center 24px;
-}
-.gx-hero-scene__night{
-  opacity:1;
-  clip-path:inset(100% 0 0 0);
-  background-image:linear-gradient(180deg,rgba(5,8,14,.34),rgba(5,8,14,.48)),
-    url("https://raw.githubusercontent.com/ayaansep03official-svg/MY-brand-genxultra/main/6bc15a70d27c6d80baa0d00e3d308908.jpg");
-  background-size:100% auto;background-position:center 55px;
-}
-html[data-theme="night"] .gx-hero-scene__day{opacity:0}
-html[data-theme="night"] .gx-hero-scene__night{clip-path:inset(0)}
-.gx-hero-scene__stars{
-  position:absolute;inset:0;z-index:2;opacity:0;
-  background-image:
-    radial-gradient(1.2px 1.2px at 8% 16%,rgba(255,255,255,.95) 48%,transparent 58%),
-    radial-gradient(1px 1px at 16% 29%,rgba(226,238,255,.88) 48%,transparent 58%),
-    radial-gradient(1.4px 1.4px at 25% 12%,rgba(255,255,255,.85) 48%,transparent 58%),
-    radial-gradient(1px 1px at 33% 21%,rgba(220,235,255,.8) 48%,transparent 58%),
-    radial-gradient(1.2px 1.2px at 48% 13%,rgba(255,255,255,.9) 48%,transparent 58%),
-    radial-gradient(1px 1px at 56% 26%,rgba(230,240,255,.86) 48%,transparent 58%),
-    radial-gradient(1.4px 1.4px at 68% 12%,rgba(255,255,255,.9) 48%,transparent 58%),
-    radial-gradient(1px 1px at 78% 24%,rgba(230,240,255,.82) 48%,transparent 58%),
-    radial-gradient(1.2px 1.2px at 88% 15%,rgba(255,255,255,.9) 48%,transparent 58%),
-    radial-gradient(1px 1px at 94% 32%,rgba(230,240,255,.8) 48%,transparent 58%);
-  transition:opacity 3.8s ease;
-}
-html[data-theme="night"] .gx-hero-scene__stars{opacity:.82;animation:gxHeroStarBreath 5.8s ease-in-out infinite alternate}
-.gx-hero-scene__sun-stage{
-  position:absolute;inset:0;z-index:2;pointer-events:none;
-  clip-path:polygon(0 0,100% 0,100% 39%,91% 37%,83% 40%,74% 36%,65% 40%,56% 35%,47% 39%,38% 34%,29% 39%,20% 35%,10% 40%,0 37%);
-}
-.gx-hero-scene__sun{
-  position:absolute;left:40%;top:17%;width:clamp(66px,7.8vw,116px);aspect-ratio:1;
-  border-radius:50%;
-  background:radial-gradient(circle at 38% 32%,#fffce6 0 9%,#fff0bd 24%,#ffd27c 54%,#f39a4d 78%,#df713e 100%);
-  box-shadow:0 0 20px 7px rgba(255,214,139,.42),0 0 62px 23px rgba(255,167,88,.27),0 0 130px 50px rgba(255,145,72,.14);
-  transform:translate3d(-50%,0,0);opacity:.96;
-  transition:transform 4.8s cubic-bezier(.2,.78,.18,1),opacity 2.1s ease,filter 3s ease;
-  filter:saturate(1.05);
-}
-.gx-hero-scene__sun:after{
-  content:"";position:absolute;inset:-34%;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,190,103,.25),rgba(255,166,94,.08) 43%,transparent 72%);
-  filter:blur(10px);
-}
-html[data-theme="night"] .gx-hero-scene__sun{
-  transform:translate3d(-50%,190px,0) scale(.78);opacity:0;filter:saturate(.65);
-}
-.gx-hero-scene__atmosphere{
-  position:absolute;inset:0;z-index:3;opacity:0;pointer-events:none;
-  background:
-    radial-gradient(ellipse at 42% 20%,rgba(103,145,203,.12),transparent 42%),
-    linear-gradient(180deg,rgba(6,12,25,.04),rgba(5,10,22,.18) 70%,rgba(2,6,15,.36));
-  transition:opacity 4.8s ease;
-}
-html[data-theme="night"] .gx-hero-scene__atmosphere{opacity:1}
-@keyframes gxHeroStarBreath{from{filter:brightness(.82);transform:translateY(0)}to{filter:brightness(1.08);transform:translateY(-2px)}}
-@media(max-width:760px){
-  .gx-hero-scene__day{background-size:100% 100%;background-position:center -26px}
-  .gx-hero-scene__night{
-    background-image:linear-gradient(180deg,rgba(5,8,14,.30),rgba(5,8,14,.45)),
-      url("https://raw.githubusercontent.com/ayaansep03official-svg/MY-brand-genxultra/main/3aa94819b64ecf2ecf0c55fa159ed4fd.jpg");
-    background-size:100% 100%;background-position:center -26px;
-  }
-  .gx-hero-scene__sun{left:40%;top:22%;width:58px}
-  .gx-hero-scene__sun-stage{clip-path:polygon(0 0,100% 0,100% 42%,82% 39%,64% 42%,46% 39%,28% 42%,0 40%)}
-  html[data-theme="night"] .gx-hero-scene__sun{transform:translate3d(-50%,120px,0) scale(.78)}
-}
-@media(prefers-reduced-motion:reduce){
-  .gx-hero-scene__day,.gx-hero-scene__night,.gx-hero-scene__stars,
-  .gx-hero-scene__sun,.gx-hero-scene__atmosphere{transition:none!important;animation:none!important}
-}
-
 </style>
 
 <style>
@@ -2367,6 +2269,103 @@ html[data-theme="night"] .hero:before{display:none}
 @keyframes headlineReveal{to{clip-path:inset(-.12em -.16em -.12em 0)}}
 @media(max-width:760px){
   .headline-first-line{font-size:clamp(22px,7.2vw,50px)}
+}
+/* GenXovise cinematic hero scene: layered day/night reveal, sun descent, and stars. */
+.hero{
+  overflow:hidden;
+  isolation:isolate;
+  background-image:none!important;
+  background-color:#111722;
+}
+html:not([data-theme="night"]) .hero,
+html[data-theme="night"] .hero{background-image:none!important}
+.hero:before{display:none!important}
+.hero-layout{position:relative;z-index:4}
+.gx-hero-scene{
+  position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  isolation:isolate;contain:paint;
+}
+.gx-hero-scene__day,
+.gx-hero-scene__night{
+  position:absolute;inset:0;background-repeat:no-repeat;
+  will-change:opacity,clip-path;
+  transition:opacity 4.8s cubic-bezier(.22,.72,.18,1),clip-path 4.8s cubic-bezier(.22,.72,.18,1);
+}
+.gx-hero-scene__day{
+  opacity:1;
+  background-image:linear-gradient(180deg,rgba(245,247,250,.13),rgba(245,247,250,.24)),
+    url("https://raw.githubusercontent.com/ayaansep03official-svg/MY-brand-genxultra/main/wallpapersden.com_lo-fi-landscape-hd-colorful-sunrise_3840x2160.jpg");
+  background-size:100% 100%;background-position:center 24px;
+}
+.gx-hero-scene__night{
+  opacity:1;
+  clip-path:inset(100% 0 0 0);
+  background-image:linear-gradient(180deg,rgba(5,8,14,.34),rgba(5,8,14,.48)),
+    url("https://raw.githubusercontent.com/ayaansep03official-svg/MY-brand-genxultra/main/6bc15a70d27c6d80baa0d00e3d308908.jpg");
+  background-size:100% auto;background-position:center 55px;
+}
+html[data-theme="night"] .gx-hero-scene__day{opacity:0}
+html[data-theme="night"] .gx-hero-scene__night{clip-path:inset(0)}
+.gx-hero-scene__stars{
+  position:absolute;inset:0;z-index:2;opacity:0;
+  background-image:
+    radial-gradient(1.2px 1.2px at 8% 16%,rgba(255,255,255,.95) 48%,transparent 58%),
+    radial-gradient(1px 1px at 16% 29%,rgba(226,238,255,.88) 48%,transparent 58%),
+    radial-gradient(1.4px 1.4px at 25% 12%,rgba(255,255,255,.85) 48%,transparent 58%),
+    radial-gradient(1px 1px at 33% 21%,rgba(220,235,255,.8) 48%,transparent 58%),
+    radial-gradient(1.2px 1.2px at 48% 13%,rgba(255,255,255,.9) 48%,transparent 58%),
+    radial-gradient(1px 1px at 56% 26%,rgba(230,240,255,.86) 48%,transparent 58%),
+    radial-gradient(1.4px 1.4px at 68% 12%,rgba(255,255,255,.9) 48%,transparent 58%),
+    radial-gradient(1px 1px at 78% 24%,rgba(230,240,255,.82) 48%,transparent 58%),
+    radial-gradient(1.2px 1.2px at 88% 15%,rgba(255,255,255,.9) 48%,transparent 58%),
+    radial-gradient(1px 1px at 94% 32%,rgba(230,240,255,.8) 48%,transparent 58%);
+  transition:opacity 3.8s ease;
+}
+html[data-theme="night"] .gx-hero-scene__stars{opacity:.82;animation:gxHeroStarBreath 5.8s ease-in-out infinite alternate}
+.gx-hero-scene__sun-stage{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  clip-path:polygon(0 0,100% 0,100% 39%,91% 37%,83% 40%,74% 36%,65% 40%,56% 35%,47% 39%,38% 34%,29% 39%,20% 35%,10% 40%,0 37%);
+}
+.gx-hero-scene__sun{
+  position:absolute;left:40%;top:17%;width:clamp(66px,7.8vw,116px);aspect-ratio:1;
+  border-radius:50%;
+  background:radial-gradient(circle at 38% 32%,#fffce6 0 9%,#fff0bd 24%,#ffd27c 54%,#f39a4d 78%,#df713e 100%);
+  box-shadow:0 0 20px 7px rgba(255,214,139,.42),0 0 62px 23px rgba(255,167,88,.27),0 0 130px 50px rgba(255,145,72,.14);
+  transform:translate3d(-50%,0,0);opacity:.96;
+  transition:transform 4.8s cubic-bezier(.2,.78,.18,1),opacity 2.1s ease,filter 3s ease;
+  filter:saturate(1.05);
+}
+.gx-hero-scene__sun:after{
+  content:"";position:absolute;inset:-34%;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,190,103,.25),rgba(255,166,94,.08) 43%,transparent 72%);
+  filter:blur(10px);
+}
+html[data-theme="night"] .gx-hero-scene__sun{
+  transform:translate3d(-50%,190px,0) scale(.78);opacity:0;filter:saturate(.65);
+}
+.gx-hero-scene__atmosphere{
+  position:absolute;inset:0;z-index:3;opacity:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 42% 20%,rgba(103,145,203,.12),transparent 42%),
+    linear-gradient(180deg,rgba(6,12,25,.04),rgba(5,10,22,.18) 70%,rgba(2,6,15,.36));
+  transition:opacity 4.8s ease;
+}
+html[data-theme="night"] .gx-hero-scene__atmosphere{opacity:1}
+@keyframes gxHeroStarBreath{from{filter:brightness(.82);transform:translateY(0)}to{filter:brightness(1.08);transform:translateY(-2px)}}
+@media(max-width:760px){
+  .gx-hero-scene__day{background-size:100% 100%;background-position:center -26px}
+  .gx-hero-scene__night{
+    background-image:linear-gradient(180deg,rgba(5,8,14,.30),rgba(5,8,14,.45)),
+      url("https://raw.githubusercontent.com/ayaansep03official-svg/MY-brand-genxultra/main/3aa94819b64ecf2ecf0c55fa159ed4fd.jpg");
+    background-size:100% 100%;background-position:center -26px;
+  }
+  .gx-hero-scene__sun{left:40%;top:22%;width:58px}
+  .gx-hero-scene__sun-stage{clip-path:polygon(0 0,100% 0,100% 42%,82% 39%,64% 42%,46% 39%,28% 42%,0 40%)}
+  html[data-theme="night"] .gx-hero-scene__sun{transform:translate3d(-50%,120px,0) scale(.78)}
+}
+@media(prefers-reduced-motion:reduce){
+  .gx-hero-scene__day,.gx-hero-scene__night,.gx-hero-scene__stars,
+  .gx-hero-scene__sun,.gx-hero-scene__atmosphere{transition:none!important;animation:none!important}
 }
 </style>
 
