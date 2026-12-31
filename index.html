@@ -2279,11 +2279,18 @@ html[data-theme="night"] .gx-hero-scene__night{clip-path:ellipse(165% 155% at 50
 }
 .gx-hero-scene:not(.gx-moon-ready) .gx-hero-scene__night{opacity:0}
 .gx-hero-scene.gx-moon-ready .gx-hero-scene__night{opacity:1}
-.gx-hero-scene__moon-stage{
+.gx-hero-scene__moon-reveal{
   position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;
+  clip-path:ellipse(0% 0% at 50% 42%);
+  transition:clip-path 3.8s cubic-bezier(.22,.72,.18,1);
+}
+html[data-theme="night"] .gx-hero-scene__moon-reveal{clip-path:ellipse(165% 155% at 50% 42%)}
+.gx-hero-scene__moon-stage{
+  position:absolute;inset:0;overflow:hidden;pointer-events:none;
   clip-path:polygon(0 0,100% 0,100% 40%,94% 39%,90% 35%,86% 41%,81% 37%,76% 43%,71% 39%,66% 44%,61% 38%,56% 42%,51% 35%,46% 41%,41% 37%,36% 44%,31% 37%,26% 42%,21% 35%,16% 43%,11% 38%,6% 43%,0 40%);
 }
 .gx-hero-scene:not(.gx-moon-ready) .gx-hero-scene__moon-stage{visibility:hidden}
+.gx-hero-scene.gx-moon-source-fallback .gx-hero-scene__moon-reveal{display:none}
 .gx-hero-scene__moon-sprite{
   position:absolute;inset:0;
   background-image:url("/13eb9f6e-192b-44b7-b8f2-fc2cba67ee8c.png");
@@ -2367,7 +2374,7 @@ html[data-theme="night"] .gx-hero-scene__atmosphere{opacity:1}
     linear-gradient(180deg,rgba(5,13,29,.08),rgba(5,13,29,.16) 48%,rgba(2,7,17,.36))}
 }
 @media(prefers-reduced-motion:reduce){
-  .gx-hero-scene__day,.gx-hero-scene__night,.gx-hero-scene__stars,
+  .gx-hero-scene__day,.gx-hero-scene__night,.gx-hero-scene__stars,.gx-hero-scene__moon-reveal,
   .gx-hero-scene__sun,.gx-hero-scene__moon-sprite,.gx-hero-scene__atmosphere{transition:none!important;animation:none!important}
   .gx-hero-scene__moon-sprite{transform:none!important;opacity:1!important}
 }
@@ -2387,7 +2394,7 @@ html[data-theme="night"] .gx-hero-scene__atmosphere{opacity:1}
 <div class="gx-hero-scene" aria-hidden="true">
   <div class="gx-hero-scene__day"></div>
   <div class="gx-hero-scene__night"></div>
-  <div class="gx-hero-scene__moon-stage"><div class="gx-hero-scene__moon-sprite"></div></div>
+  <div class="gx-hero-scene__moon-reveal"><div class="gx-hero-scene__moon-stage"><div class="gx-hero-scene__moon-sprite"></div></div></div>
   <div class="gx-hero-scene__stars"></div>
   <div class="gx-hero-scene__sun-stage"><span class="gx-hero-scene__sun"></span></div>
   <div class="gx-hero-scene__atmosphere"></div>
