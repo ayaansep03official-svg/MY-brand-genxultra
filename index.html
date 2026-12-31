@@ -2334,21 +2334,42 @@ html[data-theme="night"] .gx-hero-scene__stars{opacity:.84;animation:gxHeroStarB
   clip-path:polygon(0 0,100% 0,100% 40%,94% 39%,90% 35%,86% 41%,81% 37%,76% 43%,71% 39%,66% 44%,61% 38%,56% 42%,51% 35%,46% 41%,41% 37%,36% 44%,31% 37%,26% 42%,21% 35%,16% 43%,11% 38%,6% 43%,0 40%);
 }
 .gx-hero-scene__sun{
-  position:absolute;left:49%;top:27%;width:clamp(70px,6.6vw,104px);aspect-ratio:1;
+  position:absolute;left:50%;top:21.8%;width:clamp(76px,6.4vw,100px);aspect-ratio:1;
   border-radius:50%;
-  background:radial-gradient(circle at 36% 30%,#fffdf0 0 8%,#fff0c8 23%,#ffd27e 52%,#f49a4d 77%,#dc7042 100%);
-  box-shadow:0 0 18px 7px rgba(255,220,153,.45),0 0 56px 22px rgba(255,174,102,.32),0 0 116px 46px rgba(255,143,79,.16);
-  transform:translate3d(-50%,0,0);opacity:.98;
-  transition:transform 3.8s cubic-bezier(.2,.78,.18,1),opacity 2.2s ease,filter 3s ease;
-  filter:saturate(1.04);
+  /* A warm solar disc with gentle limb-darkening and a bright, off-centre core. */
+  background:
+    radial-gradient(circle at 35% 28%,rgba(255,255,238,.96) 0 5%,rgba(255,246,215,.70) 13%,rgba(255,224,169,0) 36%),
+    radial-gradient(circle at 50% 50%,#fff1c9 0%,#ffe3a8 39%,#ffca82 68%,#ee9b60 88%,#d77b50 100%);
+  box-shadow:
+    0 0 10px 3px rgba(255,239,198,.58),
+    0 0 28px 10px rgba(255,202,133,.34),
+    0 0 64px 24px rgba(255,169,104,.20),
+    0 0 116px 44px rgba(255,138,82,.10);
+  transform:translate3d(-50%,0,0);
+  opacity:.99;
+  isolation:isolate;
+  transition:transform 4.6s cubic-bezier(.18,.72,.18,1),opacity 2.5s ease,filter 3s ease;
+  filter:saturate(1.02);
+}
+.gx-hero-scene__sun:before{
+  content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 28% 24%,rgba(255,255,238,.48),transparent 42%),
+    radial-gradient(ellipse at 70% 66%,rgba(214,110,63,.10),transparent 38%),
+    radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(176,85,47,.10) 100%);
+  opacity:.62;
 }
 .gx-hero-scene__sun:after{
-  content:"";position:absolute;inset:-38%;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,196,119,.24),rgba(255,165,94,.08) 44%,transparent 73%);
-  filter:blur(11px);
+  content:"";position:absolute;inset:-68%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,210,148,.22) 0%,rgba(255,188,122,.13) 38%,rgba(255,165,94,.06) 58%,transparent 75%);
+  filter:blur(15px);
+  z-index:-1;
 }
 html[data-theme="night"] .gx-hero-scene__sun{
-  transform:translate3d(-50%,190px,0) scale(.78);opacity:0;filter:saturate(.65);
+  transform:translate3d(-50%,190px,0) scale(.76);
+  opacity:0;
+  filter:saturate(.78) brightness(.88);
+  transition:transform 4.6s cubic-bezier(.18,.72,.18,1),opacity 2.2s ease 1.05s,filter 3s ease;
 }
 
 .gx-hero-scene__atmosphere{
@@ -2366,9 +2387,9 @@ html[data-theme="night"] .gx-hero-scene__atmosphere{opacity:1}
 @media(max-width:760px){
   .gx-hero-scene__day,.gx-hero-scene__night{background-size:cover;background-position:center center}
   .gx-hero-scene{--gx-moon-x:64.5%;--gx-moon-y:18.3%;--gx-moon-radius:42px;--gx-moon-rise:185px;--gx-moon-ridge-y:41.8%}
-  .gx-hero-scene__sun{left:48%;top:29%;width:62px}
+  .gx-hero-scene__sun{left:50%;top:23.5%;width:62px}
   .gx-hero-scene__sun-stage{clip-path:polygon(0 0,100% 0,100% 41%,90% 38%,80% 43%,70% 39%,60% 44%,50% 39%,40% 44%,30% 39%,20% 44%,10% 39%,0 42%)}
-  html[data-theme="night"] .gx-hero-scene__sun{transform:translate3d(-50%,142px,0) scale(.78)}
+  html[data-theme="night"] .gx-hero-scene__sun{transform:translate3d(-50%,150px,0) scale(.76)}
   .gx-hero-scene__atmosphere{background:
     radial-gradient(ellipse 30% 22% at 55% 18%,rgba(174,205,245,.16),transparent 75%),
     linear-gradient(180deg,rgba(5,13,29,.08),rgba(5,13,29,.16) 48%,rgba(2,7,17,.36))}
